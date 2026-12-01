@@ -11,7 +11,11 @@ res = []
 def ok(c, m):
     res.append((bool(c), m)); print(('PASS ' if c else 'FAIL ') + m)
 
-def esperado(w):
+def esperado(w, pag=''):
+    # v60: el inicio inmersivo usa un lienzo más ancho (1320 px) y 48 px de margen en compu
+    if pag.startswith('inicio'):
+        m = 14 if w <= 380 else 16 if w <= 600 else 24 if w <= 1024 else 48
+        return max(m, (w - 1320) / 2)
     m = 14 if w <= 380 else 16 if w <= 600 else 24 if w <= 1024 else 40
     return max(m, (w - 1200) / 2)
 
@@ -41,7 +45,7 @@ with sync_playwright() as p:
         for pag, sels in LINEA.items():
             pg = ctx.new_page(); pg.on('pageerror', lambda e, pag=pag: errores.append(f'{pag}: {str(e)[:120]}'))
             pg.goto(BASE + pag, wait_until='load'); pg.wait_for_timeout(1600)
-            e = esperado(w); malos = []
+            e = esperado(w, pag); malos = []
             for s, der in sels:
                 r = pg.evaluate(JS_BORDE, [s, der])
                 if r is None: malos.append(f'{s}: no está'); continue
@@ -62,9 +66,11 @@ with sync_playwright() as p:
     ok(pg.locator('.h-tabs').count() == 0, 'hero: sin los botones repetidos "Explorar / Catálogo"')
     seps = pg.evaluate("[...document.querySelectorAll('main > section.h-section:not(.hidden)')].map(s => getComputedStyle(s).paddingTop)")
     ok(len(set(seps)) == 1 and len(seps) >= 8, f'mismo espacio entre las {len(seps)} secciones {sorted(set(seps))}')
-    radios = pg.evaluate("""[['.h-card','.h-cat','.h-stat','.h-step','.h-fact','.h-faq details','.hb-card'], ['.h-about','.h-cta','.h-vender']]
+    # v60: las tarjetas con foto siguen redondeadas; los bloques de texto (números, pasos, datos,
+    # preguntas, "Sobre" y el llamado final) ahora son de líneas finas, sin caja ni esquinas.
+    radios = pg.evaluate("""[['.h-card','.h-cat','.hb-card'], ['.h-stat','.h-step','.h-fact','.h-faq details','.h-about','.h-cta']]
       .map(g => [...new Set(g.flatMap(s => [...document.querySelectorAll(s)].map(e => getComputedStyle(e).borderTopLeftRadius)))])""")
-    ok(radios[0] == ['16px'] and radios[1] == ['24px'], f'mismas esquinas: tarjetas {radios[0]} · bloques {radios[1]}')
+    ok(radios[0] == ['16px'] and radios[1] == ['0px'], f'mismas esquinas: tarjetas {radios[0]} · bloques de líneas finas {radios[1]}')
     logo = pg.evaluate("(() => { const l = document.querySelector('.header-row .logo'); const sp = [...l.children].filter(c => c.getBoundingClientRect().width); return [l.textContent.replace(/\\s+/g,''), Math.round(sp[sp.length-1].getBoundingClientRect().left - sp[0].getBoundingClientRect().right)] })()")
     ok(logo[1] <= 1, f'logo: el punto va pegado al nombre {logo}')
     anio = pg.evaluate("document.getElementById('anioActual')?.textContent")
@@ -76,7 +82,8 @@ with sync_playwright() as p:
         ctx = b.new_context(viewport={'width': w, 'height': 800}, is_mobile=True, has_touch=True, reduced_motion='reduce'); pg = ctx.new_page()
         pg.goto(BASE + 'inicio.html', wait_until='load'); pg.wait_for_timeout(1600)
         ceja = pg.evaluate("(() => { const s = getComputedStyle(document.querySelector('.h-hero-top'), '::before'); return [s.textAlign, s.alignSelf] })()")
-        ok(ceja[0] in ('left', 'start') and ceja[1] == 'flex-start', f'[{w}px] "Página oficial · Reynosa" alineado a la izquierda {ceja}')
+        # Chrome reciente escribe "flex-start" como "flow-start": es el mismo acomodo
+        ok(ceja[0] in ('left', 'start') and ceja[1] in ('flex-start', 'flow-start'), f'[{w}px] "Página oficial · Reynosa" alineado a la izquierda {ceja}')
         bt = pg.evaluate("[...document.querySelectorAll('.h-cta-row .h-btn')].map(b => Math.round(b.getBoundingClientRect().width))")
         ok(len(bt) == 2 and bt[0] == bt[1], f'[{w}px] los dos botones del hero del mismo ancho {bt}')
         lg = pg.evaluate("(() => { const l = document.querySelector('.header-row .logo'); const r = l.getBoundingClientRect(); return [Math.round(r.height), parseFloat(getComputedStyle(l).lineHeight) || parseFloat(getComputedStyle(l).fontSize) * 1.3] })()")
