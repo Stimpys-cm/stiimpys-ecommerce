@@ -44,7 +44,9 @@ Este archivo dice cómo aplican en este proyecto. **Si algo choca, manda este ar
   (`html.tinta`): `css/tienda/tinta.css` (a mano) y `css/tienda/tinta-auto.css` (generada con
   `python3 herramientas/generar-tinta.py`; volver a correrla si cambian las hojas de la
   tienda). El inicio añade `css/tienda/inmersivo.css`. Azul de marca `#2d6be4`. Letras:
-  Geist (títulos y texto), Instrument Serif en cursiva (acentos) y Geist Mono (etiquetas).
+  Anton en mayúsculas para títulos (v66; la segunda parte en `em` va con contorno, en
+  celular azul claro), Geist para el texto y Geist Mono para etiquetas. Contraste
+  mínimo 4:1 en texto (lo revisa `pruebas/v66-contraste.py`).
   El panel no usa este tema.
 - **Movimiento y rendimiento** (`web/performance.md`): animar solo `transform`,
   `opacity`, `clip-path`; respetar `prefers-reduced-motion`; nada escondido sin una
