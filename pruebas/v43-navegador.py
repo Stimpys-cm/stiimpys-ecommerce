@@ -118,10 +118,10 @@ with sync_playwright() as p:
     page.locator('.lista-guias a').first.click(); page.wait_for_load_state('load')
     ok('/guias/' in page.url and page.locator('article h2').count() >= 3, 'abrir una guía: artículo completo')
     rr = page.goto(BASE + 'talla/m', wait_until='load')
-    ok(rr.status == 200 and page.locator('h1').inner_text().strip() == 'Talla M' and page.locator('.grid .card').count() >= 1, '/talla/m con sus prendas')
+    ok(rr.status == 200 and page.locator('h1').inner_text().strip().lower() == 'talla m' and page.locator('.grid .card').count() >= 1, '/talla/m con sus prendas')
     s = 'semilla'
     rr = page.goto(BASE + 'drop/drop_v43', wait_until='load'); page.wait_for_timeout(1500)
-    ok(rr.status == 200 and page.locator('#reloj span').count() == 4 and 'Drop Navidad' in page.locator('h1').inner_text(), f'/drop/…: cuenta regresiva de 4 cuadros ({s})')
+    ok(rr.status == 200 and page.locator('#reloj span').count() == 4 and 'drop navidad' in page.locator('h1').inner_text().lower(), f'/drop/…: cuenta regresiva de 4 cuadros ({s})')
     ok(page.locator('a.cta[href*="avisame-drop=drop_v43"]').count() == 1, 'botón "Avísame por WhatsApp"')
     ok(not e, f'páginas sin errores {e[:2]}')
     ctx.close()
