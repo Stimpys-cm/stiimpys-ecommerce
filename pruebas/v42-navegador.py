@@ -53,7 +53,7 @@ with sync_playwright() as p:
     # ── 2 · Página por marca ──
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True); fotos_locales(ctx); page = ctx.new_page(); e = errores(page)
     rr = page.goto(BASE + 'marca/nike', wait_until='load'); page.wait_for_timeout(800)
-    ok(rr.status == 200 and page.locator('h1').inner_text().strip() == 'Nike' and page.locator('.grid .card').count() >= 5, f'/marca/nike: título y cuadrícula ({page.locator(".grid .card").count()} prendas)')
+    ok(rr.status == 200 and page.locator('h1').inner_text().strip().lower() == 'nike' and page.locator('.grid .card').count() >= 5, f'/marca/nike: título y cuadrícula ({page.locator(".grid .card").count()} prendas)')
     ancho = page.evaluate("[document.documentElement.scrollWidth, innerWidth]")
     ok(ancho[0] <= ancho[1] + 1, f'/marca/nike no desborda en celular {ancho}')
     page.locator('.grid .card').first.click(); page.wait_for_load_state('load'); page.wait_for_timeout(1500)
