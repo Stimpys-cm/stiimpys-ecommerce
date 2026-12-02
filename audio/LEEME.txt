@@ -1,0 +1,37 @@
+MÚSICA DEL ESTUDIO DE REELS (v60)
+=================================
+
+Esta carpeta es la biblioteca de pistas que aparece en Instagram → Reels →
+paso 5 "Música y animación". Ahí cada pista se puede escuchar antes de
+elegirla.
+
+LAS 3 PISTAS QUE YA VIENEN
+  "Vinilo de domingo", "Pulso de calle" y "Sala blanca" no son archivos:
+  el navegador las compone con código cada vez (no pesan nada y no tienen
+  derechos de nadie más). Por eso en pistas.json dicen "tipo": "generada".
+
+AGREGAR TUS PISTAS (LIBRES DE DERECHOS)
+  1. Descarga la pista de un sitio con licencia libre, por ejemplo:
+       - YouTube Audio Library (studio.youtube.com → Biblioteca de audio).
+         Elige las que dicen "No se requiere atribución" o anota la
+         atribución que pidan.
+       - Pixabay Music (pixabay.com/music) con su "Pixabay Content License".
+     No uses canciones comerciales (radio, Spotify, etc.) sin permiso.
+  2. Copia el archivo aquí, en audio/, con un nombre sin espacios ni
+     acentos, por ejemplo: audio/ritmo-tienda.mp3 (MP3, M4A o WAV; de
+     preferencia menos de 8 MB).
+  3. Agrega una línea en pistas.json dentro de "pistas":
+       { "id": "ritmo-tienda", "titulo": "Ritmo de tienda", "autor": "Nombre del autor",
+         "licencia": "Pixabay Content License", "fuente": "https://pixabay.com/...",
+         "tipo": "archivo", "archivo": "ritmo-tienda.mp3", "bpm": 100 }
+     ("bpm" es opcional: si no lo pones, el estudio detecta el ritmo solo.)
+  4. Sube el cambio como siempre (git add -A → commit → push).
+
+AUDIO PROPIO
+  En el mismo paso 5 puedes subir un audio desde tu compu o celular. Se
+  guarda solo en ese dispositivo, junto con el proyecto; no se sube al
+  servidor. Si abres el proyecto en otro dispositivo, te pedirá subirlo de
+  nuevo (lo demás del proyecto sí aparece).
+
+Instagram, al publicar desde el panel, conserva el audio que lleva el
+video. Su música en tendencia solo se puede poner desde la app.

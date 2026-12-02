@@ -1,82 +1,73 @@
-STIIMPYS v59 — REELS PROFESIONALES, PENSADOS PARA LA PANTALLA DE INSTAGRAM
-=========================================================================
-Incluye todo lo de la v58 y anteriores. Las notas de antes están en
+STIIMPYS v60 — INICIO INMERSIVO (ESTILO EDITORIAL CON ANIMACIONES)
+==================================================================
+Incluye todo lo de la v59 y anteriores. Las notas de antes están en
 docs/HISTORIAL-VERSIONES.txt.
 
 CÓMO SUBIRLO
 ------------
-Igual que siempre: deja solo .git y .vercel en tu carpeta, borra lo demás, pega
-el contenido de este paquete, git add -A → commit → push a una rama → revisa la
-vista previa de Vercel → producción. No hay variables nuevas.
+Igual que siempre: git add -A → commit → push a una rama → revisa la vista
+previa de Vercel → producción. No hay variables nuevas. Solo cambia la
+portada (inicio.html); catálogo, ficha, carrito, pago, cuenta y panel quedan
+igual.
 
-1 · LO QUE ESTABA MAL
----------------------
-- El texto de cada prenda iba abajo a la izquierda, justo donde Instagram pone
-  tu usuario, la descripción, el audio y los botones (me gusta, comentar,
-  enviar). En el celular se tapaba el nombre y el precio.
-- El video se grababa "en vivo": si la compu iba lenta se saltaba cuadros y
-  en Chrome salía en WebM.
-- Un solo diseño, una sola foto por prenda y sin portada propia.
+1 · LA IDEA
+-----------
+La portada toma la dirección de arte de sitios como humbe.co y
+fundraising.web3privacy.info: fondo tinta, letras enormes, cursivas de
+revista para los acentos, etiquetas chicas en mono con el número de cada
+sección "(03) — Nuevo en tienda", líneas finas y mucho aire. Todo con el azul
+de Stiimpys.
 
-2 · DIMENSIONES Y ZONA SEGURA
------------------------------
-- Video vertical 1080 × 1920 (9:16), 30 cuadros por segundo, MP4 H.264: lo
-  que Instagram recomienda.
-- Todo el texto queda dentro de la zona que Instagram no tapa: 270 px libres
-  arriba, 440 px libres abajo, 72 px en las orillas y, de la mitad para abajo,
-  sin nada debajo de la columna de botones de la derecha.
-- Se revisa solo: debajo de la vista previa dice si todo el texto quedó en la
-  zona segura. Nombres muy largos se acomodan en dos líneas o se recortan con
-  "…"; nunca se salen.
-- Interruptor "Zonas de Instagram": encima de la vista previa se ven las
-  partes que tapa Instagram (arriba, abajo y botones) y la zona segura.
-- Interruptor "Recorte del perfil (3:4)": muestra qué parte se ve en la
-  cuadrícula de tu perfil.
+2 · LO QUE SE MUEVE
+-------------------
+- Cortina de entrada: "STII [foto] MPYS" con contador; dentro de la caja pasan
+  las prendas más nuevas. Solo la primera vez de cada visita y se salta con
+  un clic o una tecla.
+- Hero: el título sube palabra por palabra, collage de las 4 prendas más
+  nuevas (cada una lleva a su ficha) con paralaje y un vaivén suave, luces
+  azules que siguen al mouse, "STIIMPYS" gigante de fondo, textos verticales
+  a los lados y "Scroll ↓".
+- Manifiesto: las palabras se van encendiendo conforme bajas.
+- Cinta gigante "Streetwear ✦ Vintage ✦ Piezas únicas…": acelera con el
+  scroll y cambia de lado cuando subes.
+- Recién llegadas (compu): la sección se queda fija y las prendas corren de
+  lado al bajar, con barra de avance y contador "04 / 10". En celular y
+  tableta es la fila deslizable de siempre.
+- Títulos de sección que suben desde su máscara, líneas que se dibujan,
+  fotos de prendas y categorías que se destapan de abajo hacia arriba.
+- Botones con el texto que "rueda" al pasar el mouse; filas de prendas que se
+  arrastran con el mouse; preguntas frecuentes que abren con animación.
+- Encabezado transparente sobre el hero: se oscurece al bajar, se esconde al
+  bajar y vuelve al subir. Botón flotante "Ver catálogo" después del hero.
+- Scroll suave en compu (Lenis, MIT, en js/vendor/lenis.js). En celular se
+  usa el scroll del teléfono.
+- Marcas como un muro de nombres enormes; "Sobre Stiimpys" con la tarjeta
+  oficial (antes estaba en el hero); pie con "STIIMPYS" gigante.
 
-3 · MÁS PROFESIONALES
----------------------
-- 3 diseños:
-  · Galería: la prenda completa en una tarjeta, sobre la misma foto
-    difuminada (no se corta la prenda).
-  · Pantalla completa: la foto de orilla a orilla con un acercamiento lento.
-  · Claro: fondo crema, estilo catálogo.
-- Inicio con tu logo, el título, cuántas piezas son, desde qué precio y una
-  tira con las primeras prendas.
-- Cada prenda: número (01 / 06), marca, nombre, talla y estado, precio; si
-  bajó, el precio anterior tachado y el porcentaje.
-- Cierre con "stiimpys.store", "Link en bio · @stiimpys" y las formas de pago.
-  Se desvanece al final para que, al repetirse, empiece limpio.
-- Hasta 2 fotos por prenda, con fundido entre ellas, y transiciones suaves
-  entre prendas.
-- Portada propia (1080 × 1920) con el título y un collage de hasta 4 prendas
-  con su precio, pensada para el recorte 3:4 del perfil. Se publica como
-  portada del Reel y se puede descargar.
-- El video se hace cuadro por cuadro: no se salta nada aunque la compu vaya
-  lenta o cambies de pestaña. Se puede cancelar. En navegadores viejos se
-  graba como antes.
+3 · SEGURO Y LIGERO
+-------------------
+- Nada se pide a otro servidor (la política de seguridad no lo permite):
+  Lenis y la letra Geist Mono (OFL) van dentro del proyecto.
+- Con "reducir movimiento" no hay cortina, ni scroll suave, ni sección fija:
+  todo se ve completo y quieto.
+- Si el código del inicio no llegara a cargar, a los 5 s la portada se
+  destapa sola: nunca queda nada escondido.
+- Arreglo de paso: html/body usaban overflow-x: hidden, que rompía
+  position: sticky (por eso el encabezado no se quedaba pegado en el
+  inicio). Ahora es overflow-x: clip.
 
-4 · CÓMO SE USA
----------------
-Instagram → Reels:
- 1. Tipo: Nuevos ingresos, Bajaron de precio o Drop.
- 2. Diseño: Galería, Pantalla completa o Claro.
- 3. Prendas (hasta 10; salen en el orden en que las eliges), segundos por
-    prenda y fotos por prenda.
- 4. Vista previa: dale play o mueve la barra; prende "Zonas de Instagram"
-    para ver qué tapa Instagram.
- "Crear video" → "Descargar video" / "Descargar portada" o "Publicar Reel en
- Instagram" (sale con la portada). Para música en tendencia: descárgalo y
- súbelo desde la app de Instagram eligiendo el audio ahí (la API no deja
- poner música).
-
-5 · SEGURIDAD
--------------
-Al publicar, el servidor solo acepta video y portada subidos a TU cuenta de
-Cloudinary (no de otra cuenta ni de otra página, sin parámetros raros). Así
-nadie puede usar tu cuenta de Instagram para publicar algo de otro lado. El
-video se sigue revisando y convirtiendo a H.264 antes de mandarlo.
+4 · ARCHIVOS
+------------
+Nuevos: css/tienda/inmersivo.css, js/tienda/inmersivo.js, js/vendor/lenis.js,
+css/fuentes/geist-mono-*.woff2, pruebas/v60-navegador.py.
+Cambian: inicio.html, herramientas/paquetes.json (los nuevos van al final del
+paquete del inicio), js/comun/motion-pro.js y js/tienda/inicio-premium.js (no
+mueven el hero ni las tarjetas del inicio: eso ya lo hace inmersivo.js).
+Pruebas v38 y v39 al día: el inicio ya no comparte el encabezado claro ni el
+ancho de 1200 px con las demás páginas.
 
 PRUEBAS
 -------
-pruebas/v59-reels.mjs (45) y pruebas/v59-navegador.py (47). Servidor 953 de
-953; en navegador v33–v59 sin fallas (pruebas/RESULTADOS-v59.md).
+pruebas/v60-navegador.py (43). Servidor 953 de 953; en navegador v35, v38,
+v39, v40-xss, v41, v42, v48, v49, v55, v57 y v60 sin fallas
+(pruebas/RESULTADOS-v60.md).

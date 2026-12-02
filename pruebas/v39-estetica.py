@@ -10,7 +10,9 @@ res = []
 def ok(c, m):
     res.append((bool(c), m)); print(('PASS ' if c else 'FAIL ') + m)
 
-PAGINAS = ['inicio.html', 'tienda.html', 'prenda.html?id=7', 'cuenta.html', 'terminos.html', 'carrito.html', 'pagar.html?bazar=1']
+# v60: el catálogo va primero y es la referencia del encabezado y el pie claros; el inicio
+# ahora es oscuro e inmersivo (css/tienda/inmersivo.css) y se revisa aparte.
+PAGINAS = ['tienda.html', 'inicio.html', 'prenda.html?id=7', 'cuenta.html', 'terminos.html', 'carrito.html', 'pagar.html?bazar=1']
 PROHIBIDO = re.compile(r'STMP|bazares independientes|Forma parte de Stiimpys|Vende con nosotros|Los bazares|Súmate a Stiimpys', re.I)
 CHROME = """() => {
   const cs = s => { const e = document.querySelector(s); return e ? getComputedStyle(e) : null; };
@@ -18,6 +20,7 @@ CHROME = """() => {
   const cta = document.querySelector('.header-actions .h-nav-cta');
   return {
     home: document.documentElement.classList.contains('home'),
+    inm: document.documentElement.classList.contains('inm'),
     ticker: document.querySelector('.ticker-track span')?.textContent.trim(),
     logo: logo ? logo.textContent.replace(/\\s+/g, '') : null,
     logoHref: logo?.getAttribute('href'),
@@ -52,11 +55,18 @@ with sync_playwright() as p:
         # v42: el logo de Stiimpys (imagen) + el nombre; antes era solo el texto "STIIMPYS."
         ok(d['logoImg'] and d['logo'] in ('STIIMPYS', 'STIIMPYS.'), f'{n}: logo de Stiimpys con su nombre ({d["logo"]})')
         ok(d['logoHref'] == 'inicio.html', f'{n}: el logo lleva al inicio')
-        ok(d['logoFont'] == 'Bebas Neue' and d['headerBg'] == ref['headerBg'], f'{n}: encabezado con la letra y el fondo del inicio')
+        if n == 'inicio.html':
+            # v60: encabezado transparente sobre el hero oscuro y pie casi negro, solo en el inicio
+            ok(d['inm'] and d['logoFont'] == 'Bebas Neue' and d['headerBg'] in ('rgba(0, 0, 0, 0)', 'transparent'), f'{n}: encabezado transparente sobre el hero oscuro ({d["headerBg"]})')
+            ok(d['carrito'] and d['cuenta'] and d['ig'] and d['cta'] and d['cta'][:2] == ['ver catálogo', 'tienda.html'], f'{n}: carrito, cuenta, Instagram y "Ver catálogo" en el encabezado')
+            ok(d['pieBg'] == 'rgb(7, 8, 11)' and d['pieLogo'] in ('STIIMPYS.', 'LOGO') and d['pieCols'] == ['Comprar', 'Stiimpys', 'Legal'], f'{n}: pie oscuro con las mismas columnas ({d["pieBg"]})')
+            ok(not PROHIBIDO.findall(d['texto']) and not d['multi'], f'{n}: sin textos ni enlaces de otros bazares')
+            pg.close(); continue
+        ok(not d['inm'] and d['logoFont'] == 'Bebas Neue' and d['headerBg'] == ref['headerBg'], f'{n}: encabezado con la letra y el fondo del catálogo')
         ok(d['carrito'] and d['cuenta'] and d['ig'], f'{n}: carrito, cuenta e Instagram en el encabezado')
         esperado = ['inicio', 'inicio.html'] if n == 'tienda.html' else ['ver catálogo', 'tienda.html']
         ok(d['cta'] and d['cta'][:2] == esperado and d['cta'][2] == ref['cta'][2], f'{n}: botón negro del encabezado ({d["cta"] and d["cta"][0]})')
-        ok(d['pieBg'] == ref['pieBg'] and d['pieLogo'] in ('STIIMPYS.', 'LOGO') and d['pieCols'] == ['Comprar', 'Stiimpys', 'Legal'], f'{n}: el mismo pie oscuro del inicio')
+        ok(d['pieBg'] == ref['pieBg'] and d['pieLogo'] in ('STIIMPYS.', 'LOGO') and d['pieCols'] == ['Comprar', 'Stiimpys', 'Legal'], f'{n}: el mismo pie oscuro en todas las páginas claras')
         malas = PROHIBIDO.findall(d['texto'])
         ok(not malas, f'{n}: sin "STMP MARKET" ni textos de otros bazares {malas[:3]}')
         ok(not d['multi'], f'{n}: sin enlaces a "Los bazares" ni a "Vende con nosotros" {d["multi"][:2]}')

@@ -86,6 +86,7 @@
 
   function vigilarBotones() {
     if (reduce || !finePointer) return;
+    if (document.documentElement.classList.contains('inm')) return;   // v60: motion-pro ya los vuelve magnéticos
     document.querySelectorAll('.h-hero .h-btn').forEach(magnetico);
   }
 
@@ -94,6 +95,8 @@
     if (reduce) return;
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       a.addEventListener('click', e => {
+        // v60 · Con el scroll suave (Lenis) el ancla la lleva Lenis
+        if (document.documentElement.classList.contains('lenis')) return;
         const id = a.getAttribute('href');
         if (!id || id === '#') return;
         const destino = document.querySelector(id);

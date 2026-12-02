@@ -99,6 +99,8 @@
   }
 
   function prepareHero() {
+    // v60 · El inicio inmersivo (html.inm) tiene su propia entrada (inmersivo.js)
+    if (root.classList.contains('inm')) return;
     const hero = document.querySelector('.h-hero, .h-shop-hero, .rd-hero, .pp-hero');
     if (!hero) {
       const authCard = document.querySelector('.stmp-login .card, .stmp-gate .card');
@@ -166,7 +168,7 @@
   }
 
   function setupTilt(scope = document) {
-    if (!finePointer) return;
+    if (!finePointer || root.classList.contains('inm')) return;   // v60: sin inclinar en el inicio inmersivo
     const selector = '.card,.h-card,.hb-card,.bz-card,.rd-card,.h-bazar';
     const pendingSelector = selector.split(',').map(s => `${s}:not([data-motion-tilt])`).join(',');
     (scope.querySelectorAll?.(pendingSelector) || []).forEach(card => {

@@ -1,17 +1,21 @@
 <!DOCTYPE html>
-<html lang="es" class="home">
+<html lang="es" class="home inm">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- v37 · La animación entre páginas es adorno: si el navegador la cancela, que no cuente como error -->
   <script>addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})}});addEventListener('pageswap',function(e){var v=e.viewTransition;if(v){[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})}});addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&/^(InvalidStateError|AbortError)$/.test(r.name||'')&&/Transition was|view ?transition/i.test(r.message||''))e.preventDefault()})</script>
+  <!-- v60 · Inicio inmersivo: si se puede animar, el hero empieza escondido y la cortina de
+       entrada tapa la página (una vez por visita). inmersivo.js lo destapa; si no llegara a
+       correr, a los 5 s se destapa solo para que nunca quede nada oculto. -->
+  <script>(function(h){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('inm-js');var v=null;try{v=sessionStorage.getItem('inm-intro')}catch(e){}if(!v)h.classList.add('inm-cargando');setTimeout(function(){h.classList.remove('inm-cargando');h.classList.add('inm-listo')},5000)}catch(e){}})(document.documentElement)</script>
   <title>Stiimpys | Streetwear y ropa vintage en Reynosa, México</title>
 
   <!-- SEO -->
   <meta name="description" content="Streetwear y ropa vintage de segunda mano en Reynosa: piezas únicas revisadas a mano, con fotos reales. Pago en línea o en persona y envíos a todo México.">
   <meta name="keywords" content="Stiimpys, bazar Reynosa, streetwear, vintage, ropa de segunda mano, prendas únicas, Reynosa, Tamaulipas, México">
   <meta name="author" content="Stiimpys">
-  <meta name="theme-color" content="#2d6be4">
+  <meta name="theme-color" content="#0b0c10">
   <link rel="canonical" href="https://stiimpys.store/">
 
   <!-- Open Graph / WhatsApp / Facebook -->
@@ -72,16 +76,19 @@
   <!-- Letras propias (css/fuentes): se piden antes para que el texto no cambie de letra al cargar -->
   <link rel="preload" href="css/fuentes/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="css/fuentes/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/dist/inicio.css?v=1d396397bc">
+  <link rel="preload" href="css/fuentes/geist-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/dist/inicio.css?v=7569ef68ce">
   <style>
-    html, body { overflow-x: hidden; max-width: 100%; }
+    /* v60 · clip en lugar de hidden: hidden volvía al body un contenedor con scroll y
+       rompía position: sticky (encabezado y "Recién llegadas") */
+    html, body { overflow-x: hidden; overflow-x: clip; max-width: 100%; }
     .logo-short { display: none; }
     @media (max-width: 480px) {
       .logo-full  { display: none; }
       .logo-short { display: inline; }
     }
   </style>
-  <script src="js/dist/inicio.js?v=52409ffe3f" defer></script>
+  <script src="js/dist/inicio.js?v=0cd643b362" defer></script>
   <link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body data-seccion="">
@@ -107,7 +114,7 @@
 
   <div class="header-row">
     <a href="inicio.html" class="logo" aria-label="Stiimpys, ir al inicio">
-      <img class="logo-img" src="img/logo-negro-chico.webp" alt="" width="69" height="48" decoding="async" fetchpriority="high"><span class="logo-txt">STIIMPYS</span>
+      <img class="logo-img" src="img/logo-blanco-chico.webp" alt="" width="69" height="48" decoding="async" fetchpriority="high"><span class="logo-txt">STIIMPYS</span>
     </a>
 
     <form class="search-wrap expanded h-header-search" id="homeSearchForm" role="search">
@@ -139,19 +146,26 @@
 
 <main>
 
-  <!-- ── HERO — página oficial de Stiimpys ───────────────── -->
-  <section class="h-hero">
+  <!-- ── 01 · HERO ─────────────────────────────────────────────
+       v60 · Inicio inmersivo: titular enorme que sube por líneas, collage de
+       las últimas prendas (inmersivo.js lo llena) y textos verticales a los
+       lados. Sin JavaScript se ve completo y quieto. -->
+  <section class="h-hero" aria-label="Stiimpys">
+    <div class="inm-hero-fondo" aria-hidden="true"><span class="inm-glow"></span><span class="inm-glow inm-glow-b"></span><span class="inm-marca-fondo">Stiimpys</span></div>
+    <span class="inm-side inm-side-izq" aria-hidden="true">Stiimpys &copy; 2026</span>
+    <span class="inm-side inm-side-der" aria-hidden="true">Reynosa · Tamaulipas · MX</span>
+
     <div class="h-hero-inner h-hero-bz">
       <div class="h-hero-top">
-        <h1 id="heroTitulo">Stiimpys.<br><em>Streetwear y vintage.</em></h1>
+        <h1 id="heroTitulo"><span class="inm-h1-a">Stiimpys.</span><br><em>Streetwear y vintage.</em></h1>
         <p class="h-hero-sub" id="heroSub">
           La página oficial de Stiimpys: streetwear, vintage y piezas únicas
           seleccionadas a mano en Reynosa. Apártala por WhatsApp y te la enviamos a todo México.
         </p>
 
         <div class="h-cta-row">
-          <a href="tienda.html" class="h-btn h-btn-primary">Ver todas las prendas</a>
-          <a href="https://wa.me/528995284602" class="h-btn h-btn-wa" id="waHero" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+          <a href="tienda.html" class="h-btn h-btn-primary"><span>Ver todas las prendas</span></a>
+          <a href="https://wa.me/528995284602" class="h-btn h-btn-wa" id="waHero" target="_blank" rel="noopener"><span>Escríbenos por WhatsApp</span></a>
         </div>
         <!-- v55 · Formas de pago (Ventas → Promociones y pagos; formas-pago.js lo repinta) -->
         <div data-formas-pago="hero"><div class="fp fp-hero"><span class="fp-tit">Aceptamos</span><ul class="fp-lista"><li class="fp-item" data-fp="tarjeta"><span class="fp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.2"/><path d="M2.5 9.6h19M6.5 15h4"/></svg></span><span class="fp-txt"><b>Tarjeta</b></span></li><li class="fp-item" data-fp="efectivo"><span class="fp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="fp-txt"><b>Efectivo</b></span></li><li class="fp-item" data-fp="transferencia"><span class="fp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h14.5M15 5l3.5 3.5L15 12"/><path d="M20 15.5H5.5M9 12l-3.5 3.5L9 19"/></svg></span><span class="fp-txt"><b>Transferencia</b></span></li></ul></div></div>
@@ -175,18 +189,54 @@
         </div>
       </div>
 
-      <!-- Tarjeta oficial de Stiimpys (logo, redes y contacto) -->
-      <div class="h-hero-bazares" id="heroBazares" data-cuantos="1" aria-label="Stiimpys">
-        <div class="hb-card hb-skeleton"><div class="h-sk" style="height:100%"></div></div>
+      <!-- Collage de las prendas más nuevas (inmersivo.js pone foto, marca, precio y enlace) -->
+      <div class="inm-collage" id="inmCollage" aria-label="Lo más nuevo en Stiimpys">
+        <a class="inm-pieza inm-p1" href="tienda.html" data-vel=".10"><span class="inm-pieza-marco"></span></a>
+        <a class="inm-pieza inm-p2" href="tienda.html" data-vel=".22"><span class="inm-pieza-marco"></span></a>
+        <a class="inm-pieza inm-p3" href="tienda.html" data-vel="-.06"><span class="inm-pieza-marco"></span></a>
+        <a class="inm-pieza inm-p4" href="tienda.html" data-vel=".16"><span class="inm-pieza-marco"></span></a>
       </div>
     </div>
+
+    <a class="inm-scroll" href="#manifiesto" aria-label="Bajar a la siguiente sección">
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+    </a>
   </section>
+
+  <!-- ── 02 · MANIFIESTO ───────────────────────────────────────
+       Las palabras se encienden una a una al bajar (inmersivo.js). -->
+  <section class="inm-manifiesto" id="manifiesto" aria-labelledby="manifH">
+    <div class="h-wrap">
+      <p class="inm-label"><span class="inm-num">02</span>La idea</p>
+      <h2 id="manifH" class="inm-encender">Buscamos cada prenda a mano, la revisamos y le tomamos fotos reales. Nada de stock repetido: piezas únicas de streetwear y vintage que, cuando se van, <em>no regresan.</em></h2>
+      <div class="inm-manif-pie">
+        <span class="inm-label">Reynosa, Tamaulipas</span>
+        <span class="inm-regla" aria-hidden="true"></span>
+        <span class="inm-label">Envíos a todo México</span>
+      </div>
+    </div>
+    <svg class="inm-sello" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id="inmCirculo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+      <text><textPath href="#inmCirculo" textLength="486" lengthAdjust="spacing">Piezas únicas · Revisadas a mano · Stiimpys · </textPath></text>
+      <path class="inm-sello-estrella" d="M100 70 L106 94 L130 100 L106 106 L100 130 L94 106 L70 100 L94 94 Z"/>
+    </svg>
+  </section>
+
+  <!-- ── CINTA GRANDE ──────────────────────────────────────── -->
+  <div class="inm-cinta" aria-hidden="true">
+    <div class="inm-cinta-pista">
+      <span>Streetwear</span><i>✦</i><span class="o">Vintage</span><i>✦</i><span>Piezas únicas</span><i>✦</i><span class="o">Reynosa</span><i>✦</i><span>Envíos a todo México</span><i>✦</i>
+      <span>Streetwear</span><i>✦</i><span class="o">Vintage</span><i>✦</i><span>Piezas únicas</span><i>✦</i><span class="o">Reynosa</span><i>✦</i><span>Envíos a todo México</span><i>✦</i>
+    </div>
+  </div>
 
   <!-- ── NOVEDADES / ANUNCIOS ─────────────────────────────── -->
   <!-- js/anuncios.js llena esta sección; si no hay anuncios se oculta sola. -->
   <section class="h-section h-wrap an-seccion hidden" id="anunciosSeccion">
     <div class="h-section-head">
       <div>
+        <p class="inm-label"><span class="inm-num">03</span>Novedades</p>
         <h2>Novedades y <em>anuncios</em></h2>
         <p>Lo último de Stiimpys: drops, rebajas y avisos importantes.</p>
       </div>
@@ -194,18 +244,31 @@
     <div class="an-grid" id="anunciosGrid"></div>
   </section>
 
-  <!-- ── RECIÉN LLEGADAS ─────────────────────────────────── -->
-  <section class="h-section h-wrap">
-    <div class="h-section-head">
-      <div>
-        <h2>Recién <em>llegadas</em></h2>
-        <p>Las últimas piezas que subimos. Cuando se van, no regresan.</p>
+  <!-- ── RECIÉN LLEGADAS ─────────────────────────────────────
+       v60 · En compu la sección se queda fija y las prendas corren de lado
+       al bajar (inmersivo.js). En celular es la fila deslizable de siempre. -->
+  <section class="h-section inm-pin" id="nuevasSeccion">
+    <div class="inm-pin-fijo">
+      <div class="h-wrap">
+        <div class="h-section-head">
+          <div>
+            <p class="inm-label"><span class="inm-num">03</span>Nuevo en tienda</p>
+            <h2>Recién <em>llegadas</em></h2>
+            <p>Las últimas piezas que subimos. Cuando se van, no regresan.</p>
+          </div>
+          <a href="tienda.html" class="h-see-more">Ver todo</a>
+        </div>
       </div>
-      <a href="tienda.html" class="h-see-more">Ver todo</a>
-    </div>
-    <div class="h-rail" id="railNuevas">
-      <div class="h-sk"></div><div class="h-sk"></div><div class="h-sk"></div>
-      <div class="h-sk"></div><div class="h-sk"></div><div class="h-sk"></div>
+      <div class="h-wrap inm-pin-vista">
+        <div class="h-rail" id="railNuevas">
+          <div class="h-sk"></div><div class="h-sk"></div><div class="h-sk"></div>
+          <div class="h-sk"></div><div class="h-sk"></div><div class="h-sk"></div>
+        </div>
+      </div>
+      <div class="h-wrap inm-pin-pie" aria-hidden="true">
+        <span class="inm-pin-barra"><i></i></span>
+        <span class="inm-label inm-pin-cuenta">Desliza</span>
+      </div>
     </div>
   </section>
 
@@ -213,6 +276,7 @@
   <section class="h-section h-wrap">
     <div class="h-section-head">
       <div>
+        <p class="inm-label"><span class="inm-num">04</span>Categorías</p>
         <h2>Explora por <em>categoría</em></h2>
         <p>Encuentra rápido lo que buscas: playeras, pantalones, chamarras y más.</p>
       </div>
@@ -226,7 +290,8 @@
   <section class="h-section h-wrap of-seccion hidden" id="ofertasSeccion">
     <div class="h-section-head">
       <div>
-        <h2>En <em>oferta</em> 🔥</h2>
+        <p class="inm-label"><span class="inm-num">05</span>Rebajas</p>
+        <h2>En <em>oferta</em></h2>
         <p>Prendas que acaban de bajar de precio. Se van rápido.</p>
       </div>
       <a href="tienda.html?orden=descuento" class="h-see-more">Ver todo</a>
@@ -238,6 +303,7 @@
   <section class="h-section h-wrap">
     <div class="h-section-head">
       <div>
+        <p class="inm-label"><span class="inm-num">06</span>Para todos los bolsillos</p>
         <h2>Bajo <em>presupuesto</em></h2>
         <p>Las prendas más accesibles disponibles ahora mismo.</p>
       </div>
@@ -253,6 +319,7 @@
   <section class="h-section h-wrap">
     <div class="h-section-head">
       <div>
+        <p class="inm-label"><span class="inm-num">07</span>Marcas</p>
         <h2>Marcas en <em>Stiimpys</em></h2>
         <p>Piezas originales de las marcas que más se mueven.</p>
       </div>
@@ -264,6 +331,7 @@
   <section class="h-section h-wrap" id="comofunciona">
     <div class="h-section-head">
       <div>
+        <p class="inm-label"><span class="inm-num">08</span>Paso a paso</p>
         <h2>Cómo <em>comprar</em></h2>
         <p>Tres pasos y la prenda es tuya. Sin registrarte: agrega al carrito, paga y listo.</p>
       </div>
@@ -288,11 +356,16 @@
   </section>
 
   <!-- ── SOBRE STIIMPYS ───────────────────────────────────── -->
-  <section class="h-section h-wrap">
-    <div class="h-about">
+  <section class="h-section h-wrap" id="sobre">
+    <div class="h-section-head">
       <div>
+        <p class="inm-label"><span class="inm-num">09</span>Nosotros</p>
         <h2 id="aboutTitulo">Sobre <em>Stiimpys</em></h2>
-        <p id="aboutTexto">
+      </div>
+    </div>
+    <div class="h-about">
+      <div class="inm-about-txt">
+        <p id="aboutTexto" class="inm-about-lead">
           Stiimpys es un bazar de streetwear y vintage de Reynosa, Tamaulipas. Buscamos y
           seleccionamos cada prenda a mano: nada de stock repetido, casi todas son piezas
           únicas en talla exclusiva.
@@ -301,24 +374,29 @@
           Cada prenda se revisa antes de publicarse y su ficha trae estado, talla, marca y
           fotos reales. Lo que ves en el catálogo es exactamente lo que recibes.
         </p>
+        <div class="h-facts">
+          <div class="h-fact">
+            <div class="h-fact-k">Ubicación</div>
+            <div class="h-fact-v" id="aboutUbicacion">Reynosa, Tamaulipas · México</div>
+          </div>
+          <div class="h-fact">
+            <div class="h-fact-k">Envíos</div>
+            <div class="h-fact-v">A todo México con guía rastreable</div>
+          </div>
+          <div class="h-fact">
+            <div class="h-fact-k">Catálogo</div>
+            <div class="h-fact-v">Piezas únicas, actualizado en tiempo real</div>
+          </div>
+          <div class="h-fact">
+            <div class="h-fact-k">Contacto</div>
+            <div class="h-fact-v">WhatsApp e Instagram <a href="https://www.instagram.com/stiimpys" target="_blank" rel="noopener">@stiimpys</a></div>
+          </div>
+        </div>
       </div>
-      <div class="h-facts">
-        <div class="h-fact">
-          <div class="h-fact-k">Ubicación</div>
-          <div class="h-fact-v" id="aboutUbicacion">Reynosa, Tamaulipas · México</div>
-        </div>
-        <div class="h-fact">
-          <div class="h-fact-k">Envíos</div>
-          <div class="h-fact-v">A todo México con guía rastreable</div>
-        </div>
-        <div class="h-fact">
-          <div class="h-fact-k">Catálogo</div>
-          <div class="h-fact-v">Piezas únicas, actualizado en tiempo real</div>
-        </div>
-        <div class="h-fact">
-          <div class="h-fact-k">Contacto</div>
-          <div class="h-fact-v">WhatsApp e Instagram <a href="https://www.instagram.com/stiimpys" target="_blank" rel="noopener">@stiimpys</a></div>
-        </div>
+
+      <!-- Tarjeta oficial de Stiimpys (logo, redes y contacto · inicio.js la llena) -->
+      <div class="h-hero-bazares" id="heroBazares" data-cuantos="1" aria-label="Stiimpys">
+        <div class="hb-card hb-skeleton"><div class="h-sk" style="height:100%"></div></div>
       </div>
     </div>
   </section>
@@ -327,6 +405,7 @@
   <section class="h-section h-wrap hidden" id="resenasSeccion" aria-labelledby="resenasH">
     <div class="h-section-head">
       <div>
+        <p class="inm-label"><span class="inm-num">10</span>Clientes</p>
         <h2 id="resenasH">Lo que dicen <em>nuestros clientes</em></h2>
         <p class="rv-prom" id="resenasProm"></p>
       </div>
@@ -338,6 +417,7 @@
   <section class="h-section h-wrap">
     <div class="h-section-head">
       <div>
+        <p class="inm-label"><span class="inm-num">11</span>Dudas</p>
         <h2>Preguntas <em>frecuentes</em></h2>
       </div>
     </div>
@@ -393,9 +473,10 @@
   <!-- ── CTA FINAL ────────────────────────────────────────── -->
   <section class="h-section h-wrap">
     <div class="h-cta">
+      <p class="inm-label"><span class="inm-num">12</span>Tu turno</p>
       <h2>¿Listo para <em>encontrar la tuya?</em></h2>
       <p>Entra al catálogo completo y filtra por talla, marca, estado o precio.</p>
-      <a href="tienda.html" class="h-btn h-btn-primary">Ver todas las prendas</a>
+      <a href="tienda.html" class="h-btn h-btn-primary"><span>Ver todas las prendas</span></a>
     </div>
   </section>
 
@@ -460,6 +541,7 @@
 
   <!-- v41 · Datos del vendedor (los escribe la dueña en el panel; si están vacíos no se ve) -->
   <p class="sf-legal" data-legal="pie" hidden></p>
+  <div class="inm-pie-marca" aria-hidden="true">Stiimpys</div>
   <div class="sf-base">
     <span>Stiimpys &copy; <span id="anioActual">2026</span> · Todos los derechos reservados</span>
     <span class="sf-base-links">

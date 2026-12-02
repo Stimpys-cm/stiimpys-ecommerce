@@ -28,7 +28,7 @@
 │   ├── comun/         Código que comparten tienda y panel (db.js, avisos, íconos…)
 │   ├── tienda/        Código de la tienda pública
 │   ├── panel/         Código del panel, del login y del Estudio
-│   ├── vendor/        Librerías de terceros (QR)
+│   ├── vendor/        Librerías de terceros (QR; Lenis para el scroll suave del inicio)
 │   └── dist/          GENERADO: un archivo comprimido por página. No se edita.
 ├── img/               Logo de Stiimpys (blanco y negro) e imagen para compartir links
 ├── icons/             Íconos de la app (celular)

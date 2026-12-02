@@ -135,7 +135,8 @@
     "css/tienda/formas-pago.css",
     "css/tienda/limpio.css",
     "css/tienda/resenas.css",
-    "css/tienda/extras.css"
+    "css/tienda/extras.css",
+    "css/tienda/inmersivo.css"
   ],
   "js/dist/inicio.js": [
     "js/comun/db.js",
@@ -156,7 +157,9 @@
     "js/comun/iconos.js",
     "js/tienda/tienda-plus.js",
     "js/tienda/resenas.js",
-    "js/tienda/extras.js"
+    "js/tienda/extras.js",
+    "js/vendor/lenis.js",
+    "js/tienda/inmersivo.js"
   ],
   "css/dist/login.css": [
     "css/comun/fuentes.css",
