@@ -45,9 +45,7 @@ function cardHTML(p, badge) {
   return `<a class="h-card" href="${linkPrenda(p)}">
     <div class="h-card-img">
       ${imgHTML}
-      ${badge ? `<span class="h-badge">${hEsc(badge)}</span>` : ''}
-      ${hHayOferta(p) ? `<span class="of-corner">-${Math.round((1 - Number(p.precio_venta) / Number(p.precioAnterior)) * 100)}%</span>` : ''}
-      ${(!badge && hEsNuevo(p)) ? `<span class="nuevo-corner">Nuevo</span>` : ''}
+      <div class="h-card-badges">${badge ? `<span class="h-badge">${hEsc(badge)}</span>` : ''}${hHayOferta(p) ? `<span class="of-corner">-${Math.round((1 - Number(p.precio_venta) / Number(p.precioAnterior)) * 100)}%</span>` : ''}${(!badge && hEsNuevo(p)) ? `<span class="nuevo-corner">Nuevo</span>` : ''}</div>
     </div>
     <div class="h-card-body">
       ${p.marca

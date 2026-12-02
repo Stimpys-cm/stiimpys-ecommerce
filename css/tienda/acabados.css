@@ -533,3 +533,62 @@ html.tinta :is(.card-add, .card-wa, .card-quick-sb, .h-nav-cta, .cuenta-entrar, 
   .aca-pop { animation: none !important; }
   html.tinta .cat-nav .nav-dropdown.open { animation: none; }
 }
+
+/* ── 7 · Tarjetas del inicio con la misma cara que las del catálogo ──── */
+html.tinta .h-card {
+  display: flex; flex-direction: column;
+  background: linear-gradient(180deg, var(--i-ink-2), #0f1116) !important;
+  border: 1px solid var(--i-line) !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  text-decoration: none;
+  transition: border-color .3s, box-shadow .55s var(--i-ease);
+}
+@media (hover: hover) {
+  html.tinta .h-card:hover { border-color: var(--i-line-2) !important; box-shadow: 0 28px 60px -30px rgba(0, 0, 0, .9) !important; }
+}
+html.tinta .h-card .h-card-img { margin: 8px 8px 0; border-radius: 12px; background: radial-gradient(120% 90% at 50% 20%, #23262f, #15171d); }
+html.tinta .h-card-badges {
+  position: absolute; top: 10px; left: 10px; right: 10px; z-index: 3;
+  display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none;
+}
+html.tinta .h-card .h-card-badges > * {
+  position: static !important; inset: auto !important; transform: none !important; margin: 0 !important;
+  font: 600 10px/1 var(--i-mono) !important;
+}
+html.tinta .h-card .h-card-badges .of-corner { color: var(--i-ink) !important; }
+html.tinta .h-card-body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 14px 16px 16px !important; }
+html.tinta .h-card-brand { margin: 0 !important; color: var(--i-mute) !important; }
+html.tinta .h-card-name {
+  font: 500 15px/1.35 var(--i-sans) !important; letter-spacing: -.01em;
+  display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; white-space: normal !important; text-overflow: clip; min-height: 2.7em;
+}
+html.tinta .h-card-foot {
+  display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important;
+  gap: 8px; flex-wrap: wrap; text-align: left !important;
+  margin-top: auto !important; padding-top: 12px;
+}
+html.tinta .h-card-price {
+  display: inline-flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+  font: 650 19px/1 var(--i-sans) !important; letter-spacing: -.02em !important; font-variant-numeric: tabular-nums;
+  color: var(--i-cream) !important;
+}
+html.tinta .h-card-price .cur { font: 500 10px/1 var(--i-mono) !important; letter-spacing: .1em; color: var(--i-mute) !important; }
+html.tinta .h-card-price .of-antes { order: 2; font: 500 12px/1 var(--i-sans); color: var(--i-dim); text-decoration: line-through; }
+html.tinta .h-card-price .of-ahora { color: #6fdc9a !important; font: inherit; }
+html.tinta .h-card-price .of-badge { display: none; }
+html.tinta .h-card-size {
+  border-radius: 7px !important; padding: 4px 8px !important;
+  font: 500 10.5px/1 var(--i-mono) !important; letter-spacing: .04em !important; text-transform: none !important;
+  color: var(--i-cream) !important; border-color: rgba(243, 239, 231, .34) !important;
+}
+html.tinta.js-mov :is(.h-card)[data-revelar]:not(.visible) .h-card-img { clip-path: inset(100% 0 0 0 round 12px); }
+html.tinta.js-mov .h-card[data-revelar].visible .h-card-img { clip-path: inset(0 0 0 0 round 12px); }
+@media (max-width: 600px) {
+  html.tinta .h-card { border-radius: 14px !important; }
+  html.tinta .h-card .h-card-img { margin: 6px 6px 0; border-radius: 10px; }
+  html.tinta .h-card-body { padding: 10px 10px 12px !important; gap: 7px; }
+  html.tinta .h-card-name { font-size: 13.5px !important; }
+  html.tinta .h-card-price { font-size: 16px !important; }
+}

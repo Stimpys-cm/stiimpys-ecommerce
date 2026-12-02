@@ -177,6 +177,20 @@ with sync_playwright() as p:
     ok(pg.locator('.inm-cortina, .inm-splash').count() == 0, 'la cortina y las chispas se quitan solas')
     ctx.close()
 
+    # 4b · Inicio: el encabezado toma fondo al bajar (también con "reducir
+    # movimiento") y las tarjetas tienen la misma cara que las del catálogo
+    for rm in ('reduce', 'no-preference'):
+        ctx = b.new_context(viewport={'width': 1280, 'height': 900}, reduced_motion=rm)
+        pg = pagina(ctx, 'inicio-' + rm); pg.goto(BASE + 'inicio.html#comofunciona', wait_until='load'); pg.wait_for_timeout(1500)
+        pg.evaluate("scrollTo(0, 1800)"); pg.wait_for_timeout(900)
+        d = pg.evaluate("(() => { const h = document.querySelector('body > header'); return [h.classList.contains('compacto'), getComputedStyle(h).backgroundColor]; })()")
+        ok(d[0] and d[1] != 'rgba(0, 0, 0, 0)', f'inicio ({rm}): al bajar el encabezado tiene fondo y no queda transparente sobre el texto {d}')
+        if rm == 'reduce':
+            d = pg.evaluate("""(() => { const c = document.querySelector('.h-card'); if (!c) return null; const cs = getComputedStyle(c), f = getComputedStyle(c.querySelector('.h-card-foot'));
+              return [parseFloat(cs.borderTopWidth), cs.borderRadius, getComputedStyle(c.querySelector('.h-card-price')).fontFamily.split(',')[0].replace(/"/g, ''), f.flexDirection, !!c.querySelector('.h-card-badges')]; })()""")
+            ok(d and d[0] >= 1 and d[1] == '18px' and d[2] == 'Geist' and d[3] == 'row' and d[4], f'tarjetas del inicio con marco, precio en Geist y etiquetas juntas {d}')
+        ctx.close()
+
     # 5 · Reducir movimiento: nada se encoge
     ctx = b.new_context(viewport={'width': 1280, 'height': 900}, reduced_motion='reduce')
     pg = pagina(ctx, 'quieto'); pg.goto(BASE + 'tienda.html', wait_until='load'); pg.wait_for_timeout(1000)

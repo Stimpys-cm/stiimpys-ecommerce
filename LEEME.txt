@@ -51,6 +51,15 @@ La estrella entra girando en 3D sobre su eje, como hebilla, se frena, da otra
 vuelta con destello y al final hace "pop": crece, desaparece y salpica un
 anillo y chispas (estrellitas crema y azules) antes de que suba la cortina.
 
+5b · INICIO
+------------
+- Encabezado: con "reducir movimiento" (común en iPhone) se quedaba
+  transparente encima del texto al bajar. Ahora siempre toma su fondo de
+  cristal al bajar (lo pone js/tienda/inmersivo.js).
+- Las tarjetas de "Recién llegadas" tienen la misma cara que las del
+  catálogo: marco redondeado, foto con margen, etiquetas juntas arriba a la
+  izquierda, nombre en 2 renglones y precio en Geist con la talla al lado.
+
 6 · ANIMACIÓN AL DAR CLIC (js/comun/toque.js)
 ---------------------------------------------
 En toda la tienda pública, lo que se presiona (botones, tarjetas, tallas,
@@ -59,9 +68,9 @@ pastilla sale una onda desde el dedo. Con "reducir movimiento" no se hace.
 
 PRUEBAS
 -------
-pruebas/v67-navegador.py (35): tallas, barra de filtros, título, tarjeta,
+pruebas/v67-navegador.py (38): tallas, barra de filtros, título, tarjeta,
 carrito, toque, menú, encabezado, celular, 320–1440 sin scroll de lado,
-cortina y reducir movimiento: 35 de 35. Las demás pruebas de la tienda
+cortina, encabezado y tarjetas del inicio, reducir movimiento: 38 de 38. Las demás pruebas de la tienda
 pasan (v37, v42 y v43 ajustadas porque desde la v66 los títulos van en
 mayúsculas). Fallan, igual que antes de esta versión, la revisión de
 paquetes y las del Creative Studio del panel (v61, v62) por los archivos de

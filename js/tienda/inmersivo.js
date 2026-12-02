@@ -327,6 +327,14 @@
   let lenis = null;
   const est = { y: -1, yPrev: 0, vel: 0, t: 0, yHead: 0, px: 0, py: 0, tx: 0, ty: 0 };
   const cabecera = document.querySelector('body > header');
+  // v67 · El fondo de cristal del encabezado ya no depende de movimiento.js:
+  // con "reducir movimiento" no lo ponía y el encabezado quedaba
+  // transparente encima del texto al bajar.
+  if (cabecera) {
+    const fondoCabecera = () => cabecera.classList.toggle('compacto', window.scrollY > 8);
+    addEventListener('scroll', fondoCabecera, { passive: true });
+    fondoCabecera();
+  }
   const hero = document.querySelector('.h-hero');
   const piezas = [...document.querySelectorAll('.inm-pieza[data-vel]')].map(el => ({ el, v: parseFloat(el.dataset.vel) || 0 }));
   const glows = document.querySelector('.inm-hero-fondo');
