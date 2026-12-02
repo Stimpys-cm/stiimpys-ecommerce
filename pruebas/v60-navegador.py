@@ -42,10 +42,10 @@ with sync_playwright() as p:
     ok(nums == [str(i).zfill(2) for i in range(2, len(nums) + 2)], f'secciones numeradas en orden, sin huecos {nums}')
     ok(pg.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0, 'compu: sin scroll de lado')
 
-    # 2 · Recarga: ya no sale la cortina (una vez por visita)
+    # 2 · Recarga: v64, la cortina sale cada vez que se abre la página
     pg.reload(wait_until='domcontentloaded'); pg.wait_for_timeout(500)
-    ok(pg.locator('.inm-cortina').count() == 0, 'al recargar ya no sale la cortina')
-    pg.wait_for_timeout(1500)
+    ok(pg.locator('.inm-cortina').count() == 1, 'al recargar vuelve a salir la cortina')
+    pg.wait_for_timeout(7000)
 
     # 3 · Manifiesto que se enciende
     pg.evaluate("document.getElementById('manifiesto').scrollIntoView({block: 'start'})"); pg.wait_for_timeout(500)

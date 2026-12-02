@@ -6,9 +6,9 @@
   <!-- v37 · La animación entre páginas es adorno: si el navegador la cancela, que no cuente como error -->
   <script>addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})}});addEventListener('pageswap',function(e){var v=e.viewTransition;if(v){[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})}});addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&/^(InvalidStateError|AbortError)$/.test(r.name||'')&&/Transition was|view ?transition/i.test(r.message||''))e.preventDefault()})</script>
   <!-- v60 · Inicio inmersivo: si se puede animar, el hero empieza escondido y la cortina de
-       entrada tapa la página (una vez por visita). inmersivo.js lo destapa; si no llegara a
+       entrada tapa la página (v64: cada vez que se abre). inmersivo.js lo destapa; si no llegara a
        correr, a los 8 s (v63: la cortina dura ~5 s) se destapa solo para que nunca quede nada oculto. -->
-  <script>(function(h){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('inm-js');var v=null;try{v=sessionStorage.getItem('inm-intro')}catch(e){}if(!v)h.classList.add('inm-cargando');setTimeout(function(){h.classList.remove('inm-cargando');h.classList.add('inm-listo')},8000)}catch(e){}})(document.documentElement)</script>
+  <script>(function(h){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('inm-js');h.classList.add('inm-cargando');setTimeout(function(){h.classList.remove('inm-cargando');h.classList.add('inm-listo')},8000)}catch(e){}})(document.documentElement)</script>
   <title>Stiimpys | Streetwear y ropa vintage en Reynosa, México</title>
 
   <!-- SEO -->
@@ -88,7 +88,7 @@
       .logo-short { display: inline; }
     }
   </style>
-  <script src="js/dist/inicio.js?v=9d34483247" defer></script>
+  <script src="js/dist/inicio.js?v=61fc73e28c" defer></script>
   <link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body data-seccion="">

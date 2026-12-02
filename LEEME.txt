@@ -22,8 +22,8 @@ cargarla de un CDN.
 - Cortina de entrada más larga (~5.8 s): las letras STII·MPYS suben girando,
   la caja se abre y pasan las prendas con un leve acercamiento, contador
   000→100 con barra de avance, el lema se "descifra" y al final las letras
-  se van hacia arriba y la cortina se recoge. Sigue saliendo una vez por
-  visita y un clic o una tecla la salta.
+  se van hacia arriba y la cortina se recoge. Sale cada vez que se abre
+  o recarga la página (v64) y un clic o una tecla la salta.
 - Título del hero y títulos de sección: entran letra por letra.
 - Etiquetas "(03) — Nuevo en tienda": se descifran al aparecer.
 - Número enorme en contorno detrás de cada título de sección.

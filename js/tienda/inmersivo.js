@@ -6,7 +6,7 @@
 //  el scroll suave en compu.
 //
 //  Lo que hace:
-//   1. Cortina de entrada "STII [foto] MPYS" (una vez por visita).
+//   1. Cortina de entrada "STII [foto] MPYS" (v64: cada vez que se abre).
 //   2. Titulares que suben palabra por palabra desde su máscara.
 //   3. Collage del hero con las prendas más nuevas, con paralaje.
 //   4. Manifiesto: las palabras se encienden conforme bajas.
@@ -122,7 +122,6 @@
   function cortina() {
     return new Promise(listo => {
       if (quieto || !raiz.classList.contains('inm-cargando')) { raiz.classList.remove('inm-cargando'); return listo(); }
-      try { sessionStorage.setItem('inm-intro', '1'); } catch (_) {}
       const letras = (txt, base) => [...txt].map((c, i) => `<span class="inm-cortina-letra" style="--i:${base + i}">${c}</span>`).join('');
       const el = document.createElement('div');
       el.className = 'inm-cortina';
