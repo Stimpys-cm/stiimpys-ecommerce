@@ -61,6 +61,7 @@ function molde({ titulo, desc, url, imagen, datos = [], cuerpo, tipoOg = 'websit
   ${datos.length ? `<script type="application/ld+json">${escJson(datos.length === 1 ? datos[0] : datos)}</script>` : ''}
   <style>
     /* v65 · Misma estética que la tienda (tema tinta): Geist, Instrument Serif y Geist Mono */
+    @font-face { font-family: 'Anton'; src: url(/css/fuentes/anton-latin-400-normal.woff2) format('woff2'); font-display: swap; }
     @font-face { font-family: 'Geist'; font-weight: 100 900; src: url(/css/fuentes/geist-latin-wght-normal.woff2) format('woff2'); font-display: swap; }
     @font-face { font-family: 'Instrument Serif'; font-style: italic; src: url(/css/fuentes/instrument-serif-latin-400-italic.woff2) format('woff2'); font-display: swap; }
     @font-face { font-family: 'Geist Mono'; font-weight: 500; src: url(/css/fuentes/geist-mono-latin-500-normal.woff2) format('woff2'); font-display: swap; }
@@ -73,7 +74,7 @@ function molde({ titulo, desc, url, imagen, datos = [], cuerpo, tipoOg = 'websit
     .logo img { width: 44px; height: 44px; }
     nav a { text-decoration: none; font: 500 11.5px/1 'Geist Mono', monospace; letter-spacing: .14em; text-transform: uppercase; margin-left: 22px; color: var(--suave); } nav a:hover { color: var(--crema); }
     .migas { font: 500 11px/1.4 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--tenue); margin: 28px 0 10px; } .migas a { text-decoration: none; }
-    h1 { font: 600 clamp(40px, 7vw, 84px)/.98 'Geist', sans-serif; margin: 0; letter-spacing: -.055em; }
+    h1 { font: 400 clamp(44px, 8vw, 96px)/.95 'Anton', 'Impact', sans-serif; margin: 0; letter-spacing: .01em; text-transform: uppercase; }
     h1 em, h2 em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: var(--azul-t); letter-spacing: -.01em; }
     .sub { color: var(--suave); margin: 12px 0 30px; font-size: 16px; max-width: 720px; line-height: 1.6; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px 16px; }

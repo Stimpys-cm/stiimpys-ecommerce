@@ -136,8 +136,8 @@ html.inm .inm-marca-fondo {
   left: 50%;
   bottom: -.14em;
   translate: -50% var(--marca-y, 0px);
-  font: 600 clamp(7rem, 22vw, 28rem)/.8 var(--i-disp);
-  letter-spacing: -.065em !important;
+  font: 400 clamp(7rem, 22vw, 28rem)/.8 var(--i-disp);
+  letter-spacing: .01em !important;
   letter-spacing: -.01em;
   white-space: nowrap;
   color: transparent;
@@ -193,8 +193,8 @@ html.inm .h-hero-top::before {
 }
 html.inm #heroTitulo {
   margin: 0 0 30px;
-  font: 600 clamp(3.6rem, 1rem + 6.6vw, 8.6rem)/.92 var(--i-disp);
-  letter-spacing: -.058em;
+  font: 400 clamp(3.6rem, 1rem + 6.6vw, 8.6rem)/.92 var(--i-disp);
+  letter-spacing: .01em;
   text-transform: none;
   text-wrap: initial;
   color: var(--i-cream);
@@ -258,7 +258,7 @@ html.inm .h-stat {
 html.inm .h-stat + .h-stat { padding-left: 16px; border-left: 1px solid var(--i-line); }
 html.inm .h-stats .h-stat:last-child { grid-column: auto; }
 html.inm .h-stat svg { display: none; }
-html.inm .h-stat-num { font: 500 clamp(2.2rem, 1.7rem + 1.3vw, 3rem)/1 var(--i-disp); letter-spacing: -.05em; color: var(--i-cream); }
+html.inm .h-stat-num { font: 400 clamp(2.2rem, 1.7rem + 1.3vw, 3rem)/1 var(--i-disp); letter-spacing: .01em; color: var(--i-cream); }
 html.inm .h-stat-lbl { font: 500 10px/1.45 var(--i-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--i-dim); }
 
 /* Collage de prendas */
@@ -428,8 +428,8 @@ html.inm-cargando::before {
 .inm-cortina-h {
   display: flex;
   align-items: center;
-  font: 600 clamp(4.2rem, 1.2rem + 11vw, 12rem)/.86 var(--i-disp);
-  letter-spacing: -.06em;
+  font: 400 clamp(4.2rem, 1.2rem + 11vw, 12rem)/.86 var(--i-disp);
+  letter-spacing: .01em;
   letter-spacing: -.005em;
 }
 .inm-cortina-mitad { display: flex; overflow: hidden; padding: .06em 0 .02em; }
@@ -438,14 +438,13 @@ html.inm-cargando::before {
 .inm-cortina-caja {
   position: relative;
   width: 0;
-  height: .74em;
-  margin: 0 .03em;
+  height: .92em;
+  margin: 0 .04em;
   overflow: hidden;
-  border-radius: .06em;
-  background: var(--i-blue);
+  background: transparent;   /* v66: sin fondo azul */
   transition: width 1s var(--i-ease-io);
 }
-.inm-cortina.abre .inm-cortina-caja { width: 1.15em; }
+.inm-cortina.abre .inm-cortina-caja { width: 1.1em; }
 .inm-cortina-caja img {
   position: absolute;
   inset: 0;
@@ -455,7 +454,7 @@ html.inm-cargando::before {
   opacity: 0;
 }
 .inm-cortina-caja img.on { opacity: 1; }
-.inm-cortina-caja img.logo { object-fit: contain; padding: 10%; background: var(--i-blue); }
+.inm-cortina-caja img.logo { object-fit: contain; padding: 0; background: none; }
 .inm-cortina-pie {
   position: absolute;
   left: 0; right: 0; bottom: 28px;
@@ -537,8 +536,8 @@ html.inm .inm-cinta-pista {
   align-items: center;
   gap: .28em;
   width: max-content;
-  font: 600 clamp(3.2rem, 1.2rem + 7.6vw, 10.4rem)/.94 var(--i-disp);
-  letter-spacing: -.055em;
+  font: 400 clamp(3.2rem, 1.2rem + 7.6vw, 10.4rem)/.94 var(--i-disp);
+  letter-spacing: .01em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--i-cream);
@@ -615,7 +614,7 @@ html.inm .h-cat img { filter: saturate(.85); transition: transform 1.3s var(--i-
 html.inm .h-cat:hover img { transform: scale(1.07); filter: saturate(1.05); }
 html.inm .h-cat::after { background: linear-gradient(to top, rgba(11, 12, 16, .88) 0%, rgba(11, 12, 16, .2) 52%, transparent 100%); }
 html.inm .h-cat-label { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 18px; }
-html.inm .h-cat-name { font: 600 clamp(1.4rem, 1rem + .9vw, 2rem)/1 var(--i-disp); letter-spacing: -.04em; color: var(--i-cream); }
+html.inm .h-cat-name { font: 400 clamp(1.4rem, 1rem + .9vw, 2rem)/1 var(--i-disp); letter-spacing: .01em; color: var(--i-cream); }
 html.inm .h-cat-count { margin: 0 0 4px; font: 500 10px/1 var(--i-mono); letter-spacing: .14em; color: var(--i-mute); white-space: nowrap; }
 html.inm .h-cat-label::after {
   content: '↗';
@@ -637,8 +636,8 @@ html.inm .h-brands {
   flex-wrap: wrap;
   align-items: baseline;
   gap: .04em .3em;
-  font: 600 clamp(2rem, .8rem + 3.8vw, 5rem)/1.06 var(--i-disp);
-  letter-spacing: -.05em;
+  font: 400 clamp(2rem, .8rem + 3.8vw, 5rem)/1.06 var(--i-disp);
+  letter-spacing: .01em;
   text-transform: uppercase;
 }
 html.inm .h-brand {
@@ -702,7 +701,7 @@ html.inm .h-step-num {
 }
 html.inm .h-step-num::before { content: '('; }
 html.inm .h-step-num::after { content: ')'; }
-html.inm .h-step h3 { margin: 0 0 14px; font: 600 clamp(1.5rem, 1.1rem + .9vw, 2.1rem)/1.05 var(--i-disp); color: var(--i-cream); letter-spacing: -.04em; }
+html.inm .h-step h3 { margin: 0 0 14px; font: 400 clamp(1.5rem, 1.1rem + .9vw, 2.1rem)/1.05 var(--i-disp); color: var(--i-cream); letter-spacing: .01em; }
 html.inm .h-step p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--i-mute); }
 
 /* ── Sobre Stiimpys ─────────────────────────────────────────────────────── */
@@ -789,7 +788,7 @@ html.inm .hb-slug {
   font: 500 11px/1 var(--i-mono);
   letter-spacing: .14em;
 }
-html.inm .hb-name { margin-top: 10px; font: 600 2.4rem/1 var(--i-disp); letter-spacing: -.05em; color: var(--i-cream); }
+html.inm .hb-name { margin-top: 10px; font: 400 2.4rem/1 var(--i-disp); letter-spacing: .01em; color: var(--i-cream); }
 html.inm .hb-desc { color: var(--i-mute); font-size: 14.5px; }
 html.inm .hb-meta { color: var(--i-mute); font-family: var(--i-mono); font-size: 11.5px; letter-spacing: .06em; }
 html.inm .hb-meta b { color: var(--i-cream); }
@@ -921,8 +920,8 @@ html.inm .h-cta .inm-label { justify-content: center; }
 html.inm .h-cta h2 {
   margin: 0 auto;
   max-width: 12em;
-  font: 600 clamp(3rem, 1rem + 6.2vw, 8.4rem)/.94 var(--i-disp);
-  letter-spacing: -.06em;
+  font: 400 clamp(3rem, 1rem + 6.2vw, 8.4rem)/.94 var(--i-disp);
+  letter-spacing: .01em;
   text-transform: none;
   color: var(--i-cream);
 }
@@ -1080,8 +1079,8 @@ html.inm .h-section-head[data-n]::after {
   top: 22px;
   right: 0;
   z-index: -1;
-  font: 500 clamp(5rem, 2.6rem + 6vw, 10rem)/.8 var(--i-disp);
-  letter-spacing: -.06em;
+  font: 400 clamp(5rem, 2.6rem + 6vw, 10rem)/.8 var(--i-disp);
+  letter-spacing: .01em;
   color: transparent;
   -webkit-text-stroke: 1px var(--i-line-2);
   pointer-events: none;
@@ -1100,3 +1099,35 @@ html.inm .inm-hero-fondo::after {
 }
 
 
+
+/* ═══════════════════════════════════════════════════════════════════════
+   12 · v66 · Títulos en Anton: mayúsculas, la segunda parte en contorno
+   ═══════════════════════════════════════════════════════════════════════ */
+html.inm :is(#heroTitulo, .h-section-head h2, .h-cta h2, .h-step h3, .h-cat-name, .hb-name, .h-brands, .inm-cinta-pista) {
+  text-transform: uppercase;
+  letter-spacing: .01em;
+}
+html.inm #heroTitulo { line-height: .98; }
+html.inm :is(#heroTitulo, .h-section-head h2, .h-cta h2) em {
+  font-family: var(--i-disp);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1.6px var(--i-cream);
+  padding-right: 0;
+}
+html.inm .h-section-head h2 em, html.inm .h-cta h2 em { font-size: 1em; line-height: inherit; }
+html.inm #heroTitulo em { font-size: .5em; line-height: 1; margin-top: .25em; }
+html.inm .h-section-head h2 em::after, html.inm .h-section-head h2 em::before { content: none; }
+/* Sin soporte de contorno o en celular: relleno azul claro (siempre se lee) */
+@supports not (-webkit-text-stroke: 1px black) {
+  html.inm :is(#heroTitulo, .h-section-head h2, .h-cta h2) em { color: var(--i-blue-t); }
+}
+@media (max-width: 600px) {
+  html.inm :is(#heroTitulo, .h-section-head h2, .h-cta h2) em { color: var(--i-blue-t); -webkit-text-stroke: 0; }
+  html.inm #heroTitulo em { font-size: .56em; }
+}
+/* El número de contorno detrás de los títulos, más visible */
+html.inm .h-section-head[data-n]::after { -webkit-text-stroke-color: rgba(243, 239, 231, .3); }

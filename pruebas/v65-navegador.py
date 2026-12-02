@@ -31,7 +31,7 @@ with sync_playwright() as p:
         pg.goto(BASE + pag, wait_until='load'); pg.wait_for_timeout(1200)
         d = pg.evaluate(TEMA); n = pag.split('?')[0]
         ok(d['tinta'] and d['fondo'] < 0.02 and d['texto'] > 0.7, f'{n}: fondo tinta y letra crema ({d["fondo"]:.3f} / {d["texto"]:.2f})')
-        ok(d['letra'] == 'Geist', f'{n}: títulos con Geist ({d["letra"]})')
+        ok(d['letra'] == 'Anton', f'{n}: títulos con Anton (v66) ({d["letra"]})')
         ok('logo-blanco' in d['logo'] and d['pie'] < 0.02, f'{n}: logo blanco y pie tinta')
         ok(pg.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0, f'{n}: sin scroll de lado')
         pg.close()
@@ -39,10 +39,10 @@ with sync_playwright() as p:
     pg = ctx.new_page()
     pg.goto(BASE + 'marca/nike', wait_until='load'); pg.wait_for_timeout(600)
     d = pg.evaluate("[getComputedStyle(document.body).backgroundColor, getComputedStyle(document.querySelector('h1')).fontFamily]")
-    ok(d[0] == 'rgb(11, 12, 16)' and 'Geist' in d[1], f'página de marca con el tema tinta {d}')
+    ok(d[0] == 'rgb(11, 12, 16)' and 'Anton' in d[1], f'página de marca con el tema tinta {d}')
     pg.goto(BASE + '404.html', wait_until='load'); pg.wait_for_timeout(400)
     d = pg.evaluate("[getComputedStyle(document.body).backgroundColor, getComputedStyle(document.querySelector('h1')).fontFamily, document.body.innerText.includes('STIIMPYS')]")
-    ok(d[0] == 'rgb(11, 12, 16)' and 'Geist' in d[1] and d[2], f'404 con el tema tinta {d}')
+    ok(d[0] == 'rgb(11, 12, 16)' and 'Anton' in d[1] and d[2], f'404 con el tema tinta {d}')
     ctx.close()
 
     # Celular: tienda, ficha y carrito sin desborde

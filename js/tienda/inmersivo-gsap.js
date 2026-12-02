@@ -60,7 +60,7 @@
             if (barra) barra.style.transform = `scaleX(${(v / 100).toFixed(3)})`;
           },
         }, 0)
-        .fromTo(caja, { width: 0 }, { width: '1.15em', duration: 1.3, ease: CORTINA }, 0.85);
+        .fromTo(caja, { width: 0 }, { width: '1.1em', duration: 1.3, ease: CORTINA }, 0.85);
       if (lema && g.plugins?.scrambleText) {
         tl.to(lema, { duration: 1.6, scrambleText: { text: lema.dataset.texto, chars: LETRAS, speed: 0.5 } }, 0.3);
       }

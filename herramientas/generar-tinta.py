@@ -99,6 +99,8 @@ def mapear(txt, papel, ctx=None):
     L, C, H = oklch(r, g, b)
     neutro = C < 0.03 or (L < 0.3 and C < 0.06)
     if not neutro:
+        # Texto de color (azul de enlaces, verde de descuentos, rojo): más claro para que se lea sobre tinta
+        if papel == 'texto' and L < 0.74 and C >= 0.06 and not (ctx or {}).get('fondo_color') and not (ctx or {}).get('es_var'): return texto_color(*rgb(0.8, min(C, 0.14), H), a)
         if 0.42 <= L <= 0.8 and C >= 0.08: return txt                   # colores fuertes (azul, rojo, verde): igual
         if papel == 'fondo' and L > 0.8: return texto_color(*rgb(0.27, min(max(C * 1.4, 0.03), 0.06), H), a)   # pastel → tinte oscuro
         if papel in ('texto', 'borde') and L < 0.55: return texto_color(*rgb(0.8, min(C, 0.13), H), a)        # tono oscuro → claro
@@ -177,30 +179,36 @@ def procesar(reglas, salida):
             if papel_prop(d.lower_name) == 'fondo':
                 for m in RE_COLOR.finditer(tinycss2.serialize(d.value)):
                     rr, gg, bb, aa = parsear(m.group(0)); L, C, _ = oklch(rr, gg, bb)
+                    if aa > 0.6 and C >= 0.06: ctx['fondo_color'] = True   # botón o etiqueta de color: su texto se queda
+            if papel_prop(d.lower_name) == 'fondo':
+                for m in RE_COLOR.finditer(tinycss2.serialize(d.value)):
+                    rr, gg, bb, aa = parsear(m.group(0)); L, C, _ = oklch(rr, gg, bb)
                     if aa > 0.9 and L < 0.35 and C < 0.06: ctx['fondo_negro'] = True
         for d in decls:
             nombre = d.name if d.name.startswith('--') else d.lower_name
             valor = tinycss2.serialize(d.value).strip()
             imp = ' !important' if d.important else ''
-            # Letras: Bebas Neue (condensada) → Geist; Playfair → Instrument Serif; DM Sans/Poppins → Geist
+            # Letras: Bebas Neue → Anton (var(--i-disp)); Playfair → Instrument Serif; DM Sans/Poppins → Geist
             if nombre in ('font-family', 'font') and re.search(r'Bebas|Playfair|DM Sans|Poppins', valor):
                 nuevo = re.sub(r"['\"]?Bebas Neue['\"]?", 'var(--i-disp)', valor)
                 nuevo = re.sub(r"['\"]?Playfair Display['\"]?", 'var(--i-serif)', nuevo)
                 nuevo = re.sub(r"['\"]?(DM Sans|Poppins)['\"]?", 'var(--i-sans)', nuevo)
-                if nombre == 'font' and 'var(--i-disp)' in nuevo: nuevo = re.sub(r'^(normal |italic )?(\d00|bold|normal)?\s*', lambda m: (m.group(1) or '') + '600 ', nuevo, count=1)
+
                 nuevas.append(f'  {nombre}: {nuevo}{imp};')
                 if 'Bebas' in valor:
-                    nuevas.append(f'  font-weight: 600{imp};')
-                    nuevas.append(f'  letter-spacing: -0.035em{imp};')
+                    nuevas.append(f'  font-weight: 400{imp};')
+                    nuevas.append(f'  letter-spacing: .01em{imp};')
                 continue
             if not RE_COLOR.search(valor): continue
             if nombre.startswith('--'):
+                ctx = {**ctx, 'es_var': True}   # una variable puede ser fondo de un botón: el azul se queda
                 rr, gg, bb, _ = parsear(RE_COLOR.search(valor).group(0))
                 papel = papel_var(nombre, oklch(rr, gg, bb)[0])
             else:
                 papel = papel_prop(nombre)
                 if not papel: continue
             nuevo = reemplazar(valor, papel, ctx)
+            ctx.pop('es_var', None)
             if nuevo != valor:
                 nuevas.append(f'  {nombre}: {nuevo}{" !important" if d.important else ""};')
         if nuevas:

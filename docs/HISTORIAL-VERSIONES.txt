@@ -1,3 +1,65 @@
+STIIMPYS v65 — LA MISMA ESTÉTICA EN TODA LA TIENDA, LETRAS NUEVAS
+==================================================================
+Incluye todo lo de la v64 y anteriores. Las notas de antes están en
+docs/HISTORIAL-VERSIONES.txt.
+
+CÓMO SUBIRLO
+------------
+Igual que siempre. No hay variables nuevas.
+
+1 · TODA LA TIENDA CON EL ESTILO DEL INICIO
+-------------------------------------------
+Catálogo, ficha, carrito, pago, cuenta, términos, páginas de marca/categoría/
+talla/guías y la 404 ahora usan el tema "tinta" del inicio: fondo casi negro,
+letra crema, azul de Stiimpys, etiquetas en mono, mismo encabezado (cristal
+oscuro) y mismo pie. El panel no cambia.
+- <html class="home tinta"> en las páginas públicas.
+- css/tienda/tinta.css: letras, fichas de diseño, encabezado, botones,
+  tarjetas, títulos y pie (lo que antes era solo del inicio).
+- css/tienda/tinta-auto.css: GENERADA por herramientas/generar-tinta.py, que
+  lee las hojas de la tienda y voltea sus colores claros fijos (igual que
+  generar-tema.py hace con el panel). Si cambian las hojas de la tienda:
+  pip install tinycss2 → python3 herramientas/generar-tinta.py →
+  npm run construir.
+- Botón "Comprar ahora" en crema (lo más visible); avisos de promoción con
+  colores que se leen sobre tinta.
+
+2 · LETRAS MÁS PROFESIONALES
+----------------------------
+Bebas Neue / Playfair / DM Sans → Geist (títulos y texto), Instrument Serif
+en cursiva (acentos: "Recién *llegadas*") y Geist Mono (etiquetas). Las tres
+son libres (OFL) y van en css/fuentes/.
+
+3 · CORTINA DE ENTRADA
+----------------------
+En la caja ya no pasan fotos: va el logo de Stiimpys, que entra girando,
+sigue girando y sale girando. Sale cada vez que se abre el inicio; se salta
+con clic o tecla. Si la dirección trae ancla (inicio.html#comofunciona) no
+sale y va directo a la sección.
+
+4 · SCROLL
+----------
+- Mientras la cortina está encima la página no se puede bajar (antes, con
+  mucho scroll, sobre todo en celular, la página quedaba a media altura y el
+  inicio se animaba sin verse).
+- Al abrir el inicio empieza arriba (el navegador ya no regresa a la posición
+  de la visita anterior bajo la cortina).
+- La cinta gigante ya no se dispara con scroll muy rápido.
+- La red de seguridad del <head> también suelta el scroll a los 8 s.
+
+5 · QUITADO
+-----------
+El cursor que decía "Ver/Explorar/Arrastra" y la pastilla "Ver prenda" de las
+tarjetas.
+
+PRUEBAS
+-------
+pruebas/v65-navegador.py (40). v63 (19), v60 (43), v39 (78), v38 (93), v33,
+v35, v40-xss, v41, v42, v43, v48, v49, v55, v57 sin fallas; servidor sin fallas
+(pruebas/RESULTADOS-v65.md). npm run revisar sigue marcando los archivos de
+Reels/Estudio que llegaron con main el 02/12 (ver la v63).
+
+
 STIIMPYS v63 — INICIO CON GSAP: CORTINA MÁS LARGA Y MÁS ANIMACIONES
 =====================================================================
 Incluye todo lo de la v60 (y lo de v61/v62 que ya estaba en main). Las notas

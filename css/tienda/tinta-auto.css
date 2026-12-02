@@ -39,6 +39,9 @@ html.tinta .m-nav:hover {
 html.tinta .of-antes {
   color: #62656c;
 }
+html.tinta .of-ahora {
+  color: #ff998a;
+}
 html.tinta .apartada-corner {
   background: rgba(0,0,0,0.75);
 }
@@ -67,8 +70,8 @@ html.tinta .card-img {
 }
 html.tinta .card-price {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .skeleton-card {
   background: #111419;
@@ -99,8 +102,8 @@ html.tinta .wishlist-panel {
 }
 html.tinta .wishlist-panel-header h3 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .wishlist-panel-count {
   font-family: var(--i-sans), sans-serif;
@@ -113,8 +116,11 @@ html.tinta .wl-item-img {
 }
 html.tinta .wl-item-price {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+html.tinta .wl-btn-remove:hover {
+  color: #ff988f;
 }
 html.tinta .pd-overlay {
   background: rgba(0,0,0,0.6);
@@ -145,18 +151,18 @@ html.tinta .pd-nav:hover {
 }
 html.tinta .pd-name {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .pd-price {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .pd-desc-title {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .pd-actions {
   background: rgba(18,20,26,0.75);
@@ -174,8 +180,8 @@ html.tinta .pd-close {
 }
 html.tinta .pd-similar-title {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .pd-sim-card {
   font-family: var(--i-sans), sans-serif;
@@ -185,8 +191,8 @@ html.tinta .pd-sim-img {
 }
 html.tinta .pd-sim-price {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 @media (max-width: 480px) {
 html.tinta .header-actions .btn-ig {
@@ -222,8 +228,8 @@ html.tinta .sort-opt {
 }
 html.tinta .sidebar-head :is(h2, h3) {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .sidebar-clear {
   font-family: var(--i-sans), sans-serif;
@@ -233,8 +239,8 @@ html.tinta .ftoggle {
 }
 html.tinta .ftoggle .lbl {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .fpill {
   background: #111419;
@@ -248,8 +254,8 @@ html.tinta .fprice-range::-moz-range-thumb {
 }
 html.tinta .card .card-row .card-price {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .filters-fab {
   background: #111419;
@@ -263,8 +269,8 @@ html.tinta .filter-drawer {
 }
 html.tinta .filter-drawer-head :is(h2, h3) {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .filter-drawer-foot button {
   font-family: var(--i-sans), sans-serif;
@@ -305,8 +311,8 @@ html.tinta .bz-tab.active .bz-tab-n {
 }
 html.tinta .bz-panel-head h3 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
   color: var(--black, var(--i-cream, #f3efe7));
 }
 html.tinta .bz-panel-head p {
@@ -332,8 +338,8 @@ html.tinta .rs-resumen {
 }
 html.tinta .rs-nota-num {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
   color: var(--black, var(--i-cream, #f3efe7));
 }
 html.tinta .rs-nota-total {
@@ -353,8 +359,8 @@ html.tinta .rs-card {
 }
 html.tinta .rs-avatar {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .rs-autor {
   color: var(--text-dark, var(--i-cream, #f3efe7));
@@ -370,19 +376,20 @@ html.tinta .rs-fecha {
 }
 html.tinta .wl-resumen-total {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .wl-aviso {
   font-family: var(--i-sans), sans-serif;
+  color: #ecb257;
 }
 html.tinta .wl-grupo {
   background: #111419;
 }
 html.tinta .wl-grupo-inicial {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .wl-item {
   background: var(--gray, #181b20);
@@ -393,13 +400,19 @@ html.tinta .wl-item:hover {
 html.tinta .wl-item-sello {
   background: rgba(0,0,0,0.75);
 }
+html.tinta .wl-btn-remove:hover {
+  color: var(--danger, #ff9793);
+}
 html.tinta .wl-vacio-titulo {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .wl-vaciar {
   font-family: var(--i-sans), sans-serif;
+}
+html.tinta .wl-vaciar:hover {
+  color: var(--danger, #ff9793);
 }
 html.tinta .card-subasta {
   font-family: var(--i-sans), system-ui, sans-serif;
@@ -410,6 +423,9 @@ html.tinta .card-subasta.cerrada {
 html.tinta .card-subasta-punto {
   background: #111419;
 }
+html.tinta .card-price.es-subasta {
+  color: #8bbdff;
+}
 html.tinta .card-price-tag {
   font-family: var(--i-sans), system-ui, sans-serif;
   color: #6f727a;
@@ -418,14 +434,23 @@ html.tinta .sb-caja.cerrada {
   border-color: rgba(243,239,231,0.172);
   background: rgba(243,239,231,0.03);
 }
+html.tinta .sb-etiqueta {
+  color: var(--bz-color, #8bbdff);
+}
 html.tinta .sb-etiqueta.gris {
   color: #6f727a;
+}
+html.tinta .sb-etiqueta.verde {
+  color: #7bd49c;
 }
 html.tinta .sb-reloj {
   font-family: var(--i-sans), system-ui, sans-serif;
   color: var(--i-cream, #f3efe7);
   background: #111419;
   border: 1px solid rgba(243,239,231,0.115);
+}
+html.tinta .sb-reloj.urge {
+  color: #ff9793;
 }
 html.tinta .sb-reloj.fin {
   color: #6f727a;
@@ -435,17 +460,24 @@ html.tinta .sb-cifra-label {
 }
 html.tinta .sb-cifra-monto {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
+  color: var(--bz-color, #8bbdff);
 }
 html.tinta .sb-caja.cerrada .sb-cifra-monto {
   color: var(--i-cream, #f3efe7);
+}
+html.tinta .sb-caja.gane    .sb-cifra-monto {
+  color: #7bd49c;
 }
 html.tinta .sb-cur {
   color: #6f727a;
 }
 html.tinta .sb-cifra-pie {
   color: #898c94;
+}
+html.tinta .sb-vas-ganando {
+  color: #7bd49c;
 }
 html.tinta .sb-vas-ganando span {
   color: #a4c8b2;
@@ -459,14 +491,14 @@ html.tinta .sb-monto-fila {
 }
 html.tinta .sb-monto-signo {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
   color: #6f727a;
 }
 html.tinta .sb-monto-fila input {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
   color: var(--i-cream, #f3efe7);
 }
 html.tinta .sb-saltos button {
@@ -474,6 +506,9 @@ html.tinta .sb-saltos button {
   border: 1.5px solid rgba(243,239,231,0.138);
   font-family: var(--i-sans), sans-serif;
   color: #afb2ba;
+}
+html.tinta .sb-saltos button:hover {
+  color: var(--bz-color, #8bbdff);
 }
 html.tinta .sb-identidad.con-cuenta {
   background: #111419;
@@ -498,23 +533,38 @@ html.tinta .sb-identidad-campos input {
 html.tinta .sb-arroba i {
   color: #6f727a;
 }
+html.tinta .sb-identidad-link {
+  color: var(--bz-color, #8bbdff);
+}
+html.tinta .sb-error {
+  color: #ff9793;
+}
 html.tinta .sb-btn, html.tinta .sb-btn-wa {
   font-family: var(--i-sans), sans-serif;
 }
 html.tinta .sb-historial summary {
   color: #6f727a;
 }
+html.tinta .sb-historial summary:hover {
+  color: var(--bz-color, #8bbdff);
+}
 html.tinta .sb-fila {
   background: #111419;
+}
+html.tinta .sb-fila.mia .sb-fila-user {
+  color: var(--bz-color, #8bbdff);
 }
 html.tinta .sb-fila-user {
   color: #afb2ba;
 }
 html.tinta .sb-fila-monto {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
   color: var(--i-cream, #f3efe7);
+}
+html.tinta .sb-fila.top .sb-fila-monto {
+  color: var(--bz-color, #8bbdff);
 }
 html.tinta .sb-reglas {
   color: #6f727a;
@@ -533,6 +583,9 @@ html.tinta .sb-mp-x {
   background: rgba(243,239,231,0.072);
   color: #afb2ba;
 }
+html.tinta .sb-mp-x:hover {
+  color: #ff9793;
+}
 html.tinta .sb-prenda {
   border-bottom: 1px solid rgba(243,239,231,0.092);
 }
@@ -545,16 +598,25 @@ html.tinta .sb-prenda-marca {
 html.tinta .sb-prenda-nombre {
   color: var(--i-cream, #f3efe7);
 }
+html.tinta .sb-prenda-link {
+  color: #8bbdff;
+}
 html.tinta .card-quick-sb {
   font-family: var(--i-sans), system-ui, sans-serif;
 }
 html.tinta .card-quick-sb.cerrada {
   background: rgba(0,0,0,0.75);
 }
+html.tinta .sb-reserva {
+  color: #f5ab69;
+}
+html.tinta .sb-reserva.ok {
+  color: #7bd49c;
+}
 html.tinta .cierra-hoy-head h2 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
   color: var(--i-cream, #f3efe7);
 }
 html.tinta .cierra-hoy-head p {
@@ -581,8 +643,9 @@ html.tinta .ch-bazar {
 }
 html.tinta .ch-monto {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
+  color: #8bbdff;
 }
 html.tinta .ch-monto span {
   font-family: var(--i-sans), system-ui, sans-serif;
@@ -592,8 +655,8 @@ html.tinta .ch-monto span {
 /* ── css/tienda/inicio.css ── */
 html.tinta .h-section-head h2 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .h-hero {
   background: linear-gradient(150deg, #181b20 0%, #1a1c22 55%, #202329 100%);
@@ -606,19 +669,22 @@ html.tinta .h-tabs a.active {
 }
 html.tinta .h-hero h1 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .h-btn-wa {
   background: #111419;
+}
+html.tinta .h-btn-wa:hover {
+  color: #76d78c;
 }
 html.tinta .h-stat {
   background: rgba(18,20,26,0.72);
 }
 html.tinta .h-stat-num {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .h-collage-item {
   background: linear-gradient(145deg, #1a1c22, #24272d);
@@ -635,8 +701,8 @@ html.tinta .h-cat::after {
 }
 html.tinta .h-cat-name {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .h-brand {
   background: #111419;
@@ -646,13 +712,13 @@ html.tinta .h-step {
 }
 html.tinta .h-step-num {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .h-about h2 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .h-fact {
   background: rgba(243,239,231,0.014);
@@ -665,16 +731,16 @@ html.tinta .h-cta {
 }
 html.tinta .h-cta h2 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .h-vender-tag {
   background: rgba(243,239,231,0.036);
 }
 html.tinta .h-vender h2 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .h-btn-vender {
   background: #111419;
@@ -693,8 +759,8 @@ html.tinta .h-crumb {
 }
 html.tinta main .hero.h-shop-hero :is(h1, h2) {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .h-nav-cta-ghost {
   background: #111419;
@@ -708,21 +774,21 @@ html.tinta .bz-logo {
 }
 html.tinta .bz-logo-txt {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .bz-head-info h2 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .bz-link {
   background: #111419;
 }
 html.tinta .hero-slugs {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .hero-mas {
   font-family: var(--i-sans), sans-serif;
@@ -739,21 +805,21 @@ html.tinta .hb-logo {
 }
 html.tinta .hb-logo-txt {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .hb-name {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .hb-btn {
   background: #111419;
 }
 html.tinta .hb-head-logo {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
   border: 3px solid rgba(243,239,231,0.14);
 }
 html.tinta .hb-vacio {
@@ -764,32 +830,32 @@ html.tinta .h-bazar {
 }
 html.tinta .h-bazar-logo {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta footer.site-footer {
   background: linear-gradient(to bottom, rgba(18,20,26,0.6), #24272d);
 }
 html.tinta .sf-logo {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .legal-destacado {
   background: #111419;
 }
 html.tinta .legal-destacado h2 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .legal-indice a {
   background: #111419;
 }
 html.tinta .legal-sec h2 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .legal-sec-fuerte {
   background: #111419;
@@ -825,15 +891,18 @@ html.tinta .ct-btn-suave {
 html.tinta .ct-btn-salir {
   background: #111419;
 }
+html.tinta .ct-error {
+  color: #ff9892;
+}
 html.tinta .ct-avatar {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .ct-lado :is(h2, h3) {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .ct-wl {
   background: #111419;
@@ -852,8 +921,8 @@ html.tinta .ct-resumen-dato {
 }
 html.tinta .ct-resumen-dato b {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .ct-compra, html.tinta .ct-fav {
   background: #111419;
@@ -861,27 +930,33 @@ html.tinta .ct-compra, html.tinta .ct-fav {
 html.tinta .ct-compra-foto img, html.tinta .ct-fav-foto img, html.tinta .ct-compra-sinfoto {
   background: var(--gray, #1b1e24);
 }
+html.tinta .ct-resena-hecha {
+  color: #7bd4a0;
+}
 html.tinta .ct-mini-btn {
   font-family: var(--i-sans), sans-serif;
   background: #111419;
+}
+html.tinta .ct-mini-btn-quitar:hover {
+  color: var(--danger, #ff9793);
 }
 html.tinta .ct-reputacion {
   background: var(--card-gradient, linear-gradient(160deg, #111419, #16181e));
 }
 html.tinta .ct-rep-num {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .ct-vacio-titulo {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .ct-foto {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .ct-foto-lapiz {
   background: #111419;
@@ -900,8 +975,8 @@ html.tinta .ct-modal {
 }
 html.tinta .ct-modal-titulo {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .ct-modal-close:hover {
   background: rgba(243,239,231,0.072);
@@ -924,8 +999,17 @@ html.tinta #cfComentario {
   font-family: var(--i-sans), sans-serif;
   background: #111419;
 }
+html.tinta .cf-error {
+  color: #ff9892;
+}
 html.tinta .ct-pw-ojo {
   color: var(--muted, #6f727a);
+}
+html.tinta .ct-pw-ojo:hover {
+  color: var(--accent, #8bbdff);
+}
+html.tinta .ct-pw-ojo.viendo {
+  color: var(--accent, #8bbdff);
 }
 html.tinta .ct-pw-barra {
   background: rgba(243,239,231,0.1);
@@ -936,17 +1020,33 @@ html.tinta .ct-pw-barra span.media {
 html.tinta .ct-pw-nivel-txt {
   color: var(--muted, #6f727a);
 }
+html.tinta .ct-pw-nivel-txt.floja {
+  color: #ff988d;
+}
+html.tinta .ct-pw-nivel-txt.media {
+  color: #f6ad4c;
+}
+html.tinta .ct-pw-nivel-txt.fuerte {
+  color: #70d791;
+}
 html.tinta .ct-pw-reglas li {
   color: var(--muted, #6f727a);
 }
 html.tinta .ct-pw-punto {
   border: 1.5px solid rgba(243,239,231,0.23);
 }
+html.tinta .ct-pw-reglas li.ok {
+  color: #70d791;
+}
 html.tinta .ct-pw-reglas li.ok .ct-pw-punto::after {
   border: solid rgba(243,239,231,0.14);
 }
 html.tinta .ct-olvide {
   font-family: var(--i-sans), system-ui, sans-serif;
+  color: var(--accent, #8bbdff);
+}
+html.tinta .ct-ok {
+  color: #7bd49c;
 }
 html.tinta .ct-sb {
   background: #111419;
@@ -956,12 +1056,24 @@ html.tinta .ct-sb-foto {
   background: #1c1f25;
   color: #6f727a;
 }
+html.tinta .ct-sb-estado.urge {
+  color: #ff9891;
+}
+html.tinta .ct-sb-estado.gane {
+  color: #7bd49c;
+}
+html.tinta .ct-sb-estado.bien {
+  color: #8bbdff;
+}
 html.tinta .ct-sb-estado.gris {
   background: rgba(243,239,231,0.036);
   color: #6f727a;
 }
 html.tinta .ct-sb-reloj {
   color: #afb2ba;
+}
+html.tinta .ct-sb-reloj.urge {
+  color: #ff9793;
 }
 html.tinta .ct-sb-reloj.fin {
   color: #6f727a;
@@ -971,6 +1083,9 @@ html.tinta .ct-sb-marca {
 }
 html.tinta .ct-sb-nombre {
   color: var(--i-cream, #f3efe7);
+}
+html.tinta .ct-sb-nombre:hover {
+  color: #8bbdff;
 }
 html.tinta .ct-sb-bazar {
   color: #6f727a;
@@ -984,12 +1099,27 @@ html.tinta .ct-sb-cifras b {
 html.tinta .ct-sb-cifras .cur {
   color: #6f727a;
 }
+html.tinta .ct-sb-nota {
+  color: #f5ab69;
+}
 html.tinta .ct-sb-btn.fantasma {
   color: #afb2ba;
   border: 1.5px solid rgba(243,239,231,0.161);
 }
+html.tinta .ct-sb-btn.fantasma:hover {
+  color: #8bbdff;
+}
 html.tinta .ct-sb-explica {
   color: #6f727a;
+}
+html.tinta .ct-ayuda.ok {
+  color: #70d791;
+}
+html.tinta .ct-ayuda.mal {
+  color: var(--danger, #ff9988);
+}
+html.tinta .ct-pw-reglas li .ct-si {
+  color: #70d791;
 }
 html.tinta .ct-pw-reglas li .ct-no {
   color: rgba(243,239,231,0.322);
@@ -1014,8 +1144,8 @@ html.tinta {
 }
 html.tinta h1, html.tinta h2, html.tinta h3, html.tinta .view-title, html.tinta .brand-name, html.tinta .sidebar-logo-text, html.tinta .topbar-title, html.tinta .pp-nombre, html.tinta .bz-head-info h2, html.tinta .hb-name, html.tinta .legal-sec h2 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .h-card-img img, html.tinta .card-img img, html.tinta .pp-thumb img, html.tinta .h-cat img {
   background: linear-gradient(145deg, #1a1c22, #24272d);
@@ -1029,14 +1159,17 @@ html.tinta .mnt-caja {
 }
 html.tinta .mnt-marca {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
   color: var(--text2, #9ca0a7);
+}
+html.tinta .mnt-marca span {
+  color: var(--accent, #8bbdff);
 }
 html.tinta .mnt-titulo {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
   color: var(--black, var(--i-cream, #f3efe7));
 }
 html.tinta .mnt-msg {
@@ -1070,13 +1203,25 @@ html.tinta .an-card {
 html.tinta .an-card-img {
   background: #202329;
 }
+html.tinta .an-tag--novedad {
+  color: #8dbcff;
+}
+html.tinta .an-tag--rebaja {
+  color: #ff9988;
+}
+html.tinta .an-tag--aviso {
+  color: #e8b36c;
+}
+html.tinta .an-tag--apertura {
+  color: #79d4a2;
+}
 html.tinta .an-tag--dest {
   color: var(--i-ink, #0b0c10);
 }
 html.tinta .an-card-tit {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .an-card-pie {
   border-top: 1px solid rgba(243,239,231,0.081);
@@ -1099,8 +1244,8 @@ html.tinta .an-modal-img {
 }
 html.tinta .an-modal-tit {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .an-modal-res {
   border-bottom: 1px solid rgba(243,239,231,0.103);
@@ -1110,8 +1255,8 @@ html.tinta .an-modal-cuerpo {
 }
 html.tinta .an-modal-cuerpo h2 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 
 /* ── css/tienda/inicio-premium.css ── */
@@ -1128,8 +1273,8 @@ html.tinta.home {
 }
 html.tinta.home .logo {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta.home .h-nav-cta {
   color: var(--i-ink, #0b0c10);
@@ -1147,39 +1292,39 @@ html.tinta.home .h-tabs a.active {
 }
 html.tinta.home #heroTitulo {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta.home .h-stat-num {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta.home .h-section-head h2 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta.home .h-card-img {
   background: var(--pm-mid, #202329);
 }
 html.tinta.home .h-step-num {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta.home .h-about > div:first-child h2 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta.home .h-cta .h-btn-primary {
   background: #111419;
 }
 html.tinta.home .sf-logo {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta.home .hb-oficial {
   color: var(--i-ink, #0b0c10);
@@ -1221,6 +1366,7 @@ html.tinta .tp-bolsa {
 }
 html.tinta .tp-vol {
   background: #2f250b;
+  color: #d9b980;
 }
 html.tinta .tp-vol.ok {
   background: #1b1d23;
@@ -1243,6 +1389,10 @@ html.tinta .tp-btn.claro:hover {
 }
 html.tinta .tp-promo {
   background: #2f250b;
+  color: #d9b980;
+}
+html.tinta .tp-vistas {
+  color: #ff9989;
 }
 html.tinta .tp-promobar {
   color: var(--i-ink, #0b0c10);
@@ -1311,6 +1461,9 @@ html.tinta .tp-envio-res em {
 html.tinta .tp-envio-res small {
   color: #888c93;
 }
+html.tinta .tp-envio-res .tp-mal {
+  color: #ff988d;
+}
 html.tinta .tp-envio-res .tp-gris {
   color: #888c93;
 }
@@ -1324,6 +1477,12 @@ html.tinta .tp-mis:hover {
 }
 html.tinta .tp-info-lista li .ico {
   color: #888c93;
+}
+html.tinta .tp-promo .ico {
+  color: #ecb163;
+}
+html.tinta .tp-vistas .ico {
+  color: #ff9989;
 }
 @media (max-width: 430px) {
 html.tinta .tp-moneda .tp-mon-corto {
@@ -1347,7 +1506,14 @@ html.tinta .wl-nota {
   color: var(--text2, #9ca0a7);
 }
 html.tinta .pp-aviso-pago {
+  color: #e8b36c;
   background: rgba(52,35,0,0.16);
+}
+html.tinta .pp-aviso-pago svg {
+  color: #f1af5d;
+}
+html.tinta .wl-item-en-pago .wl-item-sub {
+  color: #e8b36c;
 }
 html.tinta .ca-fondo {
   background: rgba(0,0,0,0.62);
@@ -1359,6 +1525,7 @@ html.tinta .ca-hoja {
 }
 html.tinta .ca-cab h2 {
   font: 800 18px/1.2 var(--i-sans), system-ui, sans-serif !important;
+  color: #7ed499;
 }
 html.tinta .ca-x {
   background: #1c1f25;
@@ -1374,9 +1541,10 @@ html.tinta .ca-prenda small {
   color: #80838b;
 }
 html.tinta .ca-precio {
-  font: 600 24px/1.1 var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font: 400 24px/1.1 var(--i-disp), sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
+  color: var(--accent, #8bbdff);
 }
 html.tinta .ca-sub {
   background: #171a20;
@@ -1385,9 +1553,9 @@ html.tinta .ca-sub p span {
   color: #80838b;
 }
 html.tinta .ca-total {
-  font: 600 30px/1.1 var(--i-disp), sans-serif !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.035em !important;
+  font: 400 30px/1.1 var(--i-disp), sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: .01em !important;
 }
 html.tinta .ca-total s {
   font: 500 15px var(--i-sans), sans-serif;
@@ -1396,8 +1564,14 @@ html.tinta .ca-total s {
 html.tinta .ca-total .cur {
   color: #80838b;
 }
+html.tinta .ca-ok-txt {
+  color: #7ed499;
+}
 html.tinta .ca-barra {
   background: #25282e;
+}
+html.tinta .ca-btn.suave {
+  color: var(--accent, #8bbdff);
 }
 html.tinta .ca-seguir {
   font: 600 14px var(--i-sans), sans-serif;
@@ -1424,6 +1598,12 @@ html.tinta.home main .hero.h-shop-hero {
     radial-gradient(90% 70% at 0% 100%, rgba(243,239,231,0.06) 0%, transparent 60%),
     var(--pm-paper);
 }
+html.tinta .hero-slugs a:hover {
+  color: var(--pm-accent, #8bbdff);
+}
+html.tinta .ct-aviso-carrito input {
+  accent-color: var(--azul, #8dbcff);
+}
 
 /* ── css/tienda/resenas.css ── */
 html.tinta .rv-prom {
@@ -1442,6 +1622,9 @@ html.tinta .rv-card {
 html.tinta .rv-fotos {
   background: #1c1f25;
 }
+html.tinta .rv-ok {
+  color: #7fd499;
+}
 html.tinta .rv-cuerpo small {
   color: var(--muted, #7d8087);
 }
@@ -1456,6 +1639,7 @@ html.tinta .rv-visor button {
 /* ── css/tienda/extras.css ── */
 html.tinta .ex-sello {
   background: #191c22;
+  color: #88d19f;
 }
 html.tinta .ex-medidas dl div {
   background: var(--paper, #111419);
@@ -1492,26 +1676,26 @@ html.tinta {
 }
 html.tinta .logo {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .h-nav-cta {
   color: var(--i-ink, #0b0c10);
 }
 html.tinta .h-shop-hero :is(h1, h2) {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .pp-nombre {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta footer.site-footer .sf-logo {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 
 /* ── css/tienda/prenda.css ── */
@@ -1530,13 +1714,13 @@ html.tinta .pp-ampliar {
 }
 html.tinta .pp-nombre {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .pp-precio {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .pp-btn-fav, html.tinta .pp-btn-share {
   background: #111419;
@@ -1547,29 +1731,38 @@ html.tinta .pp-bazar {
 }
 html.tinta .pp-bazar-inicial {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .pp-ficha h2, html.tinta .pp-desc h2, html.tinta .pp-envio h2 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .pp-vacio h1 {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .pp-barra {
   background: rgba(18,20,26,0.97);
 }
 html.tinta .pp-barra-precio {
   font-family: var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .pp-sk {
   background: linear-gradient(90deg, #1d2026 25%, #181b20 50%, #1d2026 75%);
+}
+html.tinta .pp-ahorro {
+  color: #6cd894;
+}
+html.tinta .pp-bz-ventas {
+  color: #6cd894;
+}
+html.tinta .pp-apartada {
+  color: #f1af5d;
 }
 html.tinta .pp-antes {
   color: var(--muted, #6b6e75);
@@ -1596,14 +1789,14 @@ html.tinta :where(.ck, .cr, .ca-hoja) :is(h2, h3) {
   font-family: var(--i-sans), system-ui, sans-serif;
 }
 html.tinta .ck-logo {
-  font: 600 30px/1 var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font: 400 30px/1 var(--i-disp), sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .ck h1 {
-  font: 600 46px/1 var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font: 400 46px/1 var(--i-disp), sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .ck-sug {
   border: 1px solid #343d51;
@@ -1616,6 +1809,9 @@ html.tinta .ck-paq-der em {
 }
 html.tinta .ck-paq-der em.gratis {
   background: #1c1f25;
+}
+html.tinta .ck-met.paypal input {
+  accent-color: #e8b44e;
 }
 html.tinta .ck-sello-met.paypal {
   color: var(--i-cream, #f3efe7);
@@ -1641,6 +1837,7 @@ html.tinta .ck-pagar.spei:hover {
 html.tinta .ck-aviso {
   background: #171a20;
   border: 1px solid #4e3914;
+  color: #ddb781;
 }
 html.tinta .ck-aviso.mal {
   background: #191b21;
@@ -1650,14 +1847,15 @@ html.tinta .ck-aviso.mal {
 html.tinta .ck-aviso.ok {
   background: #181a20;
   border-color: #244532;
+  color: #91cfa5;
 }
 html.tinta .ck-hilo {
   background: #4c4f56;
 }
 html.tinta .ck-tag h2 {
-  font: 600 28px/1 var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font: 400 28px/1 var(--i-disp), sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .ck-tag h2 small {
   font: 500 14px var(--i-sans), sans-serif;
@@ -1675,17 +1873,17 @@ html.tinta .ck-cupon button:hover {
   color: var(--i-ink, #0b0c10);
 }
 html.tinta .ck-total b {
-  font: 600 44px/1 var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font: 400 44px/1 var(--i-disp), sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .ck-total b small {
   font: 600 14px var(--i-sans), sans-serif;
 }
 html.tinta .ck-sello {
-  font: 600 30px/1 var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font: 400 30px/1 var(--i-disp), sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .ck-icono.mal {
   background: #191b21;
@@ -1701,12 +1899,14 @@ html.tinta .ck-mp-fotos img, html.tinta .ck-mp-fotos span {
 }
 html.tinta .ck-mp-der em.ok {
   background: #1c1f25;
+  color: #91cfa5;
 }
 html.tinta .ck-mp-der em.azul {
   background: #1e2127;
 }
 html.tinta .ck-mp-der em.ambar {
   background: #302509;
+  color: #e0b678;
 }
 html.tinta .ck-mp-der em.gris {
   background: #1e2127;
@@ -1716,9 +1916,9 @@ html.tinta .ck-aside {
   background: #1e2127;
 }
 html.tinta .ck-barra b {
-  font: 600 28px/1 var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font: 400 28px/1 var(--i-disp), sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 }
 @media print {
@@ -1745,6 +1945,7 @@ html.tinta .ck-resto.vencido .ck-resto-barra {
 html.tinta .ck-cuenta {
   background: #171a20;
   border: 1px solid #4e3914;
+  color: #ddb781;
 }
 html.tinta .ck-cuenta.poca {
   background: #191b21;
@@ -1767,9 +1968,9 @@ html.tinta .ck-fija {
   border-top: 1px solid rgba(243,239,231,0.14);
 }
 html.tinta .ck-fija b {
-  font: 600 28px/1 var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font: 400 28px/1 var(--i-disp), sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 }
 html.tinta .ck-nota {
@@ -1787,6 +1988,9 @@ html.tinta .ck-frec-puntos i {
 html.tinta .ck-frec-puntos i.on {
   background: #111419;
 }
+html.tinta .ck-cumple small {
+  color: #ff9988;
+}
 html.tinta .ck-ref {
   background: #191c21;
   color: var(--ink, var(--i-cream, #f3efe7));
@@ -1794,9 +1998,9 @@ html.tinta .ck-ref {
 
 /* ── css/tienda/carrito-pagina.css ── */
 html.tinta .cr-cab h1 {
-  font: 600 46px/1 var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font: 400 46px/1 var(--i-disp), sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .cr-cab h1 small {
   font: 600 16px var(--i-sans), sans-serif;
@@ -1813,9 +2017,9 @@ html.tinta .cr-bz {
   border-bottom: 1px solid rgba(243,239,231,0.14);
 }
 html.tinta .cr-bz-ini {
-  font: 600 20px var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font: 400 20px var(--i-disp), sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .cr-prog {
   border-bottom: 1px solid rgba(243,239,231,0.14);
@@ -1837,13 +2041,16 @@ html.tinta .cr-link {
   font: 600 14px var(--i-sans), sans-serif;
 }
 html.tinta .cr-precio b {
-  font: 600 30px/1 var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font: 400 30px/1 var(--i-disp), sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .cr-fuera {
   border-top: 1px solid rgba(243,239,231,0.14);
   background: #14171d;
+}
+html.tinta .cr-item-fuera.en-pago .cr-motivo {
+  color: #e8b36c;
 }
 html.tinta .cr-resumen {
   background: #111419;
@@ -1870,6 +2077,9 @@ html.tinta .cr-btn-suave {
 html.tinta .cr-btn-suave:hover {
   background: #19263d;
 }
+html.tinta .cr-alt {
+  color: #70d791;
+}
 html.tinta .cr-vacio {
   background: #111419;
   border: 1px solid rgba(243,239,231,0.14);
@@ -1878,14 +2088,14 @@ html.tinta .cr-vacio-ic {
   color: #3c3f45;
 }
 html.tinta .cr-vacio h1 {
-  font: 600 40px/1 var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font: 400 40px/1 var(--i-disp), sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .cr-recos h2 {
-  font: 600 30px/1 var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font: 400 30px/1 var(--i-disp), sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 html.tinta .cr-recos li {
   background: #111419;
@@ -1895,9 +2105,9 @@ html.tinta .cr-recos li > a {
   background: #1e2127;
 }
 html.tinta .cr-recos li b {
-  font: 600 24px/1.1 var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font: 400 24px/1.1 var(--i-disp), sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 @media (max-width: 900px) {
 html.tinta .cr-fija {
@@ -1905,9 +2115,9 @@ html.tinta .cr-fija {
   border-top: 1px solid rgba(243,239,231,0.14);
 }
 html.tinta .cr-fija b {
-  font: 600 28px/1 var(--i-disp), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font: 400 28px/1 var(--i-disp), sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
 }
 }
 html.tinta .cr-resumen dl div.cr-outfit-tip {

@@ -1,60 +1,35 @@
-STIIMPYS v65 — LA MISMA ESTÉTICA EN TODA LA TIENDA, LETRAS NUEVAS
-==================================================================
-Incluye todo lo de la v64 y anteriores. Las notas de antes están en
-docs/HISTORIAL-VERSIONES.txt.
+STIIMPYS v66 — TÍTULOS EN ANTON, LOGO SIN FONDO Y CONTRASTE REVISADO
+====================================================================
+Incluye todo lo de la v65 y anteriores (notas en docs/HISTORIAL-VERSIONES.txt).
+No hay variables nuevas.
 
-CÓMO SUBIRLO
-------------
-Igual que siempre. No hay variables nuevas.
+1 · TÍTULOS EN ANTON
+--------------------
+Los títulos de toda la tienda (inicio, catálogo, ficha, carrito, pago,
+cuenta, términos, páginas de marca/categoría y 404) van en Anton, en
+mayúsculas; la segunda parte del título va en contorno ("RECIÉN [LLEGADAS]").
+En celular la segunda parte va en azul claro (se lee mejor en pantalla chica).
+El texto normal sigue en Geist y las etiquetas en Geist Mono. Anton es libre
+(OFL), va en css/fuentes/anton-*.woff2.
 
-1 · TODA LA TIENDA CON EL ESTILO DEL INICIO
--------------------------------------------
-Catálogo, ficha, carrito, pago, cuenta, términos, páginas de marca/categoría/
-talla/guías y la 404 ahora usan el tema "tinta" del inicio: fondo casi negro,
-letra crema, azul de Stiimpys, etiquetas en mono, mismo encabezado (cristal
-oscuro) y mismo pie. El panel no cambia.
-- <html class="home tinta"> en las páginas públicas.
-- css/tienda/tinta.css: letras, fichas de diseño, encabezado, botones,
-  tarjetas, títulos y pie (lo que antes era solo del inicio).
-- css/tienda/tinta-auto.css: GENERADA por herramientas/generar-tinta.py, que
-  lee las hojas de la tienda y voltea sus colores claros fijos (igual que
-  generar-tema.py hace con el panel). Si cambian las hojas de la tienda:
-  pip install tinycss2 → python3 herramientas/generar-tinta.py →
-  npm run construir.
-- Botón "Comprar ahora" en crema (lo más visible); avisos de promoción con
-  colores que se leen sobre tinta.
-
-2 · LETRAS MÁS PROFESIONALES
-----------------------------
-Bebas Neue / Playfair / DM Sans → Geist (títulos y texto), Instrument Serif
-en cursiva (acentos: "Recién *llegadas*") y Geist Mono (etiquetas). Las tres
-son libres (OFL) y van en css/fuentes/.
-
-3 · CORTINA DE ENTRADA
-----------------------
-En la caja ya no pasan fotos: va el logo de Stiimpys, que entra girando,
-sigue girando y sale girando. Sale cada vez que se abre el inicio; se salta
-con clic o tecla. Si la dirección trae ancla (inicio.html#comofunciona) no
-sale y va directo a la sección.
-
-4 · SCROLL
-----------
-- Mientras la cortina está encima la página no se puede bajar (antes, con
-  mucho scroll, sobre todo en celular, la página quedaba a media altura y el
-  inicio se animaba sin verse).
-- Al abrir el inicio empieza arriba (el navegador ya no regresa a la posición
-  de la visita anterior bajo la cortina).
-- La cinta gigante ya no se dispara con scroll muy rápido.
-- La red de seguridad del <head> también suelta el scroll a los 8 s.
-
-5 · QUITADO
+2 · CORTINA
 -----------
-El cursor que decía "Ver/Explorar/Arrastra" y la pastilla "Ver prenda" de las
-tarjetas.
+El logo de Stiimpys ya no lleva fondo azul y mide lo mismo que las letras
+de STII·MPYS. Sigue entrando, girando y saliendo con giro.
+
+3 · CONTRASTE
+-------------
+Se revisó todo el texto visible de las 7 páginas (compu y celular) contra su
+fondo. Se arreglaron: el botón "Ver todas las prendas" del llamado final
+(casi invisible), "Página oficial" de la tarjeta, etiquetas y textos tenues
+(más claros), enlaces y precios en azul (azul claro), verdes de "gratis" y
+descuentos, contadores del carrito, estrellas vacías, botón Pagar (naranja
+más oscuro para que el texto blanco se lea) y el pie.
+pruebas/v66-contraste.py lo revisa solo: falla si algún texto queda por
+debajo de 4:1 (3:1 en títulos grandes).
 
 PRUEBAS
 -------
-pruebas/v65-navegador.py (40). v63 (19), v60 (43), v39 (78), v38 (93), v33,
-v35, v40-xss, v41, v42, v43, v48, v49, v55, v57 sin fallas; servidor sin fallas
-(pruebas/RESULTADOS-v65.md). npm run revisar sigue marcando los archivos de
-Reels/Estudio que llegaron con main el 02/12 (ver la v63).
+v66-contraste (14), v65 (40), v63 (19), v60 (43), v39 (78), v38 (93), v35
+(48), v42, v55, v57 sin fallas; servidor sin fallas salvo la revisión de
+paquetes por los archivos de Reels/Estudio de main (ya fallaba).

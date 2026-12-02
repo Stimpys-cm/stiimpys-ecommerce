@@ -71,6 +71,7 @@ const PAGINA_404 = `<!DOCTYPE html>
 <meta name="theme-color" content="#0b0c10">
 <style>
 /* v65 · Misma estética que la tienda (tema tinta): fondo tinta, Geist, Instrument Serif y Geist Mono */
+@font-face{font-family:'Anton';font-display:swap;src:url(/css/fuentes/anton-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Geist';font-weight:100 900;font-display:swap;src:url(/css/fuentes/geist-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'Instrument Serif';font-style:italic;font-display:swap;src:url(/css/fuentes/instrument-serif-latin-400-italic.woff2) format('woff2')}
 @font-face{font-family:'Geist Mono';font-weight:500;font-display:swap;src:url(/css/fuentes/geist-mono-latin-500-normal.woff2) format('woff2')}
@@ -83,9 +84,9 @@ background:radial-gradient(90% 80% at 85% 0%,rgba(45,107,228,.22) 0%,transparent
 .cta{font:500 11px/1 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:#0b0c10;background:#f3efe7;border-radius:40px;padding:11px 16px}
 main{position:relative;flex:1;display:grid;place-items:center;padding:3rem 1rem;text-align:center}
 .ceja{font:500 11px/1 'Geist Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,239,231,.66);margin-bottom:1.2rem}
-.n{font:600 clamp(6rem,22vw,11rem)/.85 'Geist',sans-serif;letter-spacing:-.07em;color:#f3efe7}
-.n em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:0;color:#8fb2ff}
-h1{font:600 clamp(1.8rem,5vw,2.6rem)/1.05 'Geist',sans-serif;letter-spacing:-.045em;margin:.9rem 0 .7rem}
+.n{font:400 clamp(7rem,24vw,13rem)/.85 'Anton',sans-serif;letter-spacing:.01em;color:#f3efe7}
+.n em{font-style:normal;color:transparent;-webkit-text-stroke:2px #f3efe7}
+h1{font:400 clamp(2rem,5.5vw,3rem)/1 'Anton',sans-serif;letter-spacing:.01em;text-transform:uppercase;margin:.9rem 0 .7rem}
 p{font-size:15px;line-height:1.6;color:rgba(243,239,231,.66);max-width:36ch;margin:0 auto 1.8rem}
 .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-block;text-decoration:none;font:500 11.5px/1 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase;border-radius:40px;padding:17px 28px}

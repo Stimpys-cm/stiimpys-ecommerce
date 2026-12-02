@@ -100,7 +100,8 @@ with sync_playwright() as p:
     # 4 · Pagar: carrito vacío y la nota de intermediarios
     ctx = contexto(b, 1100, 900, []); page = ctx.new_page(); errs, malos = vigilar(page)
     page.goto(BASE + 'pagar.html?bazar=1', wait_until='networkidle'); page.wait_for_timeout(1000)
-    ok('Tu carrito está vacío' in page.inner_text('body'), 'pagar.html sin prendas: "Tu carrito está vacío"')
+    # v66: los títulos van en mayúsculas, así que se compara sin importar mayúsculas
+    ok('tu carrito está vacío' in page.inner_text('body').lower(), 'pagar.html sin prendas: "Tu carrito está vacío"')
     ctx.close()
     ctx = contexto(b, 1100, 900, GUARDADO); page = ctx.new_page(); errs, malos = vigilar(page)
     page.goto(BASE + 'pagar.html?bazar=1', wait_until='networkidle'); page.wait_for_timeout(1500)
