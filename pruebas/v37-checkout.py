@@ -116,7 +116,7 @@ with sync_playwright() as p:
     page.goto(BASE + 'tienda.html', wait_until='networkidle'); page.wait_for_timeout(1000)
     page.click('#wishlistHeaderBtn'); page.wait_for_load_state('networkidle'); page.wait_for_timeout(1300)
     ok(page.url.endswith('carrito.html'), 'el ícono del carrito del encabezado abre carrito.html')
-    ok('Tu carrito está vacío' in page.inner_text('body') and page.locator('.cr-vacio a[href="tienda.html"]').count() == 1, 'carrito vacío con "Descubrir prendas"')
+    ok('tu carrito está vacío' in page.inner_text('body').lower() and page.locator('.cr-vacio a[href="tienda.html"]').count() == 1, 'carrito vacío con "Descubrir prendas"')
     ok(not errs, f'sin errores {errs[:2]}')
     ctx.close()
     b.close()
