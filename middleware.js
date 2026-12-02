@@ -68,37 +68,35 @@ const PAGINA_404 = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Página no encontrada | Stiimpys</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f5f2ec">
-<link rel="stylesheet" href="/css/comun/fuentes.css">
+<meta name="theme-color" content="#0b0c10">
 <style>
-/* Misma estética del inicio (v39): papel, rejilla tenue, brillo azul y Bebas */
+/* v65 · Misma estética que la tienda (tema tinta): fondo tinta, Geist, Instrument Serif y Geist Mono */
+@font-face{font-family:'Geist';font-weight:100 900;font-display:swap;src:url(/css/fuentes/geist-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-display:swap;src:url(/css/fuentes/instrument-serif-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Geist Mono';font-weight:500;font-display:swap;src:url(/css/fuentes/geist-mono-latin-500-normal.woff2) format('woff2')}
 *{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100dvh;display:flex;flex-direction:column;font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#15171d;
-background:radial-gradient(120% 90% at 88% 0%,rgba(45,107,228,.10) 0%,transparent 55%),radial-gradient(90% 70% at 0% 100%,rgba(21,23,29,.05) 0%,transparent 60%),#f5f2ec}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.5;
-background-image:linear-gradient(rgba(21,23,29,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(21,23,29,.10) 1px,transparent 1px);background-size:64px 64px;
--webkit-mask-image:radial-gradient(120% 80% at 70% 10%,#000 0%,transparent 70%);mask-image:radial-gradient(120% 80% at 70% 10%,#000 0%,transparent 70%)}
-.cinta{background:#15171d;color:rgba(255,255,255,.72);font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;text-align:center;padding:9px 16px}
-.barra{position:relative;max-width:1280px;width:100%;margin:0 auto;padding:16px max(16px,min(40px,4vw));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(21,23,29,.10)}
-.logo{font:400 27px/1 'Bebas Neue',sans-serif;letter-spacing:.01em;color:#1a1f2e;text-decoration:none}
-.logo span{color:#2d6be4}
-.cta{font-size:11px;font-weight:700;letter-spacing:.01em;text-transform:uppercase;text-decoration:none;color:#fff;background:#15171d;border-radius:40px;padding:10px 16px}
+body{min-height:100dvh;display:flex;flex-direction:column;font-family:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;color:#f3efe7;-webkit-font-smoothing:antialiased;
+background:radial-gradient(90% 80% at 85% 0%,rgba(45,107,228,.22) 0%,transparent 60%),#0b0c10}
+.cinta{border-bottom:1px solid rgba(243,239,231,.12);color:rgba(243,239,231,.66);font:500 10.5px/1 'Geist Mono',monospace;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:11px 16px}
+.barra{position:relative;max-width:1280px;width:100%;margin:0 auto;padding:16px max(16px,min(40px,4vw));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(243,239,231,.12)}
+.logo{text-decoration:none}
+.cta{font:500 11px/1 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:#0b0c10;background:#f3efe7;border-radius:40px;padding:11px 16px}
 main{position:relative;flex:1;display:grid;place-items:center;padding:3rem 1rem;text-align:center}
-.ceja{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#2d6be4;margin-bottom:.8rem}
-.n{font:400 clamp(6rem,22vw,11rem)/.85 'Bebas Neue',sans-serif;color:#15171d}
-.n em{font-style:normal;color:#2d6be4}
-h1{font:400 clamp(1.8rem,5vw,2.6rem)/1 'Bebas Neue',sans-serif;letter-spacing:.01em;margin:.6rem 0 .7rem}
-p{font-size:15px;line-height:1.6;color:#3a3d47;max-width:36ch;margin:0 auto 1.8rem}
+.ceja{font:500 11px/1 'Geist Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,239,231,.66);margin-bottom:1.2rem}
+.n{font:600 clamp(6rem,22vw,11rem)/.85 'Geist',sans-serif;letter-spacing:-.07em;color:#f3efe7}
+.n em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:0;color:#8fb2ff}
+h1{font:600 clamp(1.8rem,5vw,2.6rem)/1.05 'Geist',sans-serif;letter-spacing:-.045em;margin:.9rem 0 .7rem}
+p{font-size:15px;line-height:1.6;color:rgba(243,239,231,.66);max-width:36ch;margin:0 auto 1.8rem}
 .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;border-radius:40px;padding:15px 28px}
+.btn{display:inline-block;text-decoration:none;font:500 11.5px/1 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase;border-radius:40px;padding:17px 28px}
 .btn-1{color:#fff;background:#2d6be4}
-.btn-2{color:#15171d;background:#fff;border:1px solid rgba(21,23,29,.16)}
-.btn-1:hover{background:#1c48a0}.btn-2:hover{border-color:#15171d}
+.btn-2{color:#f3efe7;background:transparent;border:1px solid rgba(243,239,231,.24)}
+.btn-1:hover{background:#f3efe7;color:#0b0c10}.btn-2:hover{border-color:#f3efe7}
 </style>
 </head>
 <body>
 <div class="cinta">Stiimpys · Página oficial</div>
-<div class="barra"><a class="logo" href="/inicio.html" aria-label="Stiimpys, ir al inicio"><img src="/img/logo-negro-chico.webp" alt="" width="69" height="48" style="display:block;height:48px;width:auto"></a><a class="cta" href="/tienda.html">Ver catálogo</a></div>
+<div class="barra"><a class="logo" href="/inicio.html" aria-label="Stiimpys, ir al inicio"><img src="/img/logo-blanco-chico.webp" alt="" width="69" height="48" style="display:block;height:48px;width:auto"></a><a class="cta" href="/tienda.html">Ver catálogo</a></div>
 <main>
 <div>
 <div class="ceja">Página no encontrada</div>

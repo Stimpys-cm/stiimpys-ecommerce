@@ -1,0 +1,518 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   tinta.css · v65 — la misma estética del inicio en toda la tienda
+   ───────────────────────────────────────────────────────────────────────
+   Va en todas las páginas públicas (inicio, catálogo, ficha, carrito, pago,
+   cuenta y términos), que llevan <html class="home tinta">. Antes de esta
+   hoja va css/tienda/tinta-auto.css (generada por herramientas/
+   generar-tinta.py), que voltea los colores claros fijos de las hojas
+   viejas. Aquí van las letras, las fichas de diseño y lo que se comparte
+   con el inicio (encabezado, botones, tarjetas, títulos, pie). Lo que es
+   solo del inicio (hero, cortina, cinta, sección fija) sigue en
+   css/tienda/inmersivo.css.
+
+   Letras (v65): Geist para títulos y texto, Instrument Serif en cursiva
+   para los acentos y Geist Mono para las etiquetas. Las tres son libres
+   (OFL) y van en css/fuentes/.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(../fuentes/geist-latin-ext-wght-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(../fuentes/geist-latin-wght-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(../fuentes/instrument-serif-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(../fuentes/instrument-serif-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap;
+  src: url(../fuentes/instrument-serif-latin-ext-400-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap;
+  src: url(../fuentes/instrument-serif-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(../fuentes/geist-mono-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(../fuentes/geist-mono-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url(../fuentes/geist-mono-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url(../fuentes/geist-mono-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+/* ── Fichas de diseño (las mismas del inicio) ── */
+html.tinta {
+  --i-ink:    #0b0c10;
+  --i-ink-2:  #12141a;
+  --i-ink-3:  #1a1d25;
+  --i-cream:  #f3efe7;
+  --i-mute:   rgba(243, 239, 231, .66);
+  --i-dim:    rgba(243, 239, 231, .40);
+  --i-line:   rgba(243, 239, 231, .12);
+  --i-line-2: rgba(243, 239, 231, .24);
+  --i-blue:   #2d6be4;          /* el azul de Stiimpys (botones) */
+  --i-blue-2: #3f7cf5;
+  --i-blue-t: #8fb2ff;          /* azul para texto sobre tinta (contraste AA) */
+  --i-red:    #ff6b5e;
+  --i-mono:   'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --i-serif:  'Instrument Serif', 'Iowan Old Style', Georgia, serif;     /* v65 */
+  --i-disp:   'Geist', 'Helvetica Neue', Arial, sans-serif;               /* v65: antes Bebas Neue */
+  --i-sans:   'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --i-ease:   cubic-bezier(.16, 1, .3, 1);     /* expo out: llega rápido y se posa */
+  --i-ease-io:cubic-bezier(.65, 0, .35, 1);
+  --i-head:   96px;                            /* cinta (32) + encabezado (64) */
+  background: var(--i-ink);
+  color-scheme: dark;
+}
+
+/* ── Base ── */
+html.tinta,
+html.tinta body { overflow-x: hidden; overflow-x: clip; }   /* clip: no rompe position: sticky */
+html.tinta body {
+  background: var(--i-ink);
+  color: var(--i-cream);
+  font-family: var(--i-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html.tinta ::selection { background: var(--i-blue); color: #fff; }
+html.tinta :focus-visible { outline: 2px solid var(--i-blue-t); outline-offset: 3px; }
+html.tinta a { color: inherit; }
+
+/* Grano de película encima de todo (muy tenue, como en las referencias) */
+html.tinta body::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: inm-grano 1.2s steps(5) infinite;
+}
+@keyframes inm-grano {
+  0%   { transform: translate3d(0, 0, 0); }
+  20%  { transform: translate3d(-4%, 3%, 0); }
+  40%  { transform: translate3d(3%, -5%, 0); }
+  60%  { transform: translate3d(-6%, -2%, 0); }
+  80%  { transform: translate3d(5%, 4%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+
+/* Lenis (scroll suave en compu). Copia de lenis.css: no se puede pedir a unpkg. */
+html.lenis, html.lenis body { height: auto; }
+html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+
+html.tinta .motion-scroll-progress {
+  height: 2px;
+  background: var(--i-blue);
+  box-shadow: none;
+  z-index: 1001;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   1 · Etiquetas en mono: "(03) — Nuevo en tienda"
+   ═══════════════════════════════════════════════════════════════════════ */
+html.tinta .inm-label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0 0 22px;
+  font: 500 11px/1.3 var(--i-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--i-mute);
+}
+html.tinta .inm-num { color: var(--i-blue-t); }
+html.tinta .inm-num::before { content: '('; }
+html.tinta .inm-num::after { content: ')\00a0\00a0—\00a0\00a0'; color: var(--i-dim); }
+
+
+/* ── Encabezado: lo de adentro (cinta, buscador, botones) ── */
+html.tinta .ticker-bar {
+  background: transparent;
+  border-bottom: 1px solid var(--i-line);
+}
+html.tinta .ticker-track span {
+  font: 500 10.5px/1 var(--i-mono);
+  letter-spacing: .18em;
+  color: var(--i-mute);
+}
+html.tinta .ticker-track span::before { content: '✦'; color: var(--i-blue-t); opacity: 1; }
+
+html.tinta .header-row { height: 64px; }
+html.tinta header.compacto .header-row { padding-top: 0; padding-bottom: 0; }
+html.tinta .header-row .logo .logo-img { height: 42px; }
+
+/* Buscador: pastilla de cristal */
+html.tinta .h-header-search {
+  background: rgba(243, 239, 231, .06) !important;
+  border: 1px solid var(--i-line) !important;
+  box-shadow: none !important;
+  color: var(--i-cream);
+}
+html.tinta .h-header-search:focus-within { border-color: var(--i-blue-t) !important; box-shadow: 0 0 0 4px rgba(45, 107, 228, .22) !important; }
+html.tinta .h-header-search input { color: var(--i-cream); background: transparent; }
+html.tinta .h-header-search input::placeholder { color: var(--i-dim); }
+html.tinta .h-header-search .search-icon-btn,
+html.tinta .h-header-search svg { color: var(--i-mute); stroke: currentColor; }
+
+/* Botones del encabezado */
+html.tinta .btn-wishlist-header,
+html.tinta .h-nav-ig { color: var(--i-cream); background: transparent; border-color: transparent; }
+html.tinta .btn-wishlist-header:hover,
+html.tinta .h-nav-ig:hover { color: var(--i-blue-t); }
+html.tinta .cuenta-entrar,
+html.tinta .cuenta-chip {
+  background: transparent;
+  border: 1px solid var(--i-line-2);
+  color: var(--i-cream);
+  font-family: var(--i-mono);
+  font-weight: 500;
+  letter-spacing: .12em;
+}
+html.tinta .cuenta-entrar:hover,
+html.tinta .cuenta-chip:hover { border-color: var(--i-cream); color: var(--i-cream); }
+html.tinta .header-actions .h-nav-cta {
+  background: var(--i-cream);
+  color: var(--i-ink);
+  font: 500 11.5px/1 var(--i-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+html.tinta .header-actions .h-nav-cta:hover { background: var(--i-blue); color: #fff; filter: none; }
+html.tinta .tp-moneda { background: rgba(243, 239, 231, .06); border-color: var(--i-line); }
+html.tinta .tp-moneda button { color: var(--i-mute); font-family: var(--i-mono); font-weight: 500; }
+html.tinta .tp-moneda button.on { background: var(--i-cream); color: var(--i-ink); }
+@media (max-width: 430px) {
+  html.tinta .tp-moneda { background: none; border: 0; }
+  html.tinta .tp-moneda .tp-mon-corto { background: transparent; border-color: var(--i-line-2); color: var(--i-cream); font-family: var(--i-mono); font-weight: 500; }
+  html.tinta .tp-moneda .tp-mon-corto .ico { color: var(--i-mute); }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   3 · Botones: pastilla con el texto que "rueda" al pasar el mouse
+   ═══════════════════════════════════════════════════════════════════════ */
+html.tinta .h-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 30px;
+  overflow: hidden;
+  border-radius: 999px;
+  font: 500 12px/1 var(--i-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  box-shadow: none;
+  transition: background-color .45s var(--i-ease), color .45s var(--i-ease), border-color .45s var(--i-ease), transform .45s var(--i-ease);
+}
+html.tinta .h-btn > span {
+  display: block;
+  text-shadow: 0 3.2em 0 currentColor;
+  transition: transform .7s var(--i-ease);
+}
+@media (hover: hover) {
+  html.tinta .h-btn:hover { transform: none; }
+  html.tinta .h-btn:hover > span { transform: translate3d(0, -3.2em, 0); }
+}
+html.tinta .h-btn-primary { background: var(--i-blue); color: #fff; border: 1px solid var(--i-blue); }
+html.tinta .h-btn-primary:hover { background: var(--i-cream); border-color: var(--i-cream); color: var(--i-ink); }
+html.tinta .h-btn-wa { background: transparent; color: var(--i-cream); border: 1px solid var(--i-line-2); }
+html.tinta .h-btn-wa:hover { border-color: var(--i-cream); background: rgba(243, 239, 231, .06); color: var(--i-cream); }
+html.tinta .motion-magnetic.motion-magnet-active { transition-duration: .2s; }
+
+/* Enlace "Ver todo →" con raya que se barre */
+html.tinta .h-see-more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border: 0;
+  font: 500 12px/1 var(--i-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--i-cream);
+  white-space: nowrap;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size .6s var(--i-ease), color .3s;
+}
+html.tinta .h-see-more::after { content: '→'; transition: transform .6s var(--i-ease); }
+html.tinta .h-see-more:hover { color: var(--i-blue-t); background-size: 0 1px; background-position: 100% 100%; }
+html.tinta .h-see-more:hover::after { transform: translateX(4px); }
+
+
+/* ── Títulos de sección, tarjetas de prenda y esqueletos ── */
+html.tinta .h-section-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px 48px;
+  margin: 0 0 clamp(36px, 5vw, 64px);
+  padding: 26px 0 0;
+  border: 0;
+}
+html.tinta .h-section-head::before {   /* línea fina que se dibuja */
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--i-line-2);
+  transform-origin: left;
+}
+html.inm-rv .h-section-head:not(.is-in)::before { transform: scaleX(0); }
+html.inm-rv .h-section-head.is-in::before { transform: scaleX(1); transition: transform 1.6s var(--i-ease); }
+html.tinta .h-section-head h2 {
+  margin: 0;
+  font: 600 clamp(2.7rem, 1.2rem + 4.2vw, 6.2rem)/.98 var(--i-disp);
+  letter-spacing: -.055em;
+  text-transform: none;
+  color: var(--i-cream);
+}
+html.tinta .h-section-head h2 em {
+  font: italic 400 1.1em/1 var(--i-serif);
+  letter-spacing: -.03em;
+  text-transform: none;
+  color: var(--i-blue-t);
+  padding-right: .05em;
+}
+html.tinta .h-section-head h2 em::after,
+html.tinta .h-section-head h2 em::before { content: none !important; }
+html.tinta .h-section-head p:not(.inm-label) {
+  max-width: 52ch;
+  margin: 20px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--i-mute);
+}
+html.tinta .h-section-head > a { margin-bottom: 6px; }
+
+/* ── Tarjetas de prenda ─────────────────────────────────────────────────── */
+html.tinta .h-rail {
+  grid-auto-columns: clamp(220px, 20vw, 290px);
+  gap: clamp(16px, 1.8vw, 26px);
+  padding-bottom: 14px;
+  scrollbar-color: var(--i-line-2) transparent;
+}
+html.tinta .h-rail::-webkit-scrollbar-thumb { background: var(--i-line-2); }
+html.tinta .h-rail.inm-arrastra { cursor: grab; }
+html.tinta .h-rail.inm-arrastrando { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+html.tinta .h-rail.inm-arrastrando a { pointer-events: none; }
+
+html.tinta .h-card {
+  background: transparent;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: none;
+  overflow: visible;
+  color: var(--i-cream);
+  transform: none !important;
+}
+html.tinta .h-card:hover { box-shadow: none; }
+html.tinta .h-card::before { content: none !important; opacity: 0 !important; }
+html.tinta .h-card-img {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  background: var(--i-ink-3);
+  isolation: isolate;
+}
+html.tinta .h-card-img img {
+  filter: saturate(.9);
+  transition: transform 1.3s var(--i-ease), filter .6s ease;
+}
+html.tinta .h-card:hover .h-card-img img { transform: scale(1.07); filter: saturate(1.05); }
+
+html.tinta .h-card-nophoto { color: var(--i-dim); font-family: var(--i-mono); }
+html.tinta .h-card .of-corner,
+html.tinta .h-card .nuevo-corner,
+html.tinta .h-card .h-badge {
+  top: 12px; bottom: auto;
+  padding: 6px 9px;
+  border-radius: 999px;
+  box-shadow: none;
+  font: 500 10px/1 var(--i-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+html.tinta .h-card .of-corner { left: 12px; background: var(--i-red); color: #fff; }
+html.tinta .h-card .nuevo-corner { right: 12px; background: var(--i-cream); color: var(--i-ink); }
+html.tinta .h-card .h-badge { left: 12px; background: var(--i-blue); color: #fff; }
+html.tinta .h-card-body { padding: 16px 2px 0; }
+html.tinta .h-card-brand {
+  margin-bottom: 6px;
+  font: 500 10.5px/1.2 var(--i-mono);
+  letter-spacing: .16em;
+  color: var(--i-dim);
+}
+html.tinta .h-card-name { font-size: 15px; font-weight: 500; color: var(--i-cream); }
+html.tinta .h-card-foot { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--i-line); }
+html.tinta .h-card-price { font: 500 14px/1 var(--i-mono); color: var(--i-cream); letter-spacing: .02em; }
+html.tinta .h-card-price .cur { font-size: .72em; color: var(--i-dim); }
+html.tinta .h-card-size {
+  padding: 5px 9px;
+  background: transparent;
+  border: 1px solid var(--i-line-2);
+  color: var(--i-mute);
+  font: 500 10px/1 var(--i-mono);
+  letter-spacing: .1em;
+}
+html.tinta .of-antes { color: var(--i-dim); }
+html.tinta .of-ahora { color: var(--i-red); }
+html.tinta .of-badge { background: var(--i-red); }
+
+/* Las tarjetas se destapan de abajo hacia arriba al entrar (movimiento.js
+   pone data-revelar y luego .visible, con su escalonado --retraso) */
+html.tinta.js-mov :is(.h-card, .h-cat)[data-revelar]:not(.visible) .h-card-img,
+html.tinta.js-mov .h-cat[data-revelar]:not(.visible) { clip-path: inset(100% 0 0 0 round 14px); }
+html.tinta.js-mov :is(.h-card, .h-cat)[data-revelar]:not(.visible) img { transform: scale(1.25); }
+html.tinta.js-mov .h-card[data-revelar]:not(.visible) .h-card-body { opacity: 0; transform: translate3d(0, 14px, 0); }
+html.tinta.js-mov .h-card[data-revelar].visible .h-card-img,
+html.tinta.js-mov .h-cat[data-revelar].visible {
+  clip-path: inset(0 0 0 0 round 14px);
+  transition: clip-path 1.3s var(--i-ease-io) var(--retraso, 0ms);
+}
+html.tinta.js-mov :is(.h-card, .h-cat)[data-revelar].visible img { transition: transform 1.6s var(--i-ease) var(--retraso, 0ms), filter .6s ease; }
+html.tinta.js-mov .h-card[data-revelar].visible .h-card-body {
+  transition: opacity 1s var(--i-ease) calc(var(--retraso, 0ms) + 250ms), transform 1s var(--i-ease) calc(var(--retraso, 0ms) + 250ms);
+}
+
+/* Esqueletos oscuros mientras carga */
+html.tinta .h-sk,
+html.tinta .h-sk-chip,
+html.tinta .h-sk-pill {
+  background: linear-gradient(90deg, var(--i-ink-2) 25%, var(--i-ink-3) 50%, var(--i-ink-2) 75%);
+  background-size: 200% 100%;
+  border-color: transparent;
+}
+html.tinta .h-sk { aspect-ratio: 4 / 5.9; border-radius: 14px; }
+
+
+/* ── Pie ────────────────────────────────────────────────────────────────── */
+html.tinta footer.site-footer {
+  position: relative;
+  margin-top: var(--lp-sep);
+  background: #07080b;
+  border-top: 1px solid var(--i-line);
+  color: var(--i-mute);
+  overflow: clip;
+}
+html.tinta .site-footer .sf-col h2,
+html.tinta .site-footer .sf-col h3 {
+  font: 500 10.5px/1 var(--i-mono);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--i-dim);
+}
+html.tinta .site-footer .sf-col a { color: var(--i-mute); transition: color .3s; }
+html.tinta .site-footer .sf-col a:hover { color: var(--i-cream); }
+html.tinta .site-footer :is(.sf-aviso, .sf-base, .sf-legal) { color: var(--i-dim); border-color: var(--i-line); }
+html.tinta .inm-pie-marca {
+  margin: clamp(24px, 4vw, 56px) 0 0;
+  padding: 0;
+  font: 600 clamp(4rem, 20vw, 26rem)/.8 var(--i-disp);
+  letter-spacing: -.065em !important;
+  letter-spacing: -.01em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(243, 239, 231, .16);
+  user-select: none;
+  pointer-events: none;
+  translate: 0 var(--pie-y, 0px);
+}
+
+
+/* ── Panel del carrito sobre tinta ──────────────────────────────────────── */
+html.tinta .wishlist-panel { background: rgba(18, 20, 26, .98); border-left-color: var(--i-line); color: var(--i-cream); box-shadow: none; }
+html.tinta .wishlist-panel-header { border-color: var(--i-line); }
+html.tinta .wishlist-panel :is(h3, b, strong) { color: var(--i-cream); }
+html.tinta .wishlist-panel-header button { color: var(--i-cream); }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Páginas que no son el inicio
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Encabezado: cristal tinta pegado arriba (en el inicio es transparente sobre el hero) */
+html.tinta:not(.inm) body > header {
+  background: rgba(11, 12, 16, .82);
+  border-bottom: 1px solid var(--i-line);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: none;
+}
+html.tinta body > header.compacto { box-shadow: none; }
+
+/* Texto y fondo en todas partes */
+html.tinta body { font-family: var(--i-sans); letter-spacing: -0.005em; }
+html.tinta main { color: var(--i-cream); }
+html.tinta :is(input, select, textarea) { color: var(--i-cream); background-color: var(--i-ink-2); border-color: var(--i-line-2); font-family: var(--i-sans); }
+html.tinta :is(input, textarea)::placeholder { color: var(--i-dim); }
+html.tinta :is(input, select, textarea):focus { border-color: var(--i-blue-t); outline: none; box-shadow: 0 0 0 3px rgba(45, 107, 228, .25); }
+html.tinta select option { background: var(--i-ink-2); color: var(--i-cream); }
+html.tinta :is(h1, h2, h3) em { font-family: var(--i-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: var(--i-blue-t); text-transform: none; }
+
+/* Títulos de página (Catálogo, Mi cuenta, Términos…): como los del inicio */
+html.tinta main .hero.h-shop-hero {
+  background: radial-gradient(90% 120% at 90% 0%, rgba(45, 107, 228, .16), transparent 60%), var(--i-ink);
+  border-bottom: 1px solid var(--i-line);
+}
+html.tinta main .hero.h-shop-hero::before { display: none; }
+html.tinta main .hero.h-shop-hero :is(h1, h2) {
+  font: 600 clamp(2.6rem, 1.2rem + 4vw, 5.6rem)/.98 var(--i-disp);
+  letter-spacing: -0.055em;
+  text-transform: none;
+  color: var(--i-cream);
+}
+html.tinta main .hero.h-shop-hero :is(h1, h2) em { font-size: 1.1em; color: var(--i-blue-t); }
+html.tinta main .hero.h-shop-hero p { color: var(--i-mute); }
+html.tinta .h-crumb { color: var(--i-blue-t); font: 500 11px/1 var(--i-mono); letter-spacing: .16em; }
+
+/* Etiquetas y textos chicos en mayúsculas → mono, como el inicio */
+html.tinta :is(.card-brand, .h-card-brand, .pp-marca, .pd-brand, .fp-tit, .filter-title, .shop-count, .cr-titulo-chico) {
+  font-family: var(--i-mono);
+  font-weight: 500;
+  letter-spacing: .14em;
+}
+
+/* Grano también en las otras páginas */
+html.tinta:not(.inm) body::after { opacity: .05; }
+
+/* Con "reducir movimiento" el grano no se mueve */
+@media (prefers-reduced-motion: reduce) { html.tinta body::after { animation: none !important; } }
+
+/* ── Botones principales de compra: crema sobre tinta (lo más visible de la pantalla) ── */
+html.tinta .tp-comprar {
+  background: var(--i-cream);
+  color: var(--i-ink);
+  border-color: var(--i-cream);
+  box-shadow: none;
+  font-family: var(--i-mono);
+  font-weight: 500;
+  letter-spacing: .12em;
+}
+html.tinta .tp-comprar b { border-left-color: rgba(11, 12, 16, .25); }
+html.tinta .tp-comprar:hover { background: var(--i-blue); border-color: var(--i-blue); color: #fff; opacity: 1; filter: none; }
+html.tinta .tp-comprar:hover b { border-left-color: rgba(255, 255, 255, .35); }
+/* Avisos con color: que se lean bien sobre tinta */
+html.tinta .tp-promo { background: rgba(246, 200, 107, .1); color: #f6d58e; border: 1px solid rgba(246, 200, 107, .22); }
+html.tinta .tp-promo a { color: #f6d58e; }
+html.tinta .tp-promobar { background: var(--i-ink-2); border: 1px solid var(--i-line); color: var(--i-cream); }
+html.tinta .tp-promobar b { color: #f6c86b; }

@@ -49,7 +49,7 @@ function molde({ titulo, desc, url, imagen, datos = [], cuerpo, tipoOg = 'websit
   <link rel="canonical" href="${esc(url)}">
   <link rel="icon" href="/icons/favicon-48.png" sizes="48x48">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#0b0c10">
   <meta property="og:type" content="${tipoOg}">
   <meta property="og:locale" content="es_MX">
   <meta property="og:site_name" content="Stiimpys">
@@ -60,39 +60,45 @@ function molde({ titulo, desc, url, imagen, datos = [], cuerpo, tipoOg = 'websit
   <meta name="twitter:card" content="summary_large_image">
   ${datos.length ? `<script type="application/ld+json">${escJson(datos.length === 1 ? datos[0] : datos)}</script>` : ''}
   <style>
-    @font-face { font-family: 'Bebas Neue'; src: url(/css/fuentes/bebas-neue-latin-400-normal.woff2) format('woff2'); font-display: swap; }
-    @font-face { font-family: 'DM Sans'; font-weight: 100 1000; src: url(/css/fuentes/dm-sans-latin-wght-normal.woff2) format('woff2'); font-display: swap; }
-    * { box-sizing: border-box; } body { margin: 0; font-family: 'DM Sans', system-ui, sans-serif; color: #111; background: #faf9f6; }
+    /* v65 · Misma estética que la tienda (tema tinta): Geist, Instrument Serif y Geist Mono */
+    @font-face { font-family: 'Geist'; font-weight: 100 900; src: url(/css/fuentes/geist-latin-wght-normal.woff2) format('woff2'); font-display: swap; }
+    @font-face { font-family: 'Instrument Serif'; font-style: italic; src: url(/css/fuentes/instrument-serif-latin-400-italic.woff2) format('woff2'); font-display: swap; }
+    @font-face { font-family: 'Geist Mono'; font-weight: 500; src: url(/css/fuentes/geist-mono-latin-500-normal.woff2) format('woff2'); font-display: swap; }
+    :root { --tinta: #0b0c10; --tinta-2: #12141a; --crema: #f3efe7; --suave: rgba(243,239,231,.66); --tenue: rgba(243,239,231,.4); --linea: rgba(243,239,231,.12); --azul: #2d6be4; --azul-t: #8fb2ff; color-scheme: dark; }
+    * { box-sizing: border-box; } body { margin: 0; font-family: 'Geist', system-ui, sans-serif; color: var(--crema); background: var(--tinta); -webkit-font-smoothing: antialiased; }
     a { color: inherit; } .w { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-    header { background: #fff; border-bottom: 1px solid #e8e5df; position: sticky; top: 0; z-index: 2; }
+    header { background: rgba(11,12,16,.82); backdrop-filter: blur(18px); border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 2; }
     header .w { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: .06em; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 22px/1 'Geist', sans-serif; letter-spacing: -.04em; }
     .logo img { width: 44px; height: 44px; }
-    nav a { text-decoration: none; font-weight: 600; font-size: 15px; margin-left: 18px; }
-    .migas { font-size: 13px; color: #777; margin: 22px 0 6px; } .migas a { text-decoration: none; }
-    h1 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(44px, 8vw, 84px); line-height: .95; margin: 0; letter-spacing: .01em; }
-    .sub { color: #555; margin: 10px 0 26px; font-size: 16px; max-width: 720px; line-height: 1.5; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
-    @media (max-width: 560px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .card > div { padding: 8px 10px 12px; } }
-    .card { text-decoration: none; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #ece9e3; display: flex; flex-direction: column; transition: transform .15s; }
-    .card:hover { transform: translateY(-2px); }
-    .card img, .card .sin { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; background: #eee; }
-    .card > div { padding: 10px 12px 14px; } .card b { display: block; font-size: 14px; line-height: 1.3; max-height: 2.6em; overflow: hidden; }
-    .card small { color: #777; font-size: 12.5px; } .card .p { font-weight: 800; font-size: 16px; margin-top: 4px; } .card s { color: #999; font-weight: 400; font-size: 13px; margin-left: 6px; }
-    .cta { display: inline-block; margin: 28px 0 8px; background: #111; color: #fff; text-decoration: none; padding: 14px 22px; border-radius: 12px; font-weight: 700; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
-    .otras { margin: 34px 0 50px; } .otras h2 { font-size: 18px; margin: 0 0 12px; }
-    .otras a { display: inline-block; margin: 0 8px 8px 0; padding: 8px 14px; border-radius: 999px; border: 1px solid #ddd; text-decoration: none; font-size: 14px; background: #fff; }
-    article { max-width: 720px; font-size: 17px; line-height: 1.65; } article h2 { font-size: 22px; margin: 32px 0 8px; } article li { margin: 6px 0; }
-    .lista-guias a { display: block; text-decoration: none; background: #fff; border: 1px solid #ece9e3; border-radius: 14px; padding: 18px 20px; margin-bottom: 12px; }
-    .lista-guias b { font-size: 19px; } .lista-guias span { display: block; color: #666; margin-top: 4px; }
-    .reloj { display: flex; gap: 10px; margin: 24px 0; max-width: 520px; } .reloj span { flex: 1 1 0; min-width: 0; background: #111; color: #fff; border-radius: 14px; padding: 14px 6px; text-align: center; }
-    .reloj b { display: block; font-family: 'Bebas Neue', sans-serif; font-size: clamp(30px, 10vw, 46px); font-weight: 400; line-height: 1; overflow-wrap: anywhere; } .reloj small { font-size: 12px; opacity: .7; }
+    nav a { text-decoration: none; font: 500 11.5px/1 'Geist Mono', monospace; letter-spacing: .14em; text-transform: uppercase; margin-left: 22px; color: var(--suave); } nav a:hover { color: var(--crema); }
+    .migas { font: 500 11px/1.4 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--tenue); margin: 28px 0 10px; } .migas a { text-decoration: none; }
+    h1 { font: 600 clamp(40px, 7vw, 84px)/.98 'Geist', sans-serif; margin: 0; letter-spacing: -.055em; }
+    h1 em, h2 em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: var(--azul-t); letter-spacing: -.01em; }
+    .sub { color: var(--suave); margin: 12px 0 30px; font-size: 16px; max-width: 720px; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px 16px; }
+    @media (max-width: 560px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; } }
+    .card { text-decoration: none; display: flex; flex-direction: column; }
+    .card img, .card .sin { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; background: #1a1d25; border-radius: 14px; transition: filter .4s; filter: saturate(.9); }
+    .card:hover img { filter: saturate(1.05); }
+    .card > div { padding: 12px 2px 0; } .card b { display: block; font-size: 14.5px; font-weight: 500; line-height: 1.3; max-height: 2.6em; overflow: hidden; }
+    .card small { display: block; color: var(--tenue); font: 500 10.5px/1.4 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase; margin-top: 4px; }
+    .card .p { font: 500 14px/1 'Geist Mono', monospace; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--linea); } .card s { color: var(--tenue); font-weight: 400; font-size: 12px; margin-left: 6px; }
+    .cta { display: inline-block; margin: 32px 0 8px; background: var(--crema); color: var(--tinta); text-decoration: none; padding: 16px 26px; border-radius: 999px; border: 0; font: 500 12px/1 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+    .cta:hover { background: var(--azul); color: #fff; }
+    .otras { margin: 40px 0 56px; padding-top: 24px; border-top: 1px solid var(--linea); } .otras h2 { font: 600 20px/1.2 'Geist', sans-serif; letter-spacing: -.03em; margin: 0 0 14px; }
+    .otras a { display: inline-block; margin: 0 8px 8px 0; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--linea); text-decoration: none; font-size: 14px; color: var(--suave); } .otras a:hover { color: var(--crema); border-color: var(--crema); }
+    article { max-width: 720px; font-size: 17px; line-height: 1.7; color: var(--suave); } article h2 { font: 600 24px/1.2 'Geist', sans-serif; letter-spacing: -.03em; color: var(--crema); margin: 36px 0 10px; } article li { margin: 6px 0; } article strong, article b { color: var(--crema); }
+    .lista-guias a { display: block; text-decoration: none; background: var(--tinta-2); border: 1px solid var(--linea); border-radius: 14px; padding: 20px 22px; margin-bottom: 12px; } .lista-guias a:hover { border-color: rgba(243,239,231,.3); }
+    .lista-guias b { font: 600 20px/1.2 'Geist', sans-serif; letter-spacing: -.03em; } .lista-guias span { display: block; color: var(--suave); margin-top: 6px; }
+    .reloj { display: flex; gap: 10px; margin: 24px 0; max-width: 520px; } .reloj span { flex: 1 1 0; min-width: 0; background: var(--tinta-2); border: 1px solid var(--linea); color: var(--crema); border-radius: 14px; padding: 14px 6px; text-align: center; }
+    .reloj b { display: block; font: 600 clamp(28px, 9vw, 42px)/1 'Geist', sans-serif; letter-spacing: -.05em; overflow-wrap: anywhere; } .reloj small { font: 500 10px/1 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--tenue); }
     .teaser { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin: 20px 0; } .teaser img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 12px; }
-    footer { background: #111; color: #ccc; padding: 30px 0; font-size: 13px; margin-top: 40px; } footer img { width: 120px; display: block; margin-bottom: 10px; } footer a { color: #fff; }
+    footer { background: #07080b; border-top: 1px solid var(--linea); color: var(--suave); padding: 34px 0; font-size: 13px; margin-top: 56px; } footer img { width: 120px; display: block; margin-bottom: 12px; } footer a { color: var(--crema); }
   </style>
 </head>
 <body>
-  <header><div class="w"><a class="logo" href="/inicio.html"><img src="/img/logo-negro-chico.webp" alt="" width="44" height="44">STIIMPYS</a>
+  <header><div class="w"><a class="logo" href="/inicio.html"><img src="/img/logo-blanco-chico.webp" alt="" width="44" height="44">Stiimpys</a>
     <nav><a href="/tienda.html">Tienda</a><a href="/carrito.html">Carrito</a></nav></div></header>
   <main class="w">${cuerpo}</main>
   <footer><div class="w"><img src="/img/logo-blanco-chico.webp" alt="Stiimpys" width="120" height="120">Stiimpys · Streetwear y vintage en Reynosa, Tamaulipas · Envíos a todo México</div></footer>

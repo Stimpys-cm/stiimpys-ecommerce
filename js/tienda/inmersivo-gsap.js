@@ -12,13 +12,12 @@
 //
 //  Piezas:
 //   cortina(el)      Cortina de entrada larga (~5 s): letras que suben, caja
-//                    que se abre con las prendas, contador, barra y salida.
+//                    que se abre con el logo girando, contador, barra y salida.
 //   titulo(h1)       Título del hero letra por letra.
 //   titulos(lista)   Títulos de sección letra por letra al entrar en pantalla.
 //   etiquetas(lista) Etiquetas en mono que se "descifran" (ScrambleText).
 //   escena(lenis)    Paralaje de fotos, salida del hero, pie gigante, scroll
 //                    sincronizado con Lenis.
-//   cursor()         Círculo que sigue al mouse y dice "Ver" / "Arrastra".
 // ─────────────────────────────────────────────────────────────
 (function () {
   'use strict';
@@ -36,12 +35,11 @@
   const SALE = window.CustomEase ? 'inm-sale' : 'expo.out';
   const CORTINA = window.CustomEase ? 'inm-cortina' : 'expo.inOut';
   const LETRAS = '░▒▓STIMPYS0123456789/·—';
-  const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   // ── Cortina de entrada ─────────────────────────────────────
   // Recibe la cortina ya armada por inmersivo.js y la anima. Devuelve una
   // promesa que se cumple cuando empieza a subir (el hero entra a la vez).
-  function cortina(el, fotos) {
+  function cortina(el) {
     return new Promise(listo => {
       const letras = el.querySelectorAll('.inm-cortina-letra');
       const caja = el.querySelector('.inm-cortina-caja');
@@ -67,17 +65,12 @@
         tl.to(lema, { duration: 1.6, scrambleText: { text: lema.dataset.texto, chars: LETRAS, speed: 0.5 } }, 0.3);
       }
 
-      // Las prendas pasan dentro de la caja, cada una con un leve acercamiento
-      const listas = () => fotos.filter(f => f.isConnected && f.complete && f.naturalWidth);
-      for (let t = 1.5, k = 0; t < 3.7; t += 0.26, k++) {
-        tl.call(() => {
-          const ok = listas();
-          if (!ok.length) return;
-          const f = ok[k % ok.length];
-          caja.querySelectorAll('img.on').forEach(i => i !== f && i.classList.remove('on'));
-          f.classList.add('on');
-          g.fromTo(f, { scale: 1.25 }, { scale: 1, duration: 0.5, ease: 'power2.out' });
-        }, null, t);
+      // v65 · En la caja va el logo de Stiimpys, que entra girando y sigue girando
+      const logo = caja.querySelector('.logo');
+      if (logo) {
+        tl.fromTo(logo, { rotate: -220, scale: 0.3 }, { rotate: 0, scale: 1, duration: 1.4, ease: SALE }, 1.0)
+          .to(logo, { rotate: 360, duration: 2.0, ease: 'power2.inOut' }, 2.2)
+          .to(logo, { rotate: 720, scale: 0.4, duration: 0.8, ease: 'expo.in' }, 3.9);
       }
 
       // Salida: las letras se van hacia arriba y la cortina se recoge
@@ -193,36 +186,7 @@
     }
   }
 
-  // ── Cursor "Ver" / "Arrastra" ──────────────────────────────
-  function cursor() {
-    if (!fino) return;
-    const c = document.createElement('div');
-    c.className = 'inm-cursor';
-    c.setAttribute('aria-hidden', 'true');
-    c.innerHTML = '<span></span>';
-    document.body.appendChild(c);
-    document.documentElement.classList.add('inm-cursor-on');
-    const texto = c.querySelector('span');
-    const x = g.quickTo(c, 'x', { duration: 0.45, ease: 'power3' });
-    const y = g.quickTo(c, 'y', { duration: 0.45, ease: 'power3' });
-    let visible = false;
-    addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      x(e.clientX); y(e.clientY);
-      if (!visible) { visible = true; c.classList.add('vivo'); }
-      const sobre = e.target.closest?.('.h-card, .inm-pieza, .h-cat, .h-rail.inm-arrastra');
-      let modo = '';
-      if (sobre?.matches('.h-rail')) modo = 'Arrastra';
-      else if (sobre?.matches('.h-cat')) modo = 'Explorar';
-      else if (sobre) modo = 'Ver';
-      if (texto.textContent !== modo) texto.textContent = modo;
-      c.classList.toggle('grande', !!modo);
-      c.classList.toggle('arrastrando', !!e.target.closest?.('.inm-arrastrando'));
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => { visible = false; c.classList.remove('vivo'); });
-  }
-
   const refrescar = () => window.ScrollTrigger.refresh();
 
-  window.InmGsap = { cortina, titulo, titulos, etiquetas, escena, cursor, refrescar };
+  window.InmGsap = { cortina, titulo, titulos, etiquetas, escena, refrescar };
 })();

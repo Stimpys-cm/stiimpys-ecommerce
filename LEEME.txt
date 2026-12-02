@@ -1,55 +1,60 @@
-STIIMPYS v63 — INICIO CON GSAP: CORTINA MÁS LARGA Y MÁS ANIMACIONES
-=====================================================================
-Incluye todo lo de la v60 (y lo de v61/v62 que ya estaba en main). Las notas
-de antes están en docs/HISTORIAL-VERSIONES.txt.
+STIIMPYS v65 — LA MISMA ESTÉTICA EN TODA LA TIENDA, LETRAS NUEVAS
+==================================================================
+Incluye todo lo de la v64 y anteriores. Las notas de antes están en
+docs/HISTORIAL-VERSIONES.txt.
 
 CÓMO SUBIRLO
 ------------
-Igual que siempre: git add -A → commit → push a una rama → vista previa de
-Vercel → producción. No hay variables nuevas. Solo cambia la portada.
+Igual que siempre. No hay variables nuevas.
 
-1 · LA LIBRERÍA
----------------
-GSAP 3.14.2 (ScrollTrigger, SplitText, ScrambleText y CustomEase): la que
-usan humbe.co y los sitios premiados de Awwwards con este estilo, junto con
-Lenis. Es gratis también para tiendas (licencia "Standard no charge" de
-GreenSock/Webflow, https://gsap.com/standard-license). Va dentro del
-proyecto en js/vendor/gsap*.js porque la política de seguridad no deja
-cargarla de un CDN.
+1 · TODA LA TIENDA CON EL ESTILO DEL INICIO
+-------------------------------------------
+Catálogo, ficha, carrito, pago, cuenta, términos, páginas de marca/categoría/
+talla/guías y la 404 ahora usan el tema "tinta" del inicio: fondo casi negro,
+letra crema, azul de Stiimpys, etiquetas en mono, mismo encabezado (cristal
+oscuro) y mismo pie. El panel no cambia.
+- <html class="home tinta"> en las páginas públicas.
+- css/tienda/tinta.css: letras, fichas de diseño, encabezado, botones,
+  tarjetas, títulos y pie (lo que antes era solo del inicio).
+- css/tienda/tinta-auto.css: GENERADA por herramientas/generar-tinta.py, que
+  lee las hojas de la tienda y voltea sus colores claros fijos (igual que
+  generar-tema.py hace con el panel). Si cambian las hojas de la tienda:
+  pip install tinycss2 → python3 herramientas/generar-tinta.py →
+  npm run construir.
+- Botón "Comprar ahora" en crema (lo más visible); avisos de promoción con
+  colores que se leen sobre tinta.
 
-2 · LO NUEVO
-------------
-- Cortina de entrada más larga (~5.8 s): las letras STII·MPYS suben girando,
-  la caja se abre y pasan las prendas con un leve acercamiento, contador
-  000→100 con barra de avance, el lema se "descifra" y al final las letras
-  se van hacia arriba y la cortina se recoge. Sale cada vez que se abre
-  o recarga la página (v64) y un clic o una tecla la salta.
-- Título del hero y títulos de sección: entran letra por letra.
-- Etiquetas "(03) — Nuevo en tienda": se descifran al aparecer.
-- Número enorme en contorno detrás de cada título de sección.
-- Paralaje: las fotos de categorías y filas se mueven dentro de su marco;
-  el hero se aleja al bajar; el llamado final se acerca.
-- "STIIMPYS" gigante del pie: cada letra sube a su tiempo.
-- Cursor en compu: un punto que dice "Ver", "Explorar" o "Arrastra".
+2 · LETRAS MÁS PROFESIONALES
+----------------------------
+Bebas Neue / Playfair / DM Sans → Geist (títulos y texto), Instrument Serif
+en cursiva (acentos: "Recién *llegadas*") y Geist Mono (etiquetas). Las tres
+son libres (OFL) y van en css/fuentes/.
 
-3 · SEGURO
+3 · CORTINA DE ENTRADA
+----------------------
+En la caja ya no pasan fotos: va el logo de Stiimpys, que entra girando,
+sigue girando y sale girando. Sale cada vez que se abre el inicio; se salta
+con clic o tecla. Si la dirección trae ancla (inicio.html#comofunciona) no
+sale y va directo a la sección.
+
+4 · SCROLL
 ----------
-- Con "reducir movimiento" no carga nada de esto.
-- Si GSAP no llegara, el inicio hace lo de la v60.
-- Red de seguridad del <head>: ahora a los 8 s (la cortina es más larga).
-- Arreglo: recalcular ScrollTrigger a media bajada regresaba la página a la
-  posición anterior; ahora solo se recalcula si una sección aparece o se
-  oculta de verdad.
+- Mientras la cortina está encima la página no se puede bajar (antes, con
+  mucho scroll, sobre todo en celular, la página quedaba a media altura y el
+  inicio se animaba sin verse).
+- Al abrir el inicio empieza arriba (el navegador ya no regresa a la posición
+  de la visita anterior bajo la cortina).
+- La cinta gigante ya no se dispara con scroll muy rápido.
+- La red de seguridad del <head> también suelta el scroll a los 8 s.
 
-4 · OJO (VENÍA DE MAIN)
------------------------
-npm run revisar marca archivos que no usa ninguna página: css/panel/
-reelsestudio.css, js/panel/reels*.js, js/panel/estudiolanzador.js,
-js/vendor/mp4box.js; y en js/dist/ y css/dist/ hay paquetes "creativo*" que
-herramientas/paquetes.json no arma. Llegaron con la subida del 02/12; no se
-tocaron. Si son de una versión en curso, falta agregarlos a paquetes.json.
+5 · QUITADO
+-----------
+El cursor que decía "Ver/Explorar/Arrastra" y la pastilla "Ver prenda" de las
+tarjetas.
 
 PRUEBAS
 -------
-pruebas/v63-navegador.py (18). v60 (43), v38 (93), v39 (78), v55 (35) sin
-fallas; servidor 952 de 952 (pruebas/RESULTADOS-v63.md).
+pruebas/v65-navegador.py (40). v63 (19), v60 (43), v39 (78), v38 (93), v33,
+v35, v40-xss, v41, v42, v43, v48, v49, v55, v57 sin fallas; servidor sin fallas
+(pruebas/RESULTADOS-v65.md). npm run revisar sigue marcando los archivos de
+Reels/Estudio que llegaron con main el 02/12 (ver la v63).

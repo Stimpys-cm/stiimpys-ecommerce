@@ -120,7 +120,8 @@
 
   // ── 1 · Cortina de entrada ─────────────────────────────────
   function cortina() {
-    return new Promise(listo => {
+    return new Promise(resolver => {
+      let listo = resolver;
       if (quieto || !raiz.classList.contains('inm-cargando')) { raiz.classList.remove('inm-cargando'); return listo(); }
       const letras = (txt, base) => [...txt].map((c, i) => `<span class="inm-cortina-letra" style="--i:${base + i}">${c}</span>`).join('');
       const el = document.createElement('div');
@@ -132,27 +133,18 @@
         `<div class="inm-cortina-barra"><i></i></div>` +
         `<div class="inm-cortina-pie"><span class="inm-cortina-lema" data-texto="Piezas únicas — Reynosa, MX">Stiimpys — Reynosa, MX</span><span class="inm-cortina-cuenta">000</span></div>`;
       document.body.appendChild(el);
+      // v65 · Mientras la cortina está encima no se puede bajar (antes, con mucho
+      // scroll, la página quedaba a media altura y el inicio se animaba sin verse)
+      scrollTo(0, 0);
+      raiz.classList.add('inm-cortina-on');
+      const soltar = () => raiz.classList.remove('inm-cortina-on');
+      const listoOriginal = listo;
+      listo = () => { soltar(); listoOriginal(); };
       raiz.classList.remove('inm-cargando');
-      if (G) {
-        // Las prendas más nuevas entran a la caja en cuanto llegan los datos
-        const caja = el.querySelector('.inm-cortina-caja');
-        const fotos = [], puestas = new Set();
-        const sumar = () => prendas().slice(0, 8).forEach(p => {
-          if (puestas.has(p.id)) return;
-          puestas.add(p.id);
-          const img = new Image();
-          img.alt = ''; img.decoding = 'async';
-          img.addEventListener('error', () => img.remove(), { once: true });
-          img.src = opt(p.imagenes[0], 300);
-          caja.appendChild(img);
-          fotos.push(img);
-        });
-        sumar();
-        addEventListener('db:ready', sumar, { once: true });
-        return G.cortina(el, fotos).then(listo);
-      }
+      if (G) return G.cortina(el).then(listo);   // v65: logo girando, sin fotos
+
       const tiempos = [];
-      let terminado = false, cicloFotos = 0;
+      let terminado = false;
       const t0 = performance.now(), DURA = 3400;   // v63: un poco más larga
       const cuenta = el.querySelector('.inm-cortina-cuenta');
       (function contar(now) {
@@ -164,34 +156,12 @@
       requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
       tiempos.push(setTimeout(() => {
         el.classList.add('abre');
-        // Dentro de la caja pasan las prendas más nuevas (si ya llegaron)
-        const caja = el.querySelector('.inm-cortina-caja');
-        const fotos = prendas().slice(0, 6).map(p => {
-          const img = new Image();
-          img.alt = ''; img.decoding = 'async';
-          img.addEventListener('error', () => img.remove(), { once: true });
-          img.src = opt(p.imagenes[0], 260);
-          caja.appendChild(img);
-          return img;
-        });
-        if (fotos.length) {
-          const logo = caja.querySelector('.logo');
-          let actual = logo;
-          cicloFotos = setInterval(() => {
-            const listas = [logo, ...fotos.filter(f => f.isConnected && f.complete && f.naturalWidth)];
-            const sig = listas[(listas.indexOf(actual) + 1) % listas.length];
-            if (sig === actual) return;
-            actual.classList.remove('on');
-            sig.classList.add('on');
-            actual = sig;
-          }, 190);
-        }
+        // v65: en la caja va el logo de Stiimpys girando (css: .inm-cortina-caja img.logo)
       }, 650));
       const salir = () => {
         if (terminado) return;
         terminado = true;
         tiempos.forEach(clearTimeout);
-        clearInterval(cicloFotos);
         cuenta.textContent = '100';
         el.classList.add('fuera');
         listo();
@@ -418,7 +388,7 @@
     // Cinta: velocidad base + empujón del scroll; cambia de lado al subir
     if (cinta.pista && cinta.ancho) {
       if (Math.abs(est.vel) > 30) cinta.dir = est.vel > 0 ? 1 : -1;
-      const vel = 70 + Math.min(2400, Math.abs(est.vel)) * .45;
+      const vel = 70 + Math.min(900, Math.abs(est.vel)) * .3;   // v65: con scroll muy rápido ya no se dispara
       cinta.x -= vel * cinta.dir * (dt / 1000);
       if (cinta.x <= -cinta.ancho) cinta.x += cinta.ancho;
       if (cinta.x > 0) cinta.x -= cinta.ancho;
@@ -478,7 +448,7 @@
     if (!quieto) {
       iniciarLenis();
       crearFlota();
-      if (G) { G.escena(lenis); G.cursor(); }
+      if (G) G.escena(lenis);
       if (hero && fino) {
         hero.addEventListener('pointermove', e => {
           est.tx = (e.clientX / innerWidth - .5) * 60;

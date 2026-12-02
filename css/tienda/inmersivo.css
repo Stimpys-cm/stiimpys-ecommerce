@@ -5,8 +5,8 @@
    así la tienda, la ficha, el carrito y el panel quedan igual. Se carga la
    última del paquete del inicio y manda sobre las hojas de arriba.
 
-   Idea: fondo tinta, letras enormes (Bebas) que suben por palabras, cursivas
-   de revista (Playfair) para los acentos, etiquetas chicas en mono (Geist
+   Idea: fondo tinta, letras grandes (Geist, v65) que suben por palabras, cursivas
+   de revista (Instrument Serif) para los acentos, etiquetas chicas en mono (Geist
    Mono) con número de sección, líneas finas que se dibujan, fotos que se
    destapan, una cinta gigante que corre con el scroll y "Recién llegadas"
    que se queda fija y avanza de lado (inmersivo.js).
@@ -16,97 +16,15 @@
    "reducir movimiento". Si algo falla, la página se ve completa.
    ═══════════════════════════════════════════════════════════════════════ */
 
-/* Playfair Display (cursiva de los acentos). Los archivos ya están en
-   css/fuentes; aquí solo se declaran para la portada. */
-@font-face {
-  font-family: 'Playfair Display';
-  font-style: italic;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url(../fuentes/playfair-display-latin-ext-wght-italic.woff2) format('woff2');
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Playfair Display';
-  font-style: italic;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url(../fuentes/playfair-display-latin-wght-italic.woff2) format('woff2');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-  font-family: 'Playfair Display';
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url(../fuentes/playfair-display-latin-wght-normal.woff2) format('woff2');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
+/* Las letras (Geist, Instrument Serif, Geist Mono) se declaran en css/tienda/tinta.css. */
 
-/* v60 · Geist Mono (Vercel, licencia OFL, de Fontsource): las etiquetas chicas en
-   mayúsculas del inicio ("01 — Recién llegadas", precios, contadores). */
-@font-face {
-  font-family: 'Geist Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(../fuentes/geist-mono-latin-ext-400-normal.woff2) format('woff2');
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Geist Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(../fuentes/geist-mono-latin-400-normal.woff2) format('woff2');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-  font-family: 'Geist Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(../fuentes/geist-mono-latin-ext-500-normal.woff2) format('woff2');
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Geist Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(../fuentes/geist-mono-latin-500-normal.woff2) format('woff2');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-
-/* ── 0 · Fichas de diseño ──────────────────────────────────────────────── */
+/* ── 0 · Lienzo del inicio (las fichas de color están en tinta.css) ── */
 html.inm {
-  --i-ink:    #0b0c10;
-  --i-ink-2:  #12141a;
-  --i-ink-3:  #1a1d25;
-  --i-cream:  #f3efe7;
-  --i-mute:   rgba(243, 239, 231, .66);
-  --i-dim:    rgba(243, 239, 231, .40);
-  --i-line:   rgba(243, 239, 231, .12);
-  --i-line-2: rgba(243, 239, 231, .24);
-  --i-blue:   #2d6be4;          /* el azul de Stiimpys (botones) */
-  --i-blue-2: #3f7cf5;
-  --i-blue-t: #8fb2ff;          /* azul para texto sobre tinta (contraste AA) */
-  --i-red:    #ff6b5e;
-  --i-mono:   'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --i-serif:  'Playfair Display', 'Iowan Old Style', Georgia, serif;
-  --i-disp:   'Bebas Neue', 'Arial Narrow', sans-serif;
-  --i-sans:   'DM Sans', system-ui, sans-serif;
-  --i-ease:   cubic-bezier(.16, 1, .3, 1);     /* expo out: llega rápido y se posa */
-  --i-ease-io:cubic-bezier(.65, 0, .35, 1);
-  --i-head:   96px;                            /* cinta (32) + encabezado (64) */
-
   /* Un lienzo más ancho y con más aire que el resto de la tienda */
   --lp-ancho: 1320px;
   --lp-margen: 48px;
   --lp-sep: 144px;
 
-  background: var(--i-ink);
-  color-scheme: dark;
   interpolate-size: allow-keywords;   /* para abrir las preguntas con animación */
 }
 @media (max-width: 1024px) { html.inm { --lp-margen: 24px; --lp-sep: 112px; } }
@@ -114,63 +32,17 @@ html.inm {
 @media (max-width: 480px)  { html.inm { --i-head: 76px; } }
 @media (max-width: 380px)  { html.inm { --lp-margen: 14px; } }
 
-html.inm,
-html.inm body { overflow-x: hidden; overflow-x: clip; }   /* clip: no rompe position: sticky */
-html.inm body {
-  background: var(--i-ink);
-  color: var(--i-cream);
-  font-family: var(--i-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-html.inm ::selection { background: var(--i-blue); color: #fff; }
-html.inm :focus-visible { outline: 2px solid var(--i-blue-t); outline-offset: 3px; }
-html.inm a { color: inherit; }
-
-/* Grano de película encima de todo (muy tenue, como en las referencias) */
-html.inm body::after {
-  content: '';
-  position: fixed;
-  inset: -50%;
-  z-index: 9000;
-  pointer-events: none;
-  opacity: .07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: inm-grano 1.2s steps(5) infinite;
-}
-@keyframes inm-grano {
-  0%   { transform: translate3d(0, 0, 0); }
-  20%  { transform: translate3d(-4%, 3%, 0); }
-  40%  { transform: translate3d(3%, -5%, 0); }
-  60%  { transform: translate3d(-6%, -2%, 0); }
-  80%  { transform: translate3d(5%, 4%, 0); }
-  100% { transform: translate3d(0, 0, 0); }
-}
-
 /* Las secciones se pintan desde el principio: con content-visibility la página
    cambiaba de alto al bajar y el scroll suave, la sección fija y la barra de
    avance brincaban. */
 html.inm main > section,
 html.inm footer.site-footer { content-visibility: visible; contain-intrinsic-size: none; }
 
-/* Lenis (scroll suave en compu). Copia de lenis.css: no se puede pedir a unpkg. */
-html.lenis, html.lenis body { height: auto; }
-html.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
-.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-smooth iframe { pointer-events: none; }
-
 /* Lo que traían las capas anteriores y aquí sobra o estorba */
 html.inm .motion-ambient,
 html.inm .h-hero .h-scroll-dot,
 html.inm .h-hero::before,
 html.inm .h-hero::after { display: none !important; }
-html.inm .motion-scroll-progress {
-  height: 2px;
-  background: var(--i-blue);
-  box-shadow: none;
-  z-index: 1001;
-}
 /* El aparecer genérico (desenfoque + escala) se cambia por el de esta hoja */
 html.inm.motion-pro.js-mov [data-revelar],
 html.inm.js-mov [data-revelar] {
@@ -180,23 +52,6 @@ html.inm.js-mov [data-revelar] {
   transition: none;
   will-change: auto;
 }
-
-/* ═══════════════════════════════════════════════════════════════════════
-   1 · Etiquetas en mono: "(03) — Nuevo en tienda"
-   ═══════════════════════════════════════════════════════════════════════ */
-html.inm .inm-label {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  margin: 0 0 22px;
-  font: 500 11px/1.3 var(--i-mono);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--i-mute);
-}
-html.inm .inm-num { color: var(--i-blue-t); }
-html.inm .inm-num::before { content: '('; }
-html.inm .inm-num::after { content: ')\00a0\00a0—\00a0\00a0'; color: var(--i-dim); }
 
 /* ═══════════════════════════════════════════════════════════════════════
    2 · Encabezado: transparente sobre el hero, cristal tinta al bajar y se
@@ -222,120 +77,6 @@ html.inm body > header.compacto {
 }
 html.inm body > header.inm-oculto { transform: translate3d(0, -101%, 0); }
 html.inm body:has(.wishlist-panel.open) > header { transform: none; }
-
-html.inm .ticker-bar {
-  background: transparent;
-  border-bottom: 1px solid var(--i-line);
-}
-html.inm .ticker-track span {
-  font: 500 10.5px/1 var(--i-mono);
-  letter-spacing: .18em;
-  color: var(--i-mute);
-}
-html.inm .ticker-track span::before { content: '✦'; color: var(--i-blue-t); opacity: 1; }
-
-html.inm .header-row { height: 64px; }
-html.inm header.compacto .header-row { padding-top: 0; padding-bottom: 0; }
-html.inm .header-row .logo .logo-img { height: 42px; }
-
-/* Buscador: pastilla de cristal */
-html.inm .h-header-search {
-  background: rgba(243, 239, 231, .06) !important;
-  border: 1px solid var(--i-line) !important;
-  box-shadow: none !important;
-  color: var(--i-cream);
-}
-html.inm .h-header-search:focus-within { border-color: var(--i-blue-t) !important; box-shadow: 0 0 0 4px rgba(45, 107, 228, .22) !important; }
-html.inm .h-header-search input { color: var(--i-cream); background: transparent; }
-html.inm .h-header-search input::placeholder { color: var(--i-dim); }
-html.inm .h-header-search .search-icon-btn,
-html.inm .h-header-search svg { color: var(--i-mute); stroke: currentColor; }
-
-/* Botones del encabezado */
-html.inm .btn-wishlist-header,
-html.inm .h-nav-ig { color: var(--i-cream); background: transparent; border-color: transparent; }
-html.inm .btn-wishlist-header:hover,
-html.inm .h-nav-ig:hover { color: var(--i-blue-t); }
-html.inm .cuenta-entrar,
-html.inm .cuenta-chip {
-  background: transparent;
-  border: 1px solid var(--i-line-2);
-  color: var(--i-cream);
-  font-family: var(--i-mono);
-  font-weight: 500;
-  letter-spacing: .12em;
-}
-html.inm .cuenta-entrar:hover,
-html.inm .cuenta-chip:hover { border-color: var(--i-cream); color: var(--i-cream); }
-html.inm .header-actions .h-nav-cta {
-  background: var(--i-cream);
-  color: var(--i-ink);
-  font: 500 11.5px/1 var(--i-mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-html.inm .header-actions .h-nav-cta:hover { background: var(--i-blue); color: #fff; filter: none; }
-html.inm .tp-moneda { background: rgba(243, 239, 231, .06); border-color: var(--i-line); }
-html.inm .tp-moneda button { color: var(--i-mute); font-family: var(--i-mono); font-weight: 500; }
-html.inm .tp-moneda button.on { background: var(--i-cream); color: var(--i-ink); }
-@media (max-width: 430px) {
-  html.inm .tp-moneda { background: none; border: 0; }
-  html.inm .tp-moneda .tp-mon-corto { background: transparent; border-color: var(--i-line-2); color: var(--i-cream); font-family: var(--i-mono); font-weight: 500; }
-  html.inm .tp-moneda .tp-mon-corto .ico { color: var(--i-mute); }
-}
-
-/* ═══════════════════════════════════════════════════════════════════════
-   3 · Botones: pastilla con el texto que "rueda" al pasar el mouse
-   ═══════════════════════════════════════════════════════════════════════ */
-html.inm .h-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 56px;
-  padding: 0 30px;
-  overflow: hidden;
-  border-radius: 999px;
-  font: 500 12px/1 var(--i-mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  box-shadow: none;
-  transition: background-color .45s var(--i-ease), color .45s var(--i-ease), border-color .45s var(--i-ease), transform .45s var(--i-ease);
-}
-html.inm .h-btn > span {
-  display: block;
-  text-shadow: 0 3.2em 0 currentColor;
-  transition: transform .7s var(--i-ease);
-}
-@media (hover: hover) {
-  html.inm .h-btn:hover { transform: none; }
-  html.inm .h-btn:hover > span { transform: translate3d(0, -3.2em, 0); }
-}
-html.inm .h-btn-primary { background: var(--i-blue); color: #fff; border: 1px solid var(--i-blue); }
-html.inm .h-btn-primary:hover { background: var(--i-cream); border-color: var(--i-cream); color: var(--i-ink); }
-html.inm .h-btn-wa { background: transparent; color: var(--i-cream); border: 1px solid var(--i-line-2); }
-html.inm .h-btn-wa:hover { border-color: var(--i-cream); background: rgba(243, 239, 231, .06); color: var(--i-cream); }
-html.inm .motion-magnetic.motion-magnet-active { transition-duration: .2s; }
-
-/* Enlace "Ver todo →" con raya que se barre */
-html.inm .h-see-more {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 0;
-  border: 0;
-  font: 500 12px/1 var(--i-mono);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--i-cream);
-  white-space: nowrap;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
-  transition: background-size .6s var(--i-ease), color .3s;
-}
-html.inm .h-see-more::after { content: '→'; transition: transform .6s var(--i-ease); }
-html.inm .h-see-more:hover { color: var(--i-blue-t); background-size: 0 1px; background-position: 100% 100%; }
-html.inm .h-see-more:hover::after { transform: translateX(4px); }
 
 /* ═══════════════════════════════════════════════════════════════════════
    4 · HERO
@@ -395,7 +136,8 @@ html.inm .inm-marca-fondo {
   left: 50%;
   bottom: -.14em;
   translate: -50% var(--marca-y, 0px);
-  font: 400 clamp(9rem, 27vw, 34rem)/.8 var(--i-disp);
+  font: 600 clamp(7rem, 22vw, 28rem)/.8 var(--i-disp);
+  letter-spacing: -.065em !important;
   letter-spacing: -.01em;
   white-space: nowrap;
   color: transparent;
@@ -451,9 +193,9 @@ html.inm .h-hero-top::before {
 }
 html.inm #heroTitulo {
   margin: 0 0 30px;
-  font: 400 clamp(4.2rem, 1.2rem + 7.8vw, 10.4rem)/.84 var(--i-disp);
-  letter-spacing: -.012em;
-  text-transform: uppercase;
+  font: 600 clamp(3.6rem, 1rem + 6.6vw, 8.6rem)/.92 var(--i-disp);
+  letter-spacing: -.058em;
+  text-transform: none;
   text-wrap: initial;
   color: var(--i-cream);
 }
@@ -462,7 +204,7 @@ html.inm #heroTitulo .inm-h1-a { display: block; }
 html.inm #heroTitulo em {
   display: block;
   margin-top: .1em;
-  font: italic 400 .4em/1.05 var(--i-serif);
+  font: italic 400 .64em/1 var(--i-serif);
   letter-spacing: -.02em;
   text-transform: none;
   color: var(--i-blue-t);
@@ -516,7 +258,7 @@ html.inm .h-stat {
 html.inm .h-stat + .h-stat { padding-left: 16px; border-left: 1px solid var(--i-line); }
 html.inm .h-stats .h-stat:last-child { grid-column: auto; }
 html.inm .h-stat svg { display: none; }
-html.inm .h-stat-num { font: 400 clamp(2.6rem, 2rem + 1.6vw, 3.6rem)/.9 var(--i-disp); color: var(--i-cream); }
+html.inm .h-stat-num { font: 500 clamp(2.2rem, 1.7rem + 1.3vw, 3rem)/1 var(--i-disp); letter-spacing: -.05em; color: var(--i-cream); }
 html.inm .h-stat-lbl { font: 500 10px/1.45 var(--i-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--i-dim); }
 
 /* Collage de prendas */
@@ -654,6 +396,12 @@ html.inm-rv [data-rv].is-in {
 /* ═══════════════════════════════════════════════════════════════════════
    5 · CORTINA DE ENTRADA  STII [foto] MPYS
    ═══════════════════════════════════════════════════════════════════════ */
+/* v65 · Con la cortina encima no se puede bajar la página */
+html.inm-cargando, html.inm-cargando body,
+html.inm-cortina-on, html.inm-cortina-on body { overflow: hidden !important; overscroll-behavior: none; touch-action: none; }
+/* Sin GSAP, el logo de la caja gira con CSS */
+.inm-cortina:not(.gs) .inm-cortina-caja img.logo { animation: inm-gira 1.8s cubic-bezier(.65, 0, .35, 1) infinite; }
+@keyframes inm-gira { to { transform: rotate(360deg); } }
 html.inm-cargando::before {
   content: '';
   position: fixed;
@@ -680,7 +428,8 @@ html.inm-cargando::before {
 .inm-cortina-h {
   display: flex;
   align-items: center;
-  font: 400 clamp(5.4rem, 1.5rem + 15vw, 16rem)/.8 var(--i-disp);
+  font: 600 clamp(4.2rem, 1.2rem + 11vw, 12rem)/.86 var(--i-disp);
+  letter-spacing: -.06em;
   letter-spacing: -.005em;
 }
 .inm-cortina-mitad { display: flex; overflow: hidden; padding: .06em 0 .02em; }
@@ -731,7 +480,7 @@ html.inm .inm-manifiesto {
 html.inm .inm-encender {
   max-width: 21em;
   margin: 0;
-  font: 400 clamp(2rem, .7rem + 3.7vw, 4.6rem)/1.1 var(--i-serif);
+  font: 400 clamp(2.3rem, .8rem + 4.2vw, 5.4rem)/1.04 var(--i-serif);
   letter-spacing: -.022em;
   color: var(--i-cream);
   text-wrap: pretty;
@@ -788,7 +537,8 @@ html.inm .inm-cinta-pista {
   align-items: center;
   gap: .28em;
   width: max-content;
-  font: 400 clamp(4.2rem, 1.6rem + 9.6vw, 13rem)/.86 var(--i-disp);
+  font: 600 clamp(3.2rem, 1.2rem + 7.6vw, 10.4rem)/.94 var(--i-disp);
+  letter-spacing: -.055em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--i-cream);
@@ -804,166 +554,6 @@ html.inm .inm-cinta i { font-style: normal; font-size: .36em; color: var(--i-blu
    8 · SECCIONES
    ═══════════════════════════════════════════════════════════════════════ */
 html.inm main > section.h-section { padding-top: var(--lp-sep); padding-bottom: 0; }
-html.inm .h-section-head {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 24px 48px;
-  margin: 0 0 clamp(36px, 5vw, 64px);
-  padding: 26px 0 0;
-  border: 0;
-}
-html.inm .h-section-head::before {   /* línea fina que se dibuja */
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
-  background: var(--i-line-2);
-  transform-origin: left;
-}
-html.inm-rv .h-section-head:not(.is-in)::before { transform: scaleX(0); }
-html.inm-rv .h-section-head.is-in::before { transform: scaleX(1); transition: transform 1.6s var(--i-ease); }
-html.inm .h-section-head h2 {
-  margin: 0;
-  font: 400 clamp(3.2rem, 1.6rem + 5vw, 7.4rem)/.86 var(--i-disp);
-  letter-spacing: -.008em;
-  text-transform: uppercase;
-  color: var(--i-cream);
-}
-html.inm .h-section-head h2 em {
-  font: italic 400 .8em/1 var(--i-serif);
-  letter-spacing: -.03em;
-  text-transform: none;
-  color: var(--i-blue-t);
-  padding-right: .05em;
-}
-html.inm .h-section-head h2 em::after,
-html.inm .h-section-head h2 em::before { content: none !important; }
-html.inm .h-section-head p:not(.inm-label) {
-  max-width: 52ch;
-  margin: 20px 0 0;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--i-mute);
-}
-html.inm .h-section-head > a { margin-bottom: 6px; }
-
-/* ── Tarjetas de prenda ─────────────────────────────────────────────────── */
-html.inm .h-rail {
-  grid-auto-columns: clamp(220px, 20vw, 290px);
-  gap: clamp(16px, 1.8vw, 26px);
-  padding-bottom: 14px;
-  scrollbar-color: var(--i-line-2) transparent;
-}
-html.inm .h-rail::-webkit-scrollbar-thumb { background: var(--i-line-2); }
-html.inm .h-rail.inm-arrastra { cursor: grab; }
-html.inm .h-rail.inm-arrastrando { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-html.inm .h-rail.inm-arrastrando a { pointer-events: none; }
-
-html.inm .h-card {
-  background: transparent;
-  border: 0;
-  border-radius: 16px;
-  box-shadow: none;
-  overflow: visible;
-  color: var(--i-cream);
-  transform: none !important;
-}
-html.inm .h-card:hover { box-shadow: none; }
-html.inm .h-card::before { content: none !important; opacity: 0 !important; }
-html.inm .h-card-img {
-  margin: 0;
-  aspect-ratio: 4 / 5;
-  border-radius: 14px;
-  background: var(--i-ink-3);
-  isolation: isolate;
-}
-html.inm .h-card-img img {
-  filter: saturate(.9);
-  transition: transform 1.3s var(--i-ease), filter .6s ease;
-}
-html.inm .h-card:hover .h-card-img img { transform: scale(1.07); filter: saturate(1.05); }
-html.inm .h-card-img::after {
-  content: 'Ver prenda  →';
-  position: absolute;
-  left: 12px; bottom: 12px;
-  z-index: 2;
-  padding: 9px 13px;
-  border-radius: 999px;
-  background: var(--i-cream);
-  color: var(--i-ink);
-  font: 500 10.5px/1 var(--i-mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  white-space: pre;
-  transform: translate3d(0, 160%, 0);
-  transition: transform .6s var(--i-ease);
-}
-@media (hover: hover) { html.inm .h-card:hover .h-card-img::after { transform: none; } }
-html.inm .h-card-nophoto { color: var(--i-dim); font-family: var(--i-mono); }
-html.inm .h-card .of-corner,
-html.inm .h-card .nuevo-corner,
-html.inm .h-card .h-badge {
-  top: 12px; bottom: auto;
-  padding: 6px 9px;
-  border-radius: 999px;
-  box-shadow: none;
-  font: 500 10px/1 var(--i-mono);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-html.inm .h-card .of-corner { left: 12px; background: var(--i-red); color: #fff; }
-html.inm .h-card .nuevo-corner { right: 12px; background: var(--i-cream); color: var(--i-ink); }
-html.inm .h-card .h-badge { left: 12px; background: var(--i-blue); color: #fff; }
-html.inm .h-card-body { padding: 16px 2px 0; }
-html.inm .h-card-brand {
-  margin-bottom: 6px;
-  font: 500 10.5px/1.2 var(--i-mono);
-  letter-spacing: .16em;
-  color: var(--i-dim);
-}
-html.inm .h-card-name { font-size: 15px; font-weight: 500; color: var(--i-cream); }
-html.inm .h-card-foot { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--i-line); }
-html.inm .h-card-price { font: 500 14px/1 var(--i-mono); color: var(--i-cream); letter-spacing: .02em; }
-html.inm .h-card-price .cur { font-size: .72em; color: var(--i-dim); }
-html.inm .h-card-size {
-  padding: 5px 9px;
-  background: transparent;
-  border: 1px solid var(--i-line-2);
-  color: var(--i-mute);
-  font: 500 10px/1 var(--i-mono);
-  letter-spacing: .1em;
-}
-html.inm .of-antes { color: var(--i-dim); }
-html.inm .of-ahora { color: var(--i-red); }
-html.inm .of-badge { background: var(--i-red); }
-
-/* Las tarjetas se destapan de abajo hacia arriba al entrar (movimiento.js
-   pone data-revelar y luego .visible, con su escalonado --retraso) */
-html.inm.js-mov :is(.h-card, .h-cat)[data-revelar]:not(.visible) .h-card-img,
-html.inm.js-mov .h-cat[data-revelar]:not(.visible) { clip-path: inset(100% 0 0 0 round 14px); }
-html.inm.js-mov :is(.h-card, .h-cat)[data-revelar]:not(.visible) img { transform: scale(1.25); }
-html.inm.js-mov .h-card[data-revelar]:not(.visible) .h-card-body { opacity: 0; transform: translate3d(0, 14px, 0); }
-html.inm.js-mov .h-card[data-revelar].visible .h-card-img,
-html.inm.js-mov .h-cat[data-revelar].visible {
-  clip-path: inset(0 0 0 0 round 14px);
-  transition: clip-path 1.3s var(--i-ease-io) var(--retraso, 0ms);
-}
-html.inm.js-mov :is(.h-card, .h-cat)[data-revelar].visible img { transition: transform 1.6s var(--i-ease) var(--retraso, 0ms), filter .6s ease; }
-html.inm.js-mov .h-card[data-revelar].visible .h-card-body {
-  transition: opacity 1s var(--i-ease) calc(var(--retraso, 0ms) + 250ms), transform 1s var(--i-ease) calc(var(--retraso, 0ms) + 250ms);
-}
-
-/* Esqueletos oscuros mientras carga */
-html.inm .h-sk,
-html.inm .h-sk-chip,
-html.inm .h-sk-pill {
-  background: linear-gradient(90deg, var(--i-ink-2) 25%, var(--i-ink-3) 50%, var(--i-ink-2) 75%);
-  background-size: 200% 100%;
-  border-color: transparent;
-}
-html.inm .h-sk { aspect-ratio: 4 / 5.9; border-radius: 14px; }
 
 /* ── Recién llegadas: fija y de lado (solo cuando inmersivo.js la activa) ─ */
 html.inm .inm-pin-pie { display: none; }
@@ -981,7 +571,7 @@ html.inm.inm-pin-ok .inm-pin-fijo {
 }
 html.inm.inm-pin-ok .inm-pin-fijo > .h-wrap { width: 100%; }
 html.inm.inm-pin-ok .inm-pin .h-section-head { margin-bottom: clamp(28px, 4vh, 48px); }
-html.inm.inm-pin-ok .inm-pin .h-section-head h2 { font-size: clamp(3rem, 1.4rem + 4.4vw, 6.4rem); }
+html.inm.inm-pin-ok .inm-pin .h-section-head h2 { font-size: clamp(2.6rem, 1.2rem + 3.8vw, 5.6rem); }
 html.inm.inm-pin-ok .inm-pin .h-rail {
   overflow: visible;
   scroll-snap-type: none;
@@ -1025,7 +615,7 @@ html.inm .h-cat img { filter: saturate(.85); transition: transform 1.3s var(--i-
 html.inm .h-cat:hover img { transform: scale(1.07); filter: saturate(1.05); }
 html.inm .h-cat::after { background: linear-gradient(to top, rgba(11, 12, 16, .88) 0%, rgba(11, 12, 16, .2) 52%, transparent 100%); }
 html.inm .h-cat-label { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 18px; }
-html.inm .h-cat-name { font: 400 clamp(1.9rem, 1.2rem + 1.2vw, 2.6rem)/.9 var(--i-disp); color: var(--i-cream); }
+html.inm .h-cat-name { font: 600 clamp(1.4rem, 1rem + .9vw, 2rem)/1 var(--i-disp); letter-spacing: -.04em; color: var(--i-cream); }
 html.inm .h-cat-count { margin: 0 0 4px; font: 500 10px/1 var(--i-mono); letter-spacing: .14em; color: var(--i-mute); white-space: nowrap; }
 html.inm .h-cat-label::after {
   content: '↗';
@@ -1047,7 +637,8 @@ html.inm .h-brands {
   flex-wrap: wrap;
   align-items: baseline;
   gap: .04em .3em;
-  font: 400 clamp(2.6rem, 1rem + 4.8vw, 6.2rem)/1 var(--i-disp);
+  font: 600 clamp(2rem, .8rem + 3.8vw, 5rem)/1.06 var(--i-disp);
+  letter-spacing: -.05em;
   text-transform: uppercase;
 }
 html.inm .h-brand {
@@ -1111,7 +702,7 @@ html.inm .h-step-num {
 }
 html.inm .h-step-num::before { content: '('; }
 html.inm .h-step-num::after { content: ')'; }
-html.inm .h-step h3 { margin: 0 0 14px; font: 400 clamp(2rem, 1.4rem + 1.2vw, 2.8rem)/.95 var(--i-disp); color: var(--i-cream); letter-spacing: 0; }
+html.inm .h-step h3 { margin: 0 0 14px; font: 600 clamp(1.5rem, 1.1rem + .9vw, 2.1rem)/1.05 var(--i-disp); color: var(--i-cream); letter-spacing: -.04em; }
 html.inm .h-step p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--i-mute); }
 
 /* ── Sobre Stiimpys ─────────────────────────────────────────────────────── */
@@ -1133,7 +724,7 @@ html.inm .inm-about-txt > p { margin: 0 0 18px; max-width: 60ch; font-size: 16px
 html.inm .inm-about-txt > .inm-about-lead {
   max-width: 24em;
   margin-bottom: 28px;
-  font: 400 clamp(1.5rem, 1rem + 1.4vw, 2.35rem)/1.28 var(--i-serif);
+  font: 400 clamp(1.7rem, 1.1rem + 1.6vw, 2.7rem)/1.18 var(--i-serif);
   letter-spacing: -.015em;
   color: var(--i-cream);
 }
@@ -1198,7 +789,7 @@ html.inm .hb-slug {
   font: 500 11px/1 var(--i-mono);
   letter-spacing: .14em;
 }
-html.inm .hb-name { margin-top: 10px; font-size: 3rem; line-height: .9; color: var(--i-cream); }
+html.inm .hb-name { margin-top: 10px; font: 600 2.4rem/1 var(--i-disp); letter-spacing: -.05em; color: var(--i-cream); }
 html.inm .hb-desc { color: var(--i-mute); font-size: 14.5px; }
 html.inm .hb-meta { color: var(--i-mute); font-family: var(--i-mono); font-size: 11.5px; letter-spacing: .06em; }
 html.inm .hb-meta b { color: var(--i-cream); }
@@ -1330,13 +921,13 @@ html.inm .h-cta .inm-label { justify-content: center; }
 html.inm .h-cta h2 {
   margin: 0 auto;
   max-width: 12em;
-  font: 400 clamp(3.6rem, 1.4rem + 7.4vw, 10.5rem)/.84 var(--i-disp);
-  letter-spacing: -.01em;
-  text-transform: uppercase;
+  font: 600 clamp(3rem, 1rem + 6.2vw, 8.4rem)/.94 var(--i-disp);
+  letter-spacing: -.06em;
+  text-transform: none;
   color: var(--i-cream);
 }
 html.inm .h-cta h2 em {
-  font: italic 400 .78em/1 var(--i-serif);
+  font: italic 400 1.08em/1 var(--i-serif);
   letter-spacing: -.03em;
   text-transform: none;
   color: var(--i-blue-t);
@@ -1345,40 +936,6 @@ html.inm .h-cta p:not(.inm-label) { max-width: 46ch; margin: 28px auto 40px; fon
 html.inm .h-cta .h-btn { height: 64px; padding: 0 40px; font-size: 12.5px; }
 html.inm .h-cta .h-btn-primary { background: var(--i-cream); border-color: var(--i-cream); color: var(--i-ink); box-shadow: none; }
 html.inm .h-cta .h-btn-primary:hover { background: var(--i-blue); border-color: var(--i-blue); color: #fff; }
-
-/* ── Pie ────────────────────────────────────────────────────────────────── */
-html.inm footer.site-footer {
-  position: relative;
-  margin-top: var(--lp-sep);
-  background: #07080b;
-  border-top: 1px solid var(--i-line);
-  color: var(--i-mute);
-  overflow: clip;
-}
-html.inm .site-footer .sf-col h2,
-html.inm .site-footer .sf-col h3 {
-  font: 500 10.5px/1 var(--i-mono);
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--i-dim);
-}
-html.inm .site-footer .sf-col a { color: var(--i-mute); transition: color .3s; }
-html.inm .site-footer .sf-col a:hover { color: var(--i-cream); }
-html.inm .site-footer :is(.sf-aviso, .sf-base, .sf-legal) { color: var(--i-dim); border-color: var(--i-line); }
-html.inm .inm-pie-marca {
-  margin: clamp(24px, 4vw, 56px) 0 0;
-  padding: 0;
-  font: 400 clamp(5rem, 24vw, 30rem)/.78 var(--i-disp);
-  letter-spacing: -.01em;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(243, 239, 231, .16);
-  user-select: none;
-  pointer-events: none;
-  translate: 0 var(--pie-y, 0px);
-}
 
 /* ── Botón flotante "Ver catálogo" (aparece después del hero) ───────────── */
 .inm-flota {
@@ -1410,12 +967,6 @@ html.inm .inm-pie-marca {
 html.inm body:has(.wishlist-panel.open) .inm-flota,
 html.inm body:has(.an-modal-overlay.open, .an-modal-overlay.abierto, .an-modal-overlay[style*="flex"]) .inm-flota { transform: translate3d(0, 160%, 0); }
 
-/* ── Panel del carrito sobre tinta ──────────────────────────────────────── */
-html.inm .wishlist-panel { background: rgba(18, 20, 26, .98); border-left-color: var(--i-line); color: var(--i-cream); box-shadow: none; }
-html.inm .wishlist-panel-header { border-color: var(--i-line); }
-html.inm .wishlist-panel :is(h3, b, strong) { color: var(--i-cream); }
-html.inm .wishlist-panel-header button { color: var(--i-cream); }
-
 /* ═══════════════════════════════════════════════════════════════════════
    9 · TABLETA Y CELULAR
    ═══════════════════════════════════════════════════════════════════════ */
@@ -1431,8 +982,8 @@ html.inm .wishlist-panel-header button { color: var(--i-cream); }
   html.inm .header-row { height: 52px; }
   html.inm .header-row .logo .logo-img { height: 36px; }
   html.inm .h-hero-top::before { margin-bottom: 18px; font-size: 10px; }
-  html.inm #heroTitulo { font-size: clamp(3.6rem, 21vw, 5.6rem); margin-bottom: 22px; }
-  html.inm #heroTitulo em { font-size: .44em; }
+  html.inm #heroTitulo { font-size: clamp(3.2rem, 17vw, 4.8rem); margin-bottom: 22px; }
+  html.inm #heroTitulo em { font-size: .66em; }
   html.inm .h-btn { height: 54px; }
   html.inm .h-stats { margin-top: 32px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   html.inm .h-stat { padding-right: 10px; }
@@ -1450,16 +1001,16 @@ html.inm .wishlist-panel-header button { color: var(--i-cream); }
   html.inm .inm-manif-pie { flex-wrap: wrap; gap: 12px 16px; }
   html.inm .inm-manif-pie .inm-regla { flex-basis: 100%; order: 3; }
   html.inm .h-section-head { padding-top: 20px; }
-  html.inm .h-section-head h2 { font-size: clamp(3rem, 15vw, 4.4rem); }
+  html.inm .h-section-head h2 { font-size: clamp(2.5rem, 12vw, 3.6rem); }
   html.inm .h-rail { grid-auto-columns: 64vw; gap: 14px; }
   html.inm .h-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   html.inm .h-cat-label { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; }
-  html.inm .h-cat-name { font-size: 1.7rem; }
+  html.inm .h-cat-name { font-size: 1.3rem; }
   html.inm .h-facts { grid-template-columns: minmax(0, 1fr); }
   html.inm .h-fact:nth-child(even) { padding-left: 0; border-left: 0; }
   html.inm .h-step-num { margin-bottom: 28px; }
   html.inm .h-steps { row-gap: 36px; }
-  html.inm .hb-name { font-size: 2.4rem; }
+  html.inm .hb-name { font-size: 2rem; }
   html.inm .inm-flota { height: 48px; padding: 0 18px; font-size: 10.5px; }
 }
 
@@ -1529,7 +1080,8 @@ html.inm .h-section-head[data-n]::after {
   top: 22px;
   right: 0;
   z-index: -1;
-  font: 400 clamp(6rem, 3rem + 7vw, 12rem)/.78 var(--i-disp);
+  font: 500 clamp(5rem, 2.6rem + 6vw, 10rem)/.8 var(--i-disp);
+  letter-spacing: -.06em;
   color: transparent;
   -webkit-text-stroke: 1px var(--i-line-2);
   pointer-events: none;
@@ -1547,42 +1099,4 @@ html.inm .inm-hero-fondo::after {
   background: linear-gradient(to bottom, transparent, var(--i-ink));
 }
 
-/* Cursor que sigue al mouse: punto que dice "Ver", "Explorar" o "Arrastra" */
-.inm-cursor {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 9500;
-  display: grid;
-  place-items: center;
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
-  border-radius: 50%;
-  background: var(--i-cream, #f3efe7);
-  mix-blend-mode: difference;
-  pointer-events: none;
-  opacity: 0;
-  transition: width .45s var(--i-ease), height .45s var(--i-ease), margin .45s var(--i-ease), background-color .3s, opacity .3s;
-}
-.inm-cursor.vivo { opacity: 1; }
-.inm-cursor span {
-  font: 500 10.5px/1 var(--i-mono, monospace);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: #fff;
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity .25s;
-}
-.inm-cursor.grande {
-  width: 92px;
-  height: 92px;
-  margin: -46px 0 0 -46px;
-  background: var(--i-blue, #2d6be4);
-  mix-blend-mode: normal;
-}
-.inm-cursor.grande span { opacity: 1; }
-.inm-cursor.arrastrando { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
-html.inm-cursor-on .h-card-img::after { display: none; }
-@media (hover: none), (pointer: coarse) { .inm-cursor { display: none; } }
+

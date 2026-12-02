@@ -31,10 +31,13 @@ with sync_playwright() as p:
     d = pg.evaluate("""(() => ({ gsap: !!(window.gsap && window.ScrollTrigger && window.SplitText && window.ScrambleTextPlugin && window.CustomEase),
       inm: !!window.InmGsap, cortina: !!document.querySelector('.inm-cortina.gs'),
       letras: [...document.querySelectorAll('.inm-cortina-letra')].map(l => l.textContent).join(''),
+      logo: !!document.querySelector('.inm-cortina-caja img.logo'), fotos: document.querySelectorAll('.inm-cortina-caja img:not(.logo)').length,
+      giro: getComputedStyle(document.querySelector('.inm-cortina-caja img.logo')).transform,
       cuenta: +document.querySelector('.inm-cortina-cuenta')?.textContent,
       barra: document.querySelector('.inm-cortina-barra i')?.style.transform || '' }))()""")
     ok(d['gsap'] and d['inm'], 'GSAP, ScrollTrigger, SplitText, ScrambleText y CustomEase cargan del propio sitio')
     ok(d['cortina'] and d['letras'] == 'STIIMPYS', f'cortina "STII · MPYS" animada con GSAP ({d["letras"]})')
+    ok(d['logo'] and d['fotos'] == 0 and d['giro'] not in ('none', ''), f'en la caja va el logo de Stiimpys girando, sin fotos ({d["giro"]})')
     ok(0 < d['cuenta'] < 100 and 'scaleX' in d['barra'], f'a 1.8 s el contador va a la mitad y la barra avanza ({d["cuenta"]})')
     pg.wait_for_timeout(1500)
     ok(pg.locator('.inm-cortina').count() == 1, 'a 3.3 s la cortina sigue (ahora dura más)')
@@ -58,18 +61,16 @@ with sync_playwright() as p:
       const n = [...document.querySelectorAll('main > section:not(.hidden)')].filter(s => s.offsetParent)
         .every(s => !s.querySelector('.h-section-head') || s.querySelector('.h-section-head').dataset.n === s.querySelector('.inm-num')?.textContent);
       const py = getComputedStyle(document.getElementById('homeCats')).getPropertyValue('--inm-py');
-      return { vistos: vistos.length, quietos, etiq, n, py, cursor: !!document.querySelector('.inm-cursor.vivo') };
+      return { vistos: vistos.length, quietos, etiq, n, py, cursor: !!document.querySelector('.inm-cursor') };
     })()""")
     ok(d['vistos'] >= 2 and d['quietos'], f'los títulos de sección entran letra por letra y quedan en su lugar ({d["vistos"]})')
     ok(d['etiq'] and all(re.search(r'[a-záéíóú]', t, re.I) and not re.search(r'[░▒▓]', t) for t in d['etiq']), f'las etiquetas se descifran y quedan con su texto {d["etiq"][:3]}')
     ok(d['n'], 'cada título lleva de fondo el mismo número de su sección')
     ok(re.match(r'^-?\d', d['py'].strip() or 'x'), f'paralaje de fotos activo (--inm-py = {d["py"]})')
-    ok(d['cursor'], 'compu: el cursor "Ver" sigue al mouse')
-    cat = pg.locator('.h-cat').first
-    cat.scroll_into_view_if_needed(); pg.wait_for_timeout(600)
-    bb = cat.bounding_box(); pg.mouse.move(bb['x'] + 60, bb['y'] + 60); pg.wait_for_timeout(500)
-    t = pg.evaluate("[document.querySelector('.inm-cursor span').textContent, document.querySelector('.inm-cursor').classList.contains('grande')]")
-    ok(t == ['Explorar', True], f'sobre una categoría el cursor dice "Explorar" {t}')
+    # v65: sin cursor propio ni la pastilla "Ver prenda"
+    ok(not d['cursor'], 'sin cursor propio (v65)')
+    pill = pg.evaluate("getComputedStyle(document.querySelector('.h-card .h-card-img'), '::after').content")
+    ok(pill in ('none', 'normal', ''), f'sin la pastilla "Ver prenda" en las tarjetas ({pill})')
     ok(pg.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0, 'sin scroll de lado')
     pg.close()
 
@@ -84,8 +85,8 @@ with sync_playwright() as p:
     # 4 · Celular: sin cursor; reducir movimiento: sin GSAP
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
     pg = pagina(ctx, 'celular'); pg.goto(BASE + 'inicio.html', wait_until='load'); pg.wait_for_timeout(7600)
-    d = pg.evaluate("[document.documentElement.classList.contains('inm-gsap'), !!document.querySelector('.inm-cursor'), document.documentElement.scrollWidth - innerWidth]")
-    ok(d[0] and not d[1] and d[2] <= 0, f'celular: animaciones de GSAP sí, cursor no, sin scroll de lado {d}')
+    d = pg.evaluate("[document.documentElement.classList.contains('inm-gsap'), document.documentElement.scrollWidth - innerWidth]")
+    ok(d[0] and d[1] <= 0, f'celular: animaciones de GSAP sí, sin scroll de lado {d}')
     ctx.close()
     ctx = b.new_context(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce')
     pg = pagina(ctx, 'quieto'); pg.goto(BASE + 'inicio.html', wait_until='load'); pg.wait_for_timeout(1500)

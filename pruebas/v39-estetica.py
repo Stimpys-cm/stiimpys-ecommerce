@@ -21,6 +21,7 @@ CHROME = """() => {
   return {
     home: document.documentElement.classList.contains('home'),
     inm: document.documentElement.classList.contains('inm'),
+    tinta: document.documentElement.classList.contains('tinta'),
     ticker: document.querySelector('.ticker-track span')?.textContent.trim(),
     logo: logo ? logo.textContent.replace(/\\s+/g, '') : null,
     logoHref: logo?.getAttribute('href'),
@@ -57,12 +58,13 @@ with sync_playwright() as p:
         ok(d['logoHref'] == 'inicio.html', f'{n}: el logo lleva al inicio')
         if n == 'inicio.html':
             # v60: encabezado transparente sobre el hero oscuro y pie casi negro, solo en el inicio
-            ok(d['inm'] and d['logoFont'] == 'Bebas Neue' and d['headerBg'] in ('rgba(0, 0, 0, 0)', 'transparent'), f'{n}: encabezado transparente sobre el hero oscuro ({d["headerBg"]})')
+            ok(d['inm'] and d['logoFont'] == 'Geist' and d['headerBg'] in ('rgba(0, 0, 0, 0)', 'transparent'), f'{n}: encabezado transparente sobre el hero oscuro ({d["headerBg"]})')
             ok(d['carrito'] and d['cuenta'] and d['ig'] and d['cta'] and d['cta'][:2] == ['ver catálogo', 'tienda.html'], f'{n}: carrito, cuenta, Instagram y "Ver catálogo" en el encabezado')
             ok(d['pieBg'] == 'rgb(7, 8, 11)' and d['pieLogo'] in ('STIIMPYS.', 'LOGO') and d['pieCols'] == ['Comprar', 'Stiimpys', 'Legal'], f'{n}: pie oscuro con las mismas columnas ({d["pieBg"]})')
             ok(not PROHIBIDO.findall(d['texto']) and not d['multi'], f'{n}: sin textos ni enlaces de otros bazares')
             pg.close(); continue
-        ok(not d['inm'] and d['logoFont'] == 'Bebas Neue' and d['headerBg'] == ref['headerBg'], f'{n}: encabezado con la letra y el fondo del catálogo')
+        # v65: todas las páginas con el tema tinta (encabezado de cristal oscuro, letra Geist)
+        ok(not d['inm'] and d['tinta'] and d['logoFont'] == 'Geist' and d['headerBg'] == ref['headerBg'], f'{n}: encabezado con la letra y el fondo del catálogo ({d["logoFont"]}, {d["headerBg"]})')
         ok(d['carrito'] and d['cuenta'] and d['ig'], f'{n}: carrito, cuenta e Instagram en el encabezado')
         esperado = ['inicio', 'inicio.html'] if n == 'tienda.html' else ['ver catálogo', 'tienda.html']
         ok(d['cta'] and d['cta'][:2] == esperado and d['cta'][2] == ref['cta'][2], f'{n}: botón negro del encabezado ({d["cta"] and d["cta"][0]})')

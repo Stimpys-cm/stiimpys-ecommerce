@@ -251,7 +251,7 @@ let html = String(r.body);
 ok(r.code === 200 && /<h1>Nike<\/h1>/.test(html) && /rel="canonical" href="https:\/\/stiimpys\.store\/marca\/nike"/.test(html), 'la página /marca/nike existe con su canónica');
 ok(/"@type":"ItemList"/.test(html) && /"@type":"BreadcrumbList"/.test(html), 'datos estructurados para Google');
 ok(!html.includes('prenda.html?id=99') && !html.includes('prenda.html?id=1"'), 'sin prendas ocultas ni vendidas');
-ok(html.includes('logo-negro-chico.webp') && html.includes('/js/tienda/origen.js'), 'con el logo y la medición de origen');
+ok(html.includes('logo-blanco-chico.webp') && html.includes('/js/tienda/origen.js'), 'con el logo (blanco sobre tinta, v65) y la medición de origen');
 r = await pedir(prendaApi, { method: 'GET', query: { landing: 'marca', slug: 'carhartt-script' } });
 html = String(r.body);
 ok(r.code === 200 && !html.includes('<script>"') && !/Carhartt <script>/.test(html) && html.includes('Carhartt &lt;script&gt;'), 'una marca con HTML se escapa');

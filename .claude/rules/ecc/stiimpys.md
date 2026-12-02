@@ -40,9 +40,12 @@ Este archivo dice cómo aplican en este proyecto. **Si algo choca, manda este ar
   variables de Vercel. La CSP de `vercel.json` solo permite scripts, estilos y letras
   del propio sitio: **no usar CDNs** (librerías en `js/vendor/`, letras en
   `css/fuentes/`). No quitar `'unsafe-inline'` sin revisar los `<script>` en línea.
-- **Diseño** (`web/design-quality.md`): el inicio (`html.inm`, `css/tienda/inmersivo.css`)
-  es editorial oscuro; el resto de la tienda es claro con el azul `#2d6be4`. Letras:
-  Bebas Neue, DM Sans, Playfair Display (cursiva de acentos) y Geist Mono (etiquetas).
+- **Diseño** (`web/design-quality.md`): toda la tienda pública usa el tema tinta
+  (`html.tinta`): `css/tienda/tinta.css` (a mano) y `css/tienda/tinta-auto.css` (generada con
+  `python3 herramientas/generar-tinta.py`; volver a correrla si cambian las hojas de la
+  tienda). El inicio añade `css/tienda/inmersivo.css`. Azul de marca `#2d6be4`. Letras:
+  Geist (títulos y texto), Instrument Serif en cursiva (acentos) y Geist Mono (etiquetas).
+  El panel no usa este tema.
 - **Movimiento y rendimiento** (`web/performance.md`): animar solo `transform`,
   `opacity`, `clip-path`; respetar `prefers-reduced-motion`; nada escondido sin una
   salida de respaldo (ver la regla de oro en `js/tienda/inmersivo.js`).

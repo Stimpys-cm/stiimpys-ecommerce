@@ -67,7 +67,9 @@
     "css/tienda/carrito-pagina.css",
     "css/tienda/formas-pago.css",
     "css/tienda/limpio.css",
-    "css/tienda/extras.css"
+    "css/tienda/extras.css",
+    "css/tienda/tinta-auto.css",
+    "css/tienda/tinta.css"
   ],
   "js/dist/carrito.js": [
     "js/comun/db.js",
@@ -93,7 +95,9 @@
     "css/tienda/inicio-premium.css",
     "css/tienda/formas-pago.css",
     "css/tienda/limpio.css",
-    "css/tienda/extras.css"
+    "css/tienda/extras.css",
+    "css/tienda/tinta-auto.css",
+    "css/tienda/tinta.css"
   ],
   "js/dist/cuenta.js": [
     "js/comun/db.js",
@@ -136,6 +140,8 @@
     "css/tienda/limpio.css",
     "css/tienda/resenas.css",
     "css/tienda/extras.css",
+    "css/tienda/tinta-auto.css",
+    "css/tienda/tinta.css",
     "css/tienda/inmersivo.css"
   ],
   "js/dist/inicio.js": [
@@ -196,7 +202,9 @@
     "css/tienda/checkout.css",
     "css/tienda/formas-pago.css",
     "css/tienda/limpio.css",
-    "css/tienda/extras.css"
+    "css/tienda/extras.css",
+    "css/tienda/tinta-auto.css",
+    "css/tienda/tinta.css"
   ],
   "js/dist/pagar.js": [
     "js/comun/db.js",
@@ -224,7 +232,9 @@
     "css/tienda/formas-pago.css",
     "css/tienda/limpio.css",
     "css/tienda/resenas.css",
-    "css/tienda/extras.css"
+    "css/tienda/extras.css",
+    "css/tienda/tinta-auto.css",
+    "css/tienda/tinta.css"
   ],
   "js/dist/prenda.js": [
     "js/comun/db.js",
@@ -258,7 +268,9 @@
     "css/tienda/carrito.css",
     "css/tienda/formas-pago.css",
     "css/tienda/limpio.css",
-    "css/tienda/extras.css"
+    "css/tienda/extras.css",
+    "css/tienda/tinta-auto.css",
+    "css/tienda/tinta.css"
   ],
   "js/dist/sencilla.js": [
     "js/comun/db.js",
@@ -288,7 +300,9 @@
     "css/tienda/formas-pago.css",
     "css/tienda/limpio.css",
     "css/tienda/resenas.css",
-    "css/tienda/extras.css"
+    "css/tienda/extras.css",
+    "css/tienda/tinta-auto.css",
+    "css/tienda/tinta.css"
   ],
   "js/dist/tienda.js": [
     "js/comun/db.js",

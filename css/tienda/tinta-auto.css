@@ -1,0 +1,1916 @@
+/* GENERADO por herramientas/generar-tinta.py: no editar a mano (los retoques van en css/tienda/tinta.css).
+   Los colores claros fijos de la tienda, volteados para el tema tinta (html.tinta). */
+/* ── css/comun/global.css ── */
+html.tinta {
+  --black: var(--i-cream, #f3efe7);
+  --white: #181b20;
+  --gray: #1d2026;
+  --mid: #24272d;
+  --card: #16181e;
+  --border: rgba(243,239,231,0.14);
+  --muted: #72757c;
+  --text2: #8d9198;
+  --text-dark: var(--i-cream, #f3efe7);
+  --bg-gradient: linear-gradient(135deg,#181b20 0%,#1a1c22 50%,#24272d 100%);
+  --hero-gradient: linear-gradient(160deg,var(--i-cream, #f3efe7) 0%,#9dbff7 60%,#4a90d9 100%);
+  --card-gradient: linear-gradient(145deg,#16181e 0%,#1a1c22 100%);
+}
+html.tinta body {
+  font-family: var(--i-sans),sans-serif;
+}
+html.tinta button {
+  font-family: var(--i-sans),sans-serif;
+}
+html.tinta .modal-overlay {
+  background: rgba(0,0,0,0.75);
+}
+html.tinta .m-close {
+  background: rgba(243,239,231,0.02);
+}
+html.tinta .m-close:hover {
+  background: rgba(243,239,231,0.04);
+}
+html.tinta .m-nav {
+  background: rgba(243,239,231,0.016);
+}
+html.tinta .m-nav:hover {
+  background: rgba(243,239,231,0.032);
+}
+html.tinta .of-antes {
+  color: #62656c;
+}
+html.tinta .apartada-corner {
+  background: rgba(0,0,0,0.75);
+}
+
+/* ── css/tienda/tienda.css ── */
+html.tinta header {
+  background: rgba(18,20,26,0.96);
+}
+html.tinta .search-wrap {
+  background: #111419;
+}
+html.tinta .cat-nav {
+  background: rgba(18,20,26,0.97);
+}
+html.tinta .nav-dropdown {
+  background: #111419;
+}
+html.tinta .toolbar {
+  background: rgba(18,20,26,0.5);
+}
+html.tinta .card {
+  background: #111419;
+}
+html.tinta .card-img {
+  background: linear-gradient(145deg, #1a1c22, #24272d);
+}
+html.tinta .card-price {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .skeleton-card {
+  background: #111419;
+}
+html.tinta .sk-img, html.tinta .sk-line {
+  background: linear-gradient(100deg, #1a1c22 30%, #202329 50%, #1a1c22 70%);
+}
+html.tinta footer {
+  background: linear-gradient(to top, #24272d, transparent);
+}
+html.tinta .search-wrap.expanded {
+  background: #111419;
+}
+html.tinta .search-wrap input {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .card-fav-btn {
+  background: rgba(18,20,26,0.88);
+}
+html.tinta .card-fav-btn:hover {
+  background: #111419;
+}
+html.tinta .wishlist-overlay {
+  background: rgba(0,0,0,0.55);
+}
+html.tinta .wishlist-panel {
+  background: rgba(18,20,26,0.98);
+}
+html.tinta .wishlist-panel-header h3 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .wishlist-panel-count {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .wl-item {
+  background: #111419;
+}
+html.tinta .wl-item-img {
+  background: linear-gradient(145deg,#1a1c22,#24272d);
+}
+html.tinta .wl-item-price {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .pd-overlay {
+  background: rgba(0,0,0,0.6);
+}
+html.tinta .pd-drawer {
+  background: var(--bg, #181b20);
+}
+html.tinta .pd-close:hover {
+  background: rgba(243,239,231,0.072);
+}
+html.tinta .pd-gallery {
+  background: rgba(18,20,26,0.5);
+}
+html.tinta .pd-main-img {
+  background: linear-gradient(145deg, #1a1c22, #24272d);
+}
+html.tinta .pd-zoom-hint {
+  background: rgba(0,0,0,0.75);
+}
+html.tinta .pd-counter {
+  background: rgba(0,0,0,0.75);
+}
+html.tinta .pd-nav {
+  background: rgba(18,20,26,0.85);
+}
+html.tinta .pd-nav:hover {
+  background: #111419;
+}
+html.tinta .pd-name {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .pd-price {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .pd-desc-title {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .pd-actions {
+  background: rgba(18,20,26,0.75);
+}
+html.tinta .pd-btn-fav {
+  background: #111419;
+}
+html.tinta .pd-btn-share {
+  font-family: var(--i-sans), sans-serif;
+}
+@media (max-width: 768px) {
+html.tinta .pd-close {
+  background: rgba(18,20,26,0.9);
+}
+}
+html.tinta .pd-similar-title {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .pd-sim-card {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .pd-sim-img {
+  background: linear-gradient(145deg, #1a1c22, #24272d);
+}
+html.tinta .pd-sim-price {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+@media (max-width: 480px) {
+html.tinta .header-actions .btn-ig {
+  background: #111419 !important;
+}
+}
+@media (max-width: 480px) {
+html.tinta .card {
+  background: #111419;
+}
+html.tinta .card-fav-btn {
+  background: rgba(18,20,26,0.92);
+}
+html.tinta .bottom-nav {
+  background: rgba(18,20,26,0.97);
+}
+html.tinta .bn-item {
+  font-family: var(--i-sans), sans-serif;
+}
+}
+html.tinta .shop-toolbar {
+  background: rgba(18,20,26,0.5);
+}
+html.tinta .sort-btn {
+  background: #111419;
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .sort-menu {
+  background: #111419;
+}
+html.tinta .sort-opt {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .sidebar-head :is(h2, h3) {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .sidebar-clear {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .ftoggle {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .ftoggle .lbl {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .fpill {
+  background: #111419;
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .fprice-range::-webkit-slider-thumb {
+  border: 3px solid rgba(243,239,231,0.14);
+}
+html.tinta .fprice-range::-moz-range-thumb {
+  border: 3px solid rgba(243,239,231,0.14);
+}
+html.tinta .card .card-row .card-price {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .filters-fab {
+  background: #111419;
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .filter-scrim {
+  background: rgba(0,0,0,0.65);
+}
+html.tinta .filter-drawer {
+  background: #111419;
+}
+html.tinta .filter-drawer-head :is(h2, h3) {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .filter-drawer-foot button {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .fd-clear {
+  background: #111419;
+}
+html.tinta .shop-paginacion .pg-bar {
+  background: #111419;
+  border: 1px solid rgba(243,239,231,0.092);
+}
+html.tinta .shop-paginacion .pg-arrow, html.tinta .shop-paginacion .pg-num {
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .shop-paginacion .pg-ellipsis {
+  color: #5d6168;
+}
+html.tinta .shop-paginacion .pg-info {
+  color: #6d7077;
+}
+html.tinta .bz-tabs-wrap {
+  background: linear-gradient(to bottom,
+              var(--bg, #181b20) 62%, rgba(247, 244, 239, 0));
+}
+html.tinta .bz-tabs {
+  background: rgba(18,20,26,0.72);
+}
+html.tinta .bz-tab {
+  font-family: var(--i-sans), sans-serif;
+  color: var(--text2, #9ca0a7);
+}
+html.tinta .bz-tab-n {
+  background: var(--gray, #1b1e24);
+  color: var(--text2, #9ca0a7);
+}
+html.tinta .bz-tab.active .bz-tab-n {
+  background: rgba(243,239,231,0.052);
+}
+html.tinta .bz-panel-head h3 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--black, var(--i-cream, #f3efe7));
+}
+html.tinta .bz-panel-head p {
+  color: var(--text2, #9ca0a7);
+}
+html.tinta .st-estrella {
+  color: var(--border, #32353b);
+}
+html.tinta .st-estrella.media {
+  background: linear-gradient(90deg, #f5a623 50%, var(--border, #32353b) 50%);
+}
+html.tinta .card-vendida-sello {
+  background: rgba(0,0,0,0.75);
+}
+html.tinta .card-vendida-a {
+  color: var(--text2, #9ca0a7);
+}
+html.tinta .card-vendida-fecha {
+  color: var(--muted, #72757c);
+}
+html.tinta .rs-resumen {
+  background: #111419;
+}
+html.tinta .rs-nota-num {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--black, var(--i-cream, #f3efe7));
+}
+html.tinta .rs-nota-total {
+  color: var(--muted, #72757c);
+}
+html.tinta .rs-barra-n {
+  color: var(--text2, #9ca0a7);
+}
+html.tinta .rs-barra-riel {
+  background: var(--gray, #1b1e24);
+}
+html.tinta .rs-barra-c {
+  color: var(--muted, #72757c);
+}
+html.tinta .rs-card {
+  background: #111419;
+}
+html.tinta .rs-avatar {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .rs-autor {
+  color: var(--text-dark, var(--i-cream, #f3efe7));
+}
+html.tinta .rs-prenda {
+  color: var(--muted, #72757c);
+}
+html.tinta .rs-comentario {
+  color: var(--text2, #9ca0a7);
+}
+html.tinta .rs-fecha {
+  color: var(--muted, #72757c);
+}
+html.tinta .wl-resumen-total {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .wl-aviso {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .wl-grupo {
+  background: #111419;
+}
+html.tinta .wl-grupo-inicial {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .wl-item {
+  background: var(--gray, #181b20);
+}
+html.tinta .wl-item:hover {
+  background: #111419;
+}
+html.tinta .wl-item-sello {
+  background: rgba(0,0,0,0.75);
+}
+html.tinta .wl-vacio-titulo {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .wl-vaciar {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .card-subasta {
+  font-family: var(--i-sans), system-ui, sans-serif;
+}
+html.tinta .card-subasta.cerrada {
+  background: rgba(0,0,0,0.75);
+}
+html.tinta .card-subasta-punto {
+  background: #111419;
+}
+html.tinta .card-price-tag {
+  font-family: var(--i-sans), system-ui, sans-serif;
+  color: #6f727a;
+}
+html.tinta .sb-caja.cerrada {
+  border-color: rgba(243,239,231,0.172);
+  background: rgba(243,239,231,0.03);
+}
+html.tinta .sb-etiqueta.gris {
+  color: #6f727a;
+}
+html.tinta .sb-reloj {
+  font-family: var(--i-sans), system-ui, sans-serif;
+  color: var(--i-cream, #f3efe7);
+  background: #111419;
+  border: 1px solid rgba(243,239,231,0.115);
+}
+html.tinta .sb-reloj.fin {
+  color: #6f727a;
+}
+html.tinta .sb-cifra-label {
+  color: #6f727a;
+}
+html.tinta .sb-cifra-monto {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .sb-caja.cerrada .sb-cifra-monto {
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .sb-cur {
+  color: #6f727a;
+}
+html.tinta .sb-cifra-pie {
+  color: #898c94;
+}
+html.tinta .sb-vas-ganando span {
+  color: #a4c8b2;
+}
+html.tinta .sb-campo-monto > span {
+  color: #6f727a;
+}
+html.tinta .sb-monto-fila {
+  background: #111419;
+  border: 1.5px solid rgba(243,239,231,0.149);
+}
+html.tinta .sb-monto-signo {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: #6f727a;
+}
+html.tinta .sb-monto-fila input {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .sb-saltos button {
+  background: #111419;
+  border: 1.5px solid rgba(243,239,231,0.138);
+  font-family: var(--i-sans), sans-serif;
+  color: #afb2ba;
+}
+html.tinta .sb-identidad.con-cuenta {
+  background: #111419;
+  border: 1px solid rgba(243,239,231,0.115);
+  color: #898c94;
+}
+html.tinta .sb-identidad.con-cuenta b {
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .sb-identidad-nota {
+  color: #6f727a;
+}
+html.tinta .sb-identidad-campos > label > span {
+  color: #6f727a;
+}
+html.tinta .sb-identidad-campos input {
+  background: #111419;
+  border: 1.5px solid rgba(243,239,231,0.149);
+  font-family: var(--i-sans), sans-serif;
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .sb-arroba i {
+  color: #6f727a;
+}
+html.tinta .sb-btn, html.tinta .sb-btn-wa {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .sb-historial summary {
+  color: #6f727a;
+}
+html.tinta .sb-fila {
+  background: #111419;
+}
+html.tinta .sb-fila-user {
+  color: #afb2ba;
+}
+html.tinta .sb-fila-monto {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .sb-reglas {
+  color: #6f727a;
+  border-top: 1px solid rgba(243,239,231,0.092);
+}
+html.tinta .sb-mp-fondo {
+  background: rgba(0,0,0,0.75);
+}
+html.tinta .sb-mp {
+  background: #111419;
+}
+html.tinta .sb-mp-cargando {
+  color: #6f727a;
+}
+html.tinta .sb-mp-x {
+  background: rgba(243,239,231,0.072);
+  color: #afb2ba;
+}
+html.tinta .sb-prenda {
+  border-bottom: 1px solid rgba(243,239,231,0.092);
+}
+html.tinta .sb-prenda-foto {
+  background: #1c1f25;
+}
+html.tinta .sb-prenda-marca {
+  color: #6f727a;
+}
+html.tinta .sb-prenda-nombre {
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .card-quick-sb {
+  font-family: var(--i-sans), system-ui, sans-serif;
+}
+html.tinta .card-quick-sb.cerrada {
+  background: rgba(0,0,0,0.75);
+}
+html.tinta .cierra-hoy-head h2 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .cierra-hoy-head p {
+  color: #6f727a;
+}
+html.tinta .ch-card {
+  background: #111419;
+  border: 1px solid rgba(243,239,231,0.103);
+}
+html.tinta .ch-foto {
+  background: #1c1f25;
+}
+html.tinta .ch-sin-foto {
+  color: #6f727a;
+}
+html.tinta .ch-reloj {
+  background: rgba(0,0,0,0.75);
+}
+html.tinta .ch-nombre {
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .ch-bazar {
+  color: #6f727a;
+}
+html.tinta .ch-monto {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .ch-monto span {
+  font-family: var(--i-sans), system-ui, sans-serif;
+  color: #6f727a;
+}
+
+/* ── css/tienda/inicio.css ── */
+html.tinta .h-section-head h2 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .h-hero {
+  background: linear-gradient(150deg, #181b20 0%, #1a1c22 55%, #202329 100%);
+}
+html.tinta .h-tabs {
+  background: rgba(18,20,26,0.7);
+}
+html.tinta .h-tabs a.active {
+  background: #111419;
+}
+html.tinta .h-hero h1 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .h-btn-wa {
+  background: #111419;
+}
+html.tinta .h-stat {
+  background: rgba(18,20,26,0.72);
+}
+html.tinta .h-stat-num {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .h-collage-item {
+  background: linear-gradient(145deg, #1a1c22, #24272d);
+  border: 4px solid rgba(243,239,231,0.14);
+}
+html.tinta .h-card {
+  background: #111419;
+}
+html.tinta .h-card-img {
+  background: linear-gradient(145deg, #1a1c22, #24272d);
+}
+html.tinta .h-cat::after {
+  background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(243,239,231,0.1) 55%, transparent 100%);
+}
+html.tinta .h-cat-name {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .h-brand {
+  background: #111419;
+}
+html.tinta .h-step {
+  background: #111419;
+}
+html.tinta .h-step-num {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .h-about h2 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .h-fact {
+  background: rgba(243,239,231,0.014);
+}
+html.tinta .h-faq details {
+  background: #111419;
+}
+html.tinta .h-cta {
+  background: #111419;
+}
+html.tinta .h-cta h2 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .h-vender-tag {
+  background: rgba(243,239,231,0.036);
+}
+html.tinta .h-vender h2 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .h-btn-vender {
+  background: #111419;
+}
+html.tinta .h-sk {
+  background: linear-gradient(90deg, #1d2026 25%, #181b20 50%, #1d2026 75%);
+}
+html.tinta .h-stat-num-sm {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta main .hero.h-shop-hero {
+  background: linear-gradient(150deg, #181b20 0%, #1a1c22 55%, #202329 100%);
+}
+html.tinta .h-crumb {
+  background: rgba(18,20,26,0.75);
+}
+html.tinta main .hero.h-shop-hero :is(h1, h2) {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .h-nav-cta-ghost {
+  background: #111419;
+}
+html.tinta main .hero.bz-hero.has-banner::after {
+  background: linear-gradient(100deg, rgba(18,20,26,0.96) 0%, rgba(18,20,26,0.78) 45%, rgba(243,239,231,0.07) 100%);
+}
+html.tinta .bz-logo {
+  background: #111419;
+  border: 5px solid rgba(243,239,231,0.14);
+}
+html.tinta .bz-logo-txt {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .bz-head-info h2 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .bz-link {
+  background: #111419;
+}
+html.tinta .hero-slugs {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .hero-mas {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .hb-card {
+  background: #111419;
+}
+html.tinta .hb-banner-plain {
+  background-image: linear-gradient(135deg, var(--bz-color) 0%, rgba(0,0,0,0.75) 130%);
+}
+html.tinta .hb-logo {
+  background: #111419;
+  border: 4px solid rgba(243,239,231,0.14);
+}
+html.tinta .hb-logo-txt {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .hb-name {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .hb-btn {
+  background: #111419;
+}
+html.tinta .hb-head-logo {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  border: 3px solid rgba(243,239,231,0.14);
+}
+html.tinta .hb-vacio {
+  background: #111419;
+}
+html.tinta .h-bazar {
+  background: #111419;
+}
+html.tinta .h-bazar-logo {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta footer.site-footer {
+  background: linear-gradient(to bottom, rgba(18,20,26,0.6), #24272d);
+}
+html.tinta .sf-logo {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .legal-destacado {
+  background: #111419;
+}
+html.tinta .legal-destacado h2 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .legal-indice a {
+  background: #111419;
+}
+html.tinta .legal-sec h2 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .legal-sec-fuerte {
+  background: #111419;
+}
+html.tinta .legal-contacto {
+  background: #111419;
+}
+html.tinta main .hero.bz-hero {
+  background: linear-gradient(150deg,
+    #181b20 0%,
+    var(--bz-tinte-suave, #1a1c22) 55%,
+    var(--bz-tinte-borde, #202329) 100%);
+}
+html.tinta .ct-card {
+  background: #111419;
+}
+html.tinta .ct-tab {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .ct-tab.active {
+  background: #111419;
+}
+html.tinta .ct-campo input {
+  font-family: var(--i-sans), sans-serif;
+  background: #111419;
+}
+html.tinta .ct-btn {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .ct-btn-suave {
+  background: #111419;
+}
+html.tinta .ct-btn-salir {
+  background: #111419;
+}
+html.tinta .ct-avatar {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .ct-lado :is(h2, h3) {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .ct-wl {
+  background: #111419;
+}
+html.tinta .ct-panel {
+  background: #111419;
+}
+html.tinta .ct-navtabs {
+  background: var(--card-gradient, linear-gradient(160deg, #111419, #16181e));
+}
+html.tinta .ct-navtab {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .ct-resumen-dato {
+  background: var(--gray, #1b1e24);
+}
+html.tinta .ct-resumen-dato b {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .ct-compra, html.tinta .ct-fav {
+  background: #111419;
+}
+html.tinta .ct-compra-foto img, html.tinta .ct-fav-foto img, html.tinta .ct-compra-sinfoto {
+  background: var(--gray, #1b1e24);
+}
+html.tinta .ct-mini-btn {
+  font-family: var(--i-sans), sans-serif;
+  background: #111419;
+}
+html.tinta .ct-reputacion {
+  background: var(--card-gradient, linear-gradient(160deg, #111419, #16181e));
+}
+html.tinta .ct-rep-num {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .ct-vacio-titulo {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .ct-foto {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .ct-foto-lapiz {
+  background: #111419;
+}
+html.tinta .ct-input-arroba {
+  background: #111419;
+}
+html.tinta .ct-input-arroba input {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .ct-modal-overlay {
+  background: rgba(0,0,0,0.7);
+}
+html.tinta .ct-modal {
+  background: #111419;
+}
+html.tinta .ct-modal-titulo {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .ct-modal-close:hover {
+  background: rgba(243,239,231,0.072);
+}
+html.tinta .ct-modal-foot {
+  background: rgba(18,20,26,0.6);
+}
+html.tinta .ct-modal-cancel {
+  font-family: var(--i-sans), sans-serif;
+  background: #111419;
+}
+html.tinta .ct-modal-save {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .cf-etiqueta {
+  font-family: var(--i-sans), sans-serif;
+  background: #111419;
+}
+html.tinta #cfComentario {
+  font-family: var(--i-sans), sans-serif;
+  background: #111419;
+}
+html.tinta .ct-pw-ojo {
+  color: var(--muted, #6f727a);
+}
+html.tinta .ct-pw-barra {
+  background: rgba(243,239,231,0.1);
+}
+html.tinta .ct-pw-barra span.media {
+  background: linear-gradient(90deg, #362200, #f39c12);
+}
+html.tinta .ct-pw-nivel-txt {
+  color: var(--muted, #6f727a);
+}
+html.tinta .ct-pw-reglas li {
+  color: var(--muted, #6f727a);
+}
+html.tinta .ct-pw-punto {
+  border: 1.5px solid rgba(243,239,231,0.23);
+}
+html.tinta .ct-pw-reglas li.ok .ct-pw-punto::after {
+  border: solid rgba(243,239,231,0.14);
+}
+html.tinta .ct-olvide {
+  font-family: var(--i-sans), system-ui, sans-serif;
+}
+html.tinta .ct-sb {
+  background: #111419;
+  border: 1px solid rgba(243,239,231,0.103);
+}
+html.tinta .ct-sb-foto {
+  background: #1c1f25;
+  color: #6f727a;
+}
+html.tinta .ct-sb-estado.gris {
+  background: rgba(243,239,231,0.036);
+  color: #6f727a;
+}
+html.tinta .ct-sb-reloj {
+  color: #afb2ba;
+}
+html.tinta .ct-sb-reloj.fin {
+  color: #6f727a;
+}
+html.tinta .ct-sb-marca {
+  color: #6f727a;
+}
+html.tinta .ct-sb-nombre {
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .ct-sb-bazar {
+  color: #6f727a;
+}
+html.tinta .ct-sb-cifras span {
+  color: #6f727a;
+}
+html.tinta .ct-sb-cifras b {
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .ct-sb-cifras .cur {
+  color: #6f727a;
+}
+html.tinta .ct-sb-btn.fantasma {
+  color: #afb2ba;
+  border: 1.5px solid rgba(243,239,231,0.161);
+}
+html.tinta .ct-sb-explica {
+  color: #6f727a;
+}
+html.tinta .ct-pw-reglas li .ct-no {
+  color: rgba(243,239,231,0.322);
+}
+html.tinta .ct-tab.active {
+  background: #111419;
+}
+html.tinta .ct-btn.cargando::before {
+  border-top-color: rgba(243,239,231,0.14);
+}
+html.tinta .ct-g-visible {
+  background: #111419;
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .h-sk-chip, html.tinta .h-sk-pill {
+  background: linear-gradient(90deg, #1d2026 25%, #181b20 50%, #1d2026 75%);
+}
+
+/* ── css/comun/estetica.css ── */
+html.tinta {
+  --sombra-fuerte: 0 18px 46px rgba(243,239,231,0.207);
+}
+html.tinta h1, html.tinta h2, html.tinta h3, html.tinta .view-title, html.tinta .brand-name, html.tinta .sidebar-logo-text, html.tinta .topbar-title, html.tinta .pp-nombre, html.tinta .bz-head-info h2, html.tinta .hb-name, html.tinta .legal-sec h2 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .h-card-img img, html.tinta .card-img img, html.tinta .pp-thumb img, html.tinta .h-cat img {
+  background: linear-gradient(145deg, #1a1c22, #24272d);
+}
+html.tinta .mnt-capa {
+  background: var(--bg-gradient, linear-gradient(135deg, #181b20 0%, #1a1c22 50%, #24272d 100%));
+}
+html.tinta .mnt-caja {
+  background: #111419;
+  border: 1.5px solid var(--border, rgba(243,239,231,0.14));
+}
+html.tinta .mnt-marca {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--text2, #9ca0a7);
+}
+html.tinta .mnt-titulo {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--black, var(--i-cream, #f3efe7));
+}
+html.tinta .mnt-msg {
+  color: var(--text2, #9ca0a7);
+}
+html.tinta .mnt-hora {
+  color: var(--muted, #72757c);
+}
+html.tinta .mnt-previa {
+  background: #1d2029;
+  font-family: var(--i-sans), system-ui, sans-serif;
+}
+html.tinta header.compacto {
+  background-color: rgba(18,20,26,0.82);
+}
+
+/* ── css/comun/motionsites.css ── */
+@media (hover:hover) and (pointer:fine) {
+html.tinta.motion-pro .card[data-motion-tilt]::before, html.tinta.motion-pro .h-card[data-motion-tilt]::before, html.tinta.motion-pro .hb-card[data-motion-tilt]::before, html.tinta.motion-pro .bz-card[data-motion-tilt]::before, html.tinta.motion-pro .rd-card[data-motion-tilt]::before, html.tinta.motion-pro .h-bazar[data-motion-tilt]::before {
+  background: radial-gradient(circle at var(--shine-x) var(--shine-y), rgba(18,20,26,0.42), transparent 32%);
+}
+}
+html.tinta.motion-pro :is(.h-btn-primary,.h-nav-cta,.pp-btn-wa,.btn-contact,.submit-btn,.ct-btn-primary,.fd-apply)::after {
+  background: linear-gradient(90deg, transparent, rgba(243,239,231,0.068), transparent);
+}
+
+/* ── css/tienda/anuncios.css ── */
+html.tinta .an-card {
+  background: #111419;
+}
+html.tinta .an-card-img {
+  background: #202329;
+}
+html.tinta .an-tag--dest {
+  color: var(--i-ink, #0b0c10);
+}
+html.tinta .an-card-tit {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .an-card-pie {
+  border-top: 1px solid rgba(243,239,231,0.081);
+}
+html.tinta .an-modal-overlay {
+  background: rgba(0,0,0,0.75);
+}
+html.tinta .an-modal {
+  background: #111419;
+}
+html.tinta .an-modal-x {
+  background: rgba(18,20,26,0.94);
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .an-modal-x:hover {
+  background: #111419;
+}
+html.tinta .an-modal-img {
+  background: #202329;
+}
+html.tinta .an-modal-tit {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .an-modal-res {
+  border-bottom: 1px solid rgba(243,239,231,0.103);
+}
+html.tinta .an-modal-cuerpo {
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .an-modal-cuerpo h2 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+/* ── css/tienda/inicio-premium.css ── */
+html.tinta.home {
+  --pm-ink: var(--i-cream, #f3efe7);
+  --pm-ink-soft: #b9bdc5;
+  --pm-paper: #191c22;
+  --pm-paper-2: #111419;
+  --pm-line: rgba(243,239,231,0.115);
+  --pm-line-2: rgba(243,239,231,0.184);
+  --pm-muted: #83868e;
+  --pm-shadow-sm: 0 1px 2px rgba(243,239,231,0.046), 0 3px 8px rgba(243,239,231,0.057);
+  --pm-shadow-md: 0 4px 12px rgba(243,239,231,0.069), 0 16px 40px rgba(243,239,231,0.103);
+}
+html.tinta.home .logo {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta.home .h-nav-cta {
+  color: var(--i-ink, #0b0c10);
+}
+html.tinta.home .h-hero {
+  background: radial-gradient(120% 90% at 88% 0%, rgba(45,107,228,.10) 0%, transparent 55%),
+    radial-gradient(90% 70% at 0% 100%, rgba(243,239,231,0.06) 0%, transparent 60%),
+    var(--pm-paper);
+}
+html.tinta.home .h-tabs {
+  background: rgba(243,239,231,0.06);
+}
+html.tinta.home .h-tabs a.active {
+  color: var(--i-ink, #0b0c10);
+}
+html.tinta.home #heroTitulo {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta.home .h-stat-num {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta.home .h-section-head h2 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta.home .h-card-img {
+  background: var(--pm-mid, #202329);
+}
+html.tinta.home .h-step-num {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta.home .h-about > div:first-child h2 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta.home .h-cta .h-btn-primary {
+  background: #111419;
+}
+html.tinta.home .sf-logo {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta.home .hb-oficial {
+  color: var(--i-ink, #0b0c10);
+}
+html.tinta.home .h-vender-lista li::before {
+  background: rgba(243,239,231,0.044) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#111419' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+html.tinta.home .h-vender-wa:hover {
+  border-color: rgba(243,239,231,0.14);
+}
+
+/* ── css/tienda/tienda-plus.css ── */
+html.tinta {
+  --tp-tinta: var(--i-cream, #f3efe7);
+  --tp-suave: #888c93;
+  --tp-borde: #24272d;
+  --tp-oro: #342300;
+}
+html.tinta .tp-modal {
+  background: rgba(0,0,0,0.7);
+}
+html.tinta .tp-caja {
+  background: #111419;
+}
+html.tinta .tp-x {
+  background: #111419;
+}
+html.tinta .tp-campo input, html.tinta .tp-campo select {
+  background: #111419;
+}
+html.tinta .tp-pagar {
+  color: var(--i-ink, #0b0c10);
+}
+html.tinta .tp-spin {
+  border: 3px solid rgba(243,239,231,0.14);
+}
+html.tinta .tp-bolsa {
+  background: #16181e;
+}
+html.tinta .tp-vol {
+  background: #2f250b;
+}
+html.tinta .tp-vol.ok {
+  background: #1b1d23;
+  color: #92cea5;
+}
+html.tinta .tp-cupon button {
+  color: var(--i-ink, #0b0c10);
+}
+html.tinta .tp-btn {
+  background: #111419;
+}
+html.tinta .tp-btn:hover {
+  color: var(--i-ink, #0b0c10);
+}
+html.tinta .tp-btn.claro {
+  border-color: rgba(243,239,231,0.14);
+}
+html.tinta .tp-btn.claro:hover {
+  background: #111419;
+}
+html.tinta .tp-promo {
+  background: #2f250b;
+}
+html.tinta .tp-promobar {
+  color: var(--i-ink, #0b0c10);
+}
+html.tinta .tp-drop {
+  background: radial-gradient(120% 140% at 0% 0%, #1d2029, #1d2029 60%);
+}
+html.tinta .tp-drop-reloj span {
+  background: rgba(243,239,231,0.016);
+}
+html.tinta .tp-talla {
+  background: #111419;
+}
+html.tinta .tp-talla-ops button {
+  background: #111419;
+}
+html.tinta .tp-talla-ops button.on {
+  color: var(--i-ink, #0b0c10);
+}
+html.tinta .tp-tu-talla {
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .tp-staff {
+  background: #1d2029;
+}
+html.tinta .tp-staff a {
+  background: rgba(243,239,231,0.02);
+}
+html.tinta .tp-staff a:hover {
+  background: #342300;
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .tp-moneda {
+  border: 1px solid rgba(243,239,231,0.138);
+  background: #111419;
+}
+html.tinta .tp-moneda button {
+  color: #888c93;
+}
+html.tinta .tp-moneda button.on {
+  background: #1d2029;
+}
+html.tinta .tp-comprar {
+  background: #1d2029;
+}
+html.tinta .tp-comprar-nota {
+  color: #888c93;
+}
+html.tinta .tp-envio {
+  border: 1px solid rgba(243,239,231,0.138);
+  background: #111419;
+}
+html.tinta .tp-envio input {
+  border: 1px solid rgba(243,239,231,0.207);
+  background: #111419;
+}
+html.tinta .tp-envio button {
+  background: #1d2029;
+}
+html.tinta .tp-envio-res li {
+  border-top: 1px solid rgba(243,239,231,0.092);
+}
+html.tinta .tp-envio-res em {
+  color: #888c93;
+}
+html.tinta .tp-envio-res small {
+  color: #888c93;
+}
+html.tinta .tp-envio-res .tp-gris {
+  color: #888c93;
+}
+html.tinta .tp-mis {
+  border: 1px solid rgba(243,239,231,0.138);
+  background: #111419;
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .tp-mis:hover {
+  border-color: rgba(243,239,231,0.85);
+}
+html.tinta .tp-info-lista li .ico {
+  color: #888c93;
+}
+@media (max-width: 430px) {
+html.tinta .tp-moneda .tp-mon-corto {
+  border: 1px solid rgba(243,239,231,0.138);
+  background: #111419;
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .tp-moneda .tp-mon-corto .ico {
+  color: #888c93;
+}
+}
+
+/* ── css/tienda/carrito.css ── */
+html.tinta .pp-acciones .pp-btn-fav.pp-btn-carrito {
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .pp-acciones .pp-btn-fav.pp-btn-carrito.active {
+  background: #111419;
+}
+html.tinta .wl-nota {
+  color: var(--text2, #9ca0a7);
+}
+html.tinta .pp-aviso-pago {
+  background: rgba(52,35,0,0.16);
+}
+html.tinta .ca-fondo {
+  background: rgba(0,0,0,0.62);
+}
+html.tinta .ca-hoja {
+  background: #111419;
+  font-family: var(--i-sans), system-ui, sans-serif;
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .ca-cab h2 {
+  font: 800 18px/1.2 var(--i-sans), system-ui, sans-serif !important;
+}
+html.tinta .ca-x {
+  background: #1c1f25;
+  color: #9a9ea5;
+}
+html.tinta .ca-prenda {
+  border: 1px solid rgba(243,239,231,0.14);
+}
+html.tinta .ca-prenda img, html.tinta .ca-sinfoto {
+  background: #1e2127;
+}
+html.tinta .ca-prenda small {
+  color: #80838b;
+}
+html.tinta .ca-precio {
+  font: 600 24px/1.1 var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .ca-sub {
+  background: #171a20;
+}
+html.tinta .ca-sub p span {
+  color: #80838b;
+}
+html.tinta .ca-total {
+  font: 600 30px/1.1 var(--i-disp), sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.035em !important;
+}
+html.tinta .ca-total s {
+  font: 500 15px var(--i-sans), sans-serif;
+  color: #61646c;
+}
+html.tinta .ca-total .cur {
+  color: #80838b;
+}
+html.tinta .ca-barra {
+  background: #25282e;
+}
+html.tinta .ca-seguir {
+  font: 600 14px var(--i-sans), sans-serif;
+  color: #9a9ea5;
+}
+@media (max-width: 600px) {
+html.tinta .ca-agarre {
+  background: #31343a;
+}
+}
+html.tinta .pp-barra-wa.comprar {
+  background: #1d2029;
+}
+
+/* ── css/tienda/formas-pago.css ── */
+html.tinta .fp-item {
+  border: 1px solid rgba(243,239,231,0.161);
+  background: rgba(18,20,26,0.7);
+}
+
+/* ── css/tienda/limpio.css ── */
+html.tinta.home main .hero.h-shop-hero {
+  background: radial-gradient(120% 90% at 88% 0%, rgba(45, 107, 228, .10) 0%, transparent 55%),
+    radial-gradient(90% 70% at 0% 100%, rgba(243,239,231,0.06) 0%, transparent 60%),
+    var(--pm-paper);
+}
+
+/* ── css/tienda/resenas.css ── */
+html.tinta .rv-prom {
+  color: var(--muted, #8d9198);
+}
+html.tinta .rv-prom b {
+  color: var(--ink, var(--i-cream, #f3efe7));
+}
+html.tinta .rv-est {
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .rv-card {
+  border: 1px solid var(--line, rgba(243,239,231,0.14));
+  background: var(--paper, #111419);
+}
+html.tinta .rv-fotos {
+  background: #1c1f25;
+}
+html.tinta .rv-cuerpo small {
+  color: var(--muted, #7d8087);
+}
+html.tinta .rv-visor::backdrop {
+  background: rgba(0,0,0,0.75);
+}
+html.tinta .rv-visor button {
+  background: #111419;
+  color: var(--i-cream, #f3efe7);
+}
+
+/* ── css/tienda/extras.css ── */
+html.tinta .ex-sello {
+  background: #191c22;
+}
+html.tinta .ex-medidas dl div {
+  background: var(--paper, #111419);
+  border: 1px solid var(--line, rgba(243,239,231,0.14));
+}
+html.tinta .ex-medidas dt {
+  color: var(--muted, #7d8087);
+}
+html.tinta .ex-medidas small {
+  color: var(--muted, #7d8087);
+}
+html.tinta .ex-outfit-item {
+  background: var(--paper, #111419);
+  border: 1px solid var(--line, rgba(243,239,231,0.14));
+}
+html.tinta .ex-outfit-item img, html.tinta .ex-outfit-item > span {
+  background: #1c1f25;
+}
+html.tinta .ex-outfit-item small {
+  color: var(--muted, #7d8087);
+}
+
+/* ── css/tienda/premium-base.css ── */
+html.tinta {
+  --pm-ink: var(--i-cream, #f3efe7);
+  --pm-ink-soft: #b9bdc5;
+  --pm-paper: #191c22;
+  --pm-paper-2: #111419;
+  --pm-line: rgba(243,239,231,0.115);
+  --pm-line-2: rgba(243,239,231,0.184);
+  --pm-muted: #83868e;
+  --pm-shadow-sm: 0 1px 2px rgba(243,239,231,0.046), 0 3px 8px rgba(243,239,231,0.057);
+  --pm-shadow-md: 0 4px 12px rgba(243,239,231,0.069), 0 16px 40px rgba(243,239,231,0.103);
+}
+html.tinta .logo {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .h-nav-cta {
+  color: var(--i-ink, #0b0c10);
+}
+html.tinta .h-shop-hero :is(h1, h2) {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .pp-nombre {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta footer.site-footer .sf-logo {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+/* ── css/tienda/prenda.css ── */
+html.tinta .pp-foto-wrap {
+  background: #111419;
+}
+html.tinta .pp-nav {
+  background: rgba(18,20,26,0.92);
+}
+html.tinta .pp-contador {
+  background: rgba(0,0,0,0.75);
+}
+html.tinta .pp-ampliar {
+  background: rgba(18,20,26,0.94);
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .pp-nombre {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .pp-precio {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .pp-btn-fav, html.tinta .pp-btn-share {
+  background: #111419;
+  font-family: var(--i-sans), sans-serif;
+}
+html.tinta .pp-bazar {
+  background: #111419;
+}
+html.tinta .pp-bazar-inicial {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .pp-ficha h2, html.tinta .pp-desc h2, html.tinta .pp-envio h2 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .pp-vacio h1 {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .pp-barra {
+  background: rgba(18,20,26,0.97);
+}
+html.tinta .pp-barra-precio {
+  font-family: var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .pp-sk {
+  background: linear-gradient(90deg, #1d2026 25%, #181b20 50%, #1d2026 75%);
+}
+html.tinta .pp-antes {
+  color: var(--muted, #6b6e75);
+}
+
+/* ── css/tienda/checkout.css ── */
+html.tinta {
+  --ink: var(--i-cream, #f3efe7);
+  --paper: #181b20;
+  --field: #111419;
+  --tag: #12151b;
+  --line: rgba(243,239,231,0.14);
+  --muted: #94989f;
+  --blue-wash: #181a20;
+  --clip-wash: #181a20;
+  --paypal: #342300;
+  --paypal-deep: #352300;
+  --paypal-wash: #15181e;
+}
+html.tinta body {
+  font: 400 16px/1.5 var(--i-sans), system-ui, sans-serif;
+}
+html.tinta :where(.ck, .cr, .ca-hoja) :is(h2, h3) {
+  font-family: var(--i-sans), system-ui, sans-serif;
+}
+html.tinta .ck-logo {
+  font: 600 30px/1 var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .ck h1 {
+  font: 600 46px/1 var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .ck-sug {
+  border: 1px solid #343d51;
+}
+html.tinta .ck-sug img {
+  background: #25282e;
+}
+html.tinta .ck-paq-der em {
+  background: #1e2127;
+}
+html.tinta .ck-paq-der em.gratis {
+  background: #1c1f25;
+}
+html.tinta .ck-sello-met.paypal {
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .ck-met.spei input {
+  accent-color: var(--i-cream, #f3efe7);
+}
+html.tinta .ck-met.spei:has(input:checked), html.tinta .ck-met.spei.ck-solo {
+  background: #191c21;
+}
+html.tinta .ck-sello-met.spei {
+  background: #1d2029;
+}
+html.tinta .ck-pagar.paypal {
+  color: var(--i-cream, #f3efe7);
+}
+html.tinta .ck-pagar.spei {
+  background: #1d2029;
+}
+html.tinta .ck-pagar.spei:hover {
+  background: #1d2029;
+}
+html.tinta .ck-aviso {
+  background: #171a20;
+  border: 1px solid #4e3914;
+}
+html.tinta .ck-aviso.mal {
+  background: #191b21;
+  border-color: #553230;
+  color: #ffa095;
+}
+html.tinta .ck-aviso.ok {
+  background: #181a20;
+  border-color: #244532;
+}
+html.tinta .ck-hilo {
+  background: #4c4f56;
+}
+html.tinta .ck-tag h2 {
+  font: 600 28px/1 var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .ck-tag h2 small {
+  font: 500 14px var(--i-sans), sans-serif;
+}
+html.tinta .ck-item + .ck-item {
+  border-top: 1px solid rgba(243,239,231,0.14);
+}
+html.tinta .ck-item img, html.tinta .ck-item .ck-sinfoto {
+  background: #21242a;
+}
+html.tinta .ck-falta {
+  background: #1b1e23;
+}
+html.tinta .ck-cupon button:hover {
+  color: var(--i-ink, #0b0c10);
+}
+html.tinta .ck-total b {
+  font: 600 44px/1 var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .ck-total b small {
+  font: 600 14px var(--i-sans), sans-serif;
+}
+html.tinta .ck-sello {
+  font: 600 30px/1 var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .ck-icono.mal {
+  background: #191b21;
+}
+html.tinta .ck-estrellas button {
+  color: #2f3238;
+}
+html.tinta .ck-guardar {
+  border: 1px solid #343d51;
+}
+html.tinta .ck-mp-fotos img, html.tinta .ck-mp-fotos span {
+  background: #21242a;
+}
+html.tinta .ck-mp-der em.ok {
+  background: #1c1f25;
+}
+html.tinta .ck-mp-der em.azul {
+  background: #1e2127;
+}
+html.tinta .ck-mp-der em.ambar {
+  background: #302509;
+}
+html.tinta .ck-mp-der em.gris {
+  background: #1e2127;
+}
+@media (max-width: 900px) {
+html.tinta .ck-aside {
+  background: #1e2127;
+}
+html.tinta .ck-barra b {
+  font: 600 28px/1 var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+}
+@media print {
+html.tinta body {
+  background: #111419;
+}
+}
+html.tinta .ck-apartado {
+  border: 1px solid #343d51;
+}
+html.tinta .ck-resto {
+  border: 1px solid #343d51;
+}
+html.tinta .ck-resto.vencido {
+  background: #171a20;
+  border-color: #523431;
+}
+html.tinta .ck-resto-barra {
+  background: #1a263f;
+}
+html.tinta .ck-resto.vencido .ck-resto-barra {
+  background: #3f1917;
+}
+html.tinta .ck-cuenta {
+  background: #171a20;
+  border: 1px solid #4e3914;
+}
+html.tinta .ck-cuenta.poca {
+  background: #191b21;
+  border-color: #553230;
+  color: #ffa095;
+}
+html.tinta .ck-pasos i {
+  background: #111419;
+}
+html.tinta .ck-sec {
+  background: #111419;
+  border: 1px solid rgba(243,239,231,0.14);
+}
+html.tinta .ck-num {
+  color: var(--i-ink, #0b0c10);
+}
+@media (max-width: 900px) {
+html.tinta .ck-fija {
+  background: rgba(18,20,26,0.96);
+  border-top: 1px solid rgba(243,239,231,0.14);
+}
+html.tinta .ck-fija b {
+  font: 600 28px/1 var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+}
+html.tinta .ck-nota {
+  color: var(--muted, #8d9198);
+}
+html.tinta .ck-res-foto button {
+  background: #1d2029;
+}
+html.tinta .ck-frec {
+  background: #1d2029;
+}
+html.tinta .ck-frec-puntos i {
+  border: 2px solid rgba(243,239,231,0.14);
+}
+html.tinta .ck-frec-puntos i.on {
+  background: #111419;
+}
+html.tinta .ck-ref {
+  background: #191c21;
+  color: var(--ink, var(--i-cream, #f3efe7));
+}
+
+/* ── css/tienda/carrito-pagina.css ── */
+html.tinta .cr-cab h1 {
+  font: 600 46px/1 var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .cr-cab h1 small {
+  font: 600 16px var(--i-sans), sans-serif;
+}
+html.tinta .cr-varios {
+  border: 1px solid #343d51;
+  color: #9abeff;
+}
+html.tinta .cr-card {
+  background: #111419;
+  border: 1px solid rgba(243,239,231,0.14);
+}
+html.tinta .cr-bz {
+  border-bottom: 1px solid rgba(243,239,231,0.14);
+}
+html.tinta .cr-bz-ini {
+  font: 600 20px var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .cr-prog {
+  border-bottom: 1px solid rgba(243,239,231,0.14);
+  background: #14171d;
+}
+html.tinta .cr-barra {
+  background: #23252b;
+}
+html.tinta .cr-item + .cr-item {
+  border-top: 1px solid rgba(243,239,231,0.14);
+}
+html.tinta .cr-foto {
+  background: #1e2127;
+}
+html.tinta .cr-unica {
+  background: #1b1e24;
+}
+html.tinta .cr-link {
+  font: 600 14px var(--i-sans), sans-serif;
+}
+html.tinta .cr-precio b {
+  font: 600 30px/1 var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .cr-fuera {
+  border-top: 1px solid rgba(243,239,231,0.14);
+  background: #14171d;
+}
+html.tinta .cr-resumen {
+  background: #111419;
+  border: 1px solid rgba(243,239,231,0.14);
+}
+html.tinta .cr-resumen h2 {
+  border-bottom: 1px solid rgba(243,239,231,0.14);
+}
+html.tinta .cr-resumen .total {
+  border-top: 1px solid rgba(243,239,231,0.14);
+}
+html.tinta .cr-cupon input {
+  background: #111419;
+}
+html.tinta .cr-cupon button {
+  color: var(--i-ink, #0b0c10);
+}
+html.tinta .cr-btn {
+  font: 700 16px var(--i-sans), sans-serif;
+}
+html.tinta .cr-btn-suave {
+  background: #1b1e24;
+}
+html.tinta .cr-btn-suave:hover {
+  background: #19263d;
+}
+html.tinta .cr-vacio {
+  background: #111419;
+  border: 1px solid rgba(243,239,231,0.14);
+}
+html.tinta .cr-vacio-ic {
+  color: #3c3f45;
+}
+html.tinta .cr-vacio h1 {
+  font: 600 40px/1 var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .cr-recos h2 {
+  font: 600 30px/1 var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+html.tinta .cr-recos li {
+  background: #111419;
+  border: 1px solid rgba(243,239,231,0.14);
+}
+html.tinta .cr-recos li > a {
+  background: #1e2127;
+}
+html.tinta .cr-recos li b {
+  font: 600 24px/1.1 var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+@media (max-width: 900px) {
+html.tinta .cr-fija {
+  background: rgba(18,20,26,0.96);
+  border-top: 1px solid rgba(243,239,231,0.14);
+}
+html.tinta .cr-fija b {
+  font: 600 28px/1 var(--i-disp), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+}
+html.tinta .cr-resumen dl div.cr-outfit-tip {
+  color: var(--muted, #8d9198);
+  background: #181b21;
+}

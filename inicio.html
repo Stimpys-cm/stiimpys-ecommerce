@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="home inm">
+<html lang="es" class="home inm tinta">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -8,7 +8,7 @@
   <!-- v60 · Inicio inmersivo: si se puede animar, el hero empieza escondido y la cortina de
        entrada tapa la página (v64: cada vez que se abre). inmersivo.js lo destapa; si no llegara a
        correr, a los 8 s (v63: la cortina dura ~5 s) se destapa solo para que nunca quede nada oculto. -->
-  <script>(function(h){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('inm-js');h.classList.add('inm-cargando');setTimeout(function(){h.classList.remove('inm-cargando');h.classList.add('inm-listo')},8000)}catch(e){}})(document.documentElement)</script>
+  <script>(function(h){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('inm-js');if(!location.hash){h.classList.add('inm-cargando');try{history.scrollRestoration='manual'}catch(e){}}setTimeout(function(){h.classList.remove('inm-cargando','inm-cortina-on');h.classList.add('inm-listo')},8000)}catch(e){}})(document.documentElement)</script>
   <title>Stiimpys | Streetwear y ropa vintage en Reynosa, México</title>
 
   <!-- SEO -->
@@ -77,7 +77,7 @@
   <link rel="preload" href="css/fuentes/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="css/fuentes/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="css/fuentes/geist-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/dist/inicio.css?v=c1b2293b89">
+  <link rel="stylesheet" href="css/dist/inicio.css?v=acba276963">
   <style>
     /* v60 · clip en lugar de hidden: hidden volvía al body un contenedor con scroll y
        rompía position: sticky (encabezado y "Recién llegadas") */
@@ -88,7 +88,7 @@
       .logo-short { display: inline; }
     }
   </style>
-  <script src="js/dist/inicio.js?v=61fc73e28c" defer></script>
+  <script src="js/dist/inicio.js?v=b70a444f10" defer></script>
   <link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body data-seccion="">
