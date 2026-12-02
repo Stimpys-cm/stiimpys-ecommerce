@@ -1,0 +1,8 @@
+{
+  "nota": "Biblioteca del Estudio de Reels. Pon aquí solo música con permiso: tuya o con licencia libre (por ejemplo YouTube Audio Library o Pixabay Music). Ver audio/LEEME.txt.",
+  "pistas": [
+    { "id": "stmp-lofi", "titulo": "Vinilo de domingo", "autor": "STMPYS (generada en el navegador)", "licencia": "Propia, libre de derechos", "tipo": "generada", "receta": "lofi", "bpm": 84, "estilos": ["editorial", "arrivals"] },
+    { "id": "stmp-pulso", "titulo": "Pulso de calle", "autor": "STMPYS (generada en el navegador)", "licencia": "Propia, libre de derechos", "tipo": "generada", "receta": "pulso", "bpm": 118, "estilos": ["drop", "precio"] },
+    { "id": "stmp-calma", "titulo": "Sala blanca", "autor": "STMPYS (generada en el navegador)", "licencia": "Propia, libre de derechos", "tipo": "generada", "receta": "calma", "bpm": 72, "estilos": ["minimal"] }
+  ]
+}
