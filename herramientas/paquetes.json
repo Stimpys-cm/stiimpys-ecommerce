@@ -159,6 +159,12 @@
     "js/tienda/resenas.js",
     "js/tienda/extras.js",
     "js/vendor/lenis.js",
+    "js/vendor/gsap.js",
+    "js/vendor/gsap-ScrollTrigger.js",
+    "js/vendor/gsap-SplitText.js",
+    "js/vendor/gsap-ScrambleTextPlugin.js",
+    "js/vendor/gsap-CustomEase.js",
+    "js/tienda/inmersivo-gsap.js",
     "js/tienda/inmersivo.js"
   ],
   "css/dist/login.css": [

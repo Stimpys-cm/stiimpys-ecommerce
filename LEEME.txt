@@ -1,73 +1,55 @@
-STIIMPYS v60 — INICIO INMERSIVO (ESTILO EDITORIAL CON ANIMACIONES)
-==================================================================
-Incluye todo lo de la v59 y anteriores. Las notas de antes están en
-docs/HISTORIAL-VERSIONES.txt.
+STIIMPYS v63 — INICIO CON GSAP: CORTINA MÁS LARGA Y MÁS ANIMACIONES
+=====================================================================
+Incluye todo lo de la v60 (y lo de v61/v62 que ya estaba en main). Las notas
+de antes están en docs/HISTORIAL-VERSIONES.txt.
 
 CÓMO SUBIRLO
 ------------
-Igual que siempre: git add -A → commit → push a una rama → revisa la vista
-previa de Vercel → producción. No hay variables nuevas. Solo cambia la
-portada (inicio.html); catálogo, ficha, carrito, pago, cuenta y panel quedan
-igual.
+Igual que siempre: git add -A → commit → push a una rama → vista previa de
+Vercel → producción. No hay variables nuevas. Solo cambia la portada.
 
-1 · LA IDEA
------------
-La portada toma la dirección de arte de sitios como humbe.co y
-fundraising.web3privacy.info: fondo tinta, letras enormes, cursivas de
-revista para los acentos, etiquetas chicas en mono con el número de cada
-sección "(03) — Nuevo en tienda", líneas finas y mucho aire. Todo con el azul
-de Stiimpys.
+1 · LA LIBRERÍA
+---------------
+GSAP 3.14.2 (ScrollTrigger, SplitText, ScrambleText y CustomEase): la que
+usan humbe.co y los sitios premiados de Awwwards con este estilo, junto con
+Lenis. Es gratis también para tiendas (licencia "Standard no charge" de
+GreenSock/Webflow, https://gsap.com/standard-license). Va dentro del
+proyecto en js/vendor/gsap*.js porque la política de seguridad no deja
+cargarla de un CDN.
 
-2 · LO QUE SE MUEVE
--------------------
-- Cortina de entrada: "STII [foto] MPYS" con contador; dentro de la caja pasan
-  las prendas más nuevas. Solo la primera vez de cada visita y se salta con
-  un clic o una tecla.
-- Hero: el título sube palabra por palabra, collage de las 4 prendas más
-  nuevas (cada una lleva a su ficha) con paralaje y un vaivén suave, luces
-  azules que siguen al mouse, "STIIMPYS" gigante de fondo, textos verticales
-  a los lados y "Scroll ↓".
-- Manifiesto: las palabras se van encendiendo conforme bajas.
-- Cinta gigante "Streetwear ✦ Vintage ✦ Piezas únicas…": acelera con el
-  scroll y cambia de lado cuando subes.
-- Recién llegadas (compu): la sección se queda fija y las prendas corren de
-  lado al bajar, con barra de avance y contador "04 / 10". En celular y
-  tableta es la fila deslizable de siempre.
-- Títulos de sección que suben desde su máscara, líneas que se dibujan,
-  fotos de prendas y categorías que se destapan de abajo hacia arriba.
-- Botones con el texto que "rueda" al pasar el mouse; filas de prendas que se
-  arrastran con el mouse; preguntas frecuentes que abren con animación.
-- Encabezado transparente sobre el hero: se oscurece al bajar, se esconde al
-  bajar y vuelve al subir. Botón flotante "Ver catálogo" después del hero.
-- Scroll suave en compu (Lenis, MIT, en js/vendor/lenis.js). En celular se
-  usa el scroll del teléfono.
-- Marcas como un muro de nombres enormes; "Sobre Stiimpys" con la tarjeta
-  oficial (antes estaba en el hero); pie con "STIIMPYS" gigante.
-
-3 · SEGURO Y LIGERO
--------------------
-- Nada se pide a otro servidor (la política de seguridad no lo permite):
-  Lenis y la letra Geist Mono (OFL) van dentro del proyecto.
-- Con "reducir movimiento" no hay cortina, ni scroll suave, ni sección fija:
-  todo se ve completo y quieto.
-- Si el código del inicio no llegara a cargar, a los 5 s la portada se
-  destapa sola: nunca queda nada escondido.
-- Arreglo de paso: html/body usaban overflow-x: hidden, que rompía
-  position: sticky (por eso el encabezado no se quedaba pegado en el
-  inicio). Ahora es overflow-x: clip.
-
-4 · ARCHIVOS
+2 · LO NUEVO
 ------------
-Nuevos: css/tienda/inmersivo.css, js/tienda/inmersivo.js, js/vendor/lenis.js,
-css/fuentes/geist-mono-*.woff2, pruebas/v60-navegador.py.
-Cambian: inicio.html, herramientas/paquetes.json (los nuevos van al final del
-paquete del inicio), js/comun/motion-pro.js y js/tienda/inicio-premium.js (no
-mueven el hero ni las tarjetas del inicio: eso ya lo hace inmersivo.js).
-Pruebas v38 y v39 al día: el inicio ya no comparte el encabezado claro ni el
-ancho de 1200 px con las demás páginas.
+- Cortina de entrada más larga (~5.8 s): las letras STII·MPYS suben girando,
+  la caja se abre y pasan las prendas con un leve acercamiento, contador
+  000→100 con barra de avance, el lema se "descifra" y al final las letras
+  se van hacia arriba y la cortina se recoge. Sigue saliendo una vez por
+  visita y un clic o una tecla la salta.
+- Título del hero y títulos de sección: entran letra por letra.
+- Etiquetas "(03) — Nuevo en tienda": se descifran al aparecer.
+- Número enorme en contorno detrás de cada título de sección.
+- Paralaje: las fotos de categorías y filas se mueven dentro de su marco;
+  el hero se aleja al bajar; el llamado final se acerca.
+- "STIIMPYS" gigante del pie: cada letra sube a su tiempo.
+- Cursor en compu: un punto que dice "Ver", "Explorar" o "Arrastra".
+
+3 · SEGURO
+----------
+- Con "reducir movimiento" no carga nada de esto.
+- Si GSAP no llegara, el inicio hace lo de la v60.
+- Red de seguridad del <head>: ahora a los 8 s (la cortina es más larga).
+- Arreglo: recalcular ScrollTrigger a media bajada regresaba la página a la
+  posición anterior; ahora solo se recalcula si una sección aparece o se
+  oculta de verdad.
+
+4 · OJO (VENÍA DE MAIN)
+-----------------------
+npm run revisar marca archivos que no usa ninguna página: css/panel/
+reelsestudio.css, js/panel/reels*.js, js/panel/estudiolanzador.js,
+js/vendor/mp4box.js; y en js/dist/ y css/dist/ hay paquetes "creativo*" que
+herramientas/paquetes.json no arma. Llegaron con la subida del 02/12; no se
+tocaron. Si son de una versión en curso, falta agregarlos a paquetes.json.
 
 PRUEBAS
 -------
-pruebas/v60-navegador.py (43). Servidor 953 de 953; en navegador v35, v38,
-v39, v40-xss, v41, v42, v48, v49, v55, v57 y v60 sin fallas
-(pruebas/RESULTADOS-v60.md).
+pruebas/v63-navegador.py (18). v60 (43), v38 (93), v39 (78), v55 (35) sin
+fallas; servidor 952 de 952 (pruebas/RESULTADOS-v63.md).

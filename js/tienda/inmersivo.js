@@ -33,6 +33,10 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const opt = (u, w) => (typeof imgOptimizada === 'function' ? imgOptimizada(u, w) : u);
   const talla = t => (typeof etiquetaTalla === 'function' ? etiquetaTalla(t) : t) || '';
+  // v63 · Con GSAP (inmersivo-gsap.js) la cortina, los títulos y el paralaje
+  // son más ricos; sin él, todo sigue como en la v60.
+  const G = !quieto && window.InmGsap ? window.InmGsap : null;
+  if (G) raiz.classList.add('inm-gsap');
 
   // Prendas a la venta con foto, de la más nueva a la más vieja
   function prendas() {
@@ -90,6 +94,7 @@
       n++;
       const t = String(n).padStart(2, '0');
       if (num.textContent !== t) num.textContent = t;
+      sec.querySelector('.h-section-head')?.setAttribute('data-n', t);   // v63: número grande de fondo
     });
   }
 
@@ -125,12 +130,31 @@
       el.innerHTML = `<div class="inm-cortina-h"><span class="inm-cortina-mitad">${letras('STII', 0)}</span>` +
         `<span class="inm-cortina-caja"><img class="logo on" src="img/logo-blanco-chico.webp" alt=""></span>` +
         `<span class="inm-cortina-mitad">${letras('MPYS', 4)}</span></div>` +
-        `<div class="inm-cortina-pie"><span>Stiimpys — Reynosa, MX</span><span class="inm-cortina-cuenta">000</span></div>`;
+        `<div class="inm-cortina-barra"><i></i></div>` +
+        `<div class="inm-cortina-pie"><span class="inm-cortina-lema" data-texto="Piezas únicas — Reynosa, MX">Stiimpys — Reynosa, MX</span><span class="inm-cortina-cuenta">000</span></div>`;
       document.body.appendChild(el);
       raiz.classList.remove('inm-cargando');
+      if (G) {
+        // Las prendas más nuevas entran a la caja en cuanto llegan los datos
+        const caja = el.querySelector('.inm-cortina-caja');
+        const fotos = [], puestas = new Set();
+        const sumar = () => prendas().slice(0, 8).forEach(p => {
+          if (puestas.has(p.id)) return;
+          puestas.add(p.id);
+          const img = new Image();
+          img.alt = ''; img.decoding = 'async';
+          img.addEventListener('error', () => img.remove(), { once: true });
+          img.src = opt(p.imagenes[0], 300);
+          caja.appendChild(img);
+          fotos.push(img);
+        });
+        sumar();
+        addEventListener('db:ready', sumar, { once: true });
+        return G.cortina(el, fotos).then(listo);
+      }
       const tiempos = [];
       let terminado = false, cicloFotos = 0;
-      const t0 = performance.now(), DURA = 2100;
+      const t0 = performance.now(), DURA = 3400;   // v63: un poco más larga
       const cuenta = el.querySelector('.inm-cortina-cuenta');
       (function contar(now) {
         if (terminado) return;
@@ -197,9 +221,11 @@
       for (const e of ents) if (e.isIntersecting) revelar(e.target);
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
 
+    const titulosG = [];
     document.querySelectorAll('.h-section-head, .h-cta').forEach(bloque => {
       const h2 = bloque.querySelector('h2');
-      if (h2) { partir(h2); h2.classList.add('inm-sube'); vigilar(h2); }
+      if (h2 && G) titulosG.push(h2);
+      else if (h2) { partir(h2); h2.classList.add('inm-sube'); vigilar(h2); }
       if (bloque.matches('.h-section-head')) vigilar(bloque);
       bloque.querySelectorAll(':scope .inm-label, :scope > div > p:not(.inm-label), :scope > p:not(.inm-label), :scope > a')
         .forEach((el, i) => vigilar(el, el.matches('.inm-label') ? 0 : 180 + i * 60));
@@ -212,6 +238,10 @@
     document.querySelectorAll('.h-hero-bazares').forEach(el => vigilar(el, 150));
     document.querySelectorAll('.h-faq details').forEach((el, i) => vigilar(el, Math.min(i, 8) * 50));
     document.querySelectorAll('.h-brands').forEach(el => vigilar(el, 100));
+    if (G) {
+      G.titulos(titulosG);
+      G.etiquetas([...document.querySelectorAll('main .inm-label:not(.inm-pin-cuenta)')]);
+    }
     raiz.classList.add('inm-rv');
   }
   // Red de seguridad: si el scroll salta (ancla, tecla Fin, volver atrás),
@@ -423,7 +453,9 @@
   // ── Arranque ───────────────────────────────────────────────
   async function arrancar() {
     const h1 = document.getElementById('heroTitulo');
-    if (!quieto) {
+    let entrarH1 = null;
+    if (G) entrarH1 = G.titulo(h1);
+    else if (!quieto) {
       partir(h1);
       h1?.style.setProperty('--d0', '80ms');
     }
@@ -447,6 +479,7 @@
     if (!quieto) {
       iniciarLenis();
       crearFlota();
+      if (G) { G.escena(lenis); G.cursor(); }
       if (hero && fino) {
         hero.addEventListener('pointermove', e => {
           est.tx = (e.clientX / innerWidth - .5) * 60;
@@ -470,13 +503,19 @@
         medirPin();
         pintarPin();
         lenis?.resize?.();
+        G?.refrescar();
       });
     };
     ['db:ready', 'db:inventario', 'db:bazares', 'db:resenas', 'db:categorias', 'db:marcas'].forEach(ev => addEventListener(ev, repasar));
     const main = document.querySelector('main');
     // Solo cuando una sección se muestra u oculta (anuncios, ofertas, reseñas), no por cada tarjeta
-    if (main) new MutationObserver(ms => { if (ms.some(m => m.target.parentElement === main)) repasar(); })
-      .observe(main, { attributes: true, attributeFilter: ['class', 'hidden', 'style'], subtree: true });
+    // v63: solo si cambió de verdad si está oculta (movimiento.js también le pone
+    // clases a las secciones al aparecer, y recalcular ScrollTrigger a media
+    // bajada lo regresaba a la posición anterior).
+    const oculta = v => /(^|\s)hidden(\s|$)/.test(v || '');
+    if (main) new MutationObserver(ms => {
+      if (ms.some(m => m.target.parentElement === main && (m.attributeName !== 'class' || oculta(m.oldValue) !== oculta(m.target.getAttribute('class'))))) repasar();
+    }).observe(main, { attributes: true, attributeOldValue: true, attributeFilter: ['class', 'hidden'], subtree: true });
     if (pin.rail && 'ResizeObserver' in window) new ResizeObserver(repasar).observe(pin.rail);
     let rz = 0;
     addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(repasar, 120); }, { passive: true });
@@ -487,7 +526,7 @@
     lenis?.stop();
     await cortina();
     lenis?.start();
-    requestAnimationFrame(() => requestAnimationFrame(() => raiz.classList.add('inm-listo')));
+    requestAnimationFrame(() => requestAnimationFrame(() => { raiz.classList.add('inm-listo'); entrarH1?.(); }));
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrancar, { once: true });

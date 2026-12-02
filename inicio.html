@@ -7,8 +7,8 @@
   <script>addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})}});addEventListener('pageswap',function(e){var v=e.viewTransition;if(v){[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})}});addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&/^(InvalidStateError|AbortError)$/.test(r.name||'')&&/Transition was|view ?transition/i.test(r.message||''))e.preventDefault()})</script>
   <!-- v60 · Inicio inmersivo: si se puede animar, el hero empieza escondido y la cortina de
        entrada tapa la página (una vez por visita). inmersivo.js lo destapa; si no llegara a
-       correr, a los 5 s se destapa solo para que nunca quede nada oculto. -->
-  <script>(function(h){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('inm-js');var v=null;try{v=sessionStorage.getItem('inm-intro')}catch(e){}if(!v)h.classList.add('inm-cargando');setTimeout(function(){h.classList.remove('inm-cargando');h.classList.add('inm-listo')},5000)}catch(e){}})(document.documentElement)</script>
+       correr, a los 8 s (v63: la cortina dura ~5 s) se destapa solo para que nunca quede nada oculto. -->
+  <script>(function(h){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('inm-js');var v=null;try{v=sessionStorage.getItem('inm-intro')}catch(e){}if(!v)h.classList.add('inm-cargando');setTimeout(function(){h.classList.remove('inm-cargando');h.classList.add('inm-listo')},8000)}catch(e){}})(document.documentElement)</script>
   <title>Stiimpys | Streetwear y ropa vintage en Reynosa, México</title>
 
   <!-- SEO -->
@@ -77,7 +77,7 @@
   <link rel="preload" href="css/fuentes/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="css/fuentes/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="css/fuentes/geist-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/dist/inicio.css?v=7569ef68ce">
+  <link rel="stylesheet" href="css/dist/inicio.css?v=c1b2293b89">
   <style>
     /* v60 · clip en lugar de hidden: hidden volvía al body un contenedor con scroll y
        rompía position: sticky (encabezado y "Recién llegadas") */
@@ -88,7 +88,7 @@
       .logo-short { display: inline; }
     }
   </style>
-  <script src="js/dist/inicio.js?v=0cd643b362" defer></script>
+  <script src="js/dist/inicio.js?v=9d34483247" defer></script>
   <link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body data-seccion="">

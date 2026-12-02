@@ -1475,3 +1475,114 @@ html.inm .wishlist-panel-header button { color: var(--i-cream); }
   html.inm .inm-encender .inm-pal { opacity: 1 !important; }
   html.inm .h-faq details::details-content { transition: none; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   11 · v63 · Lo que mueve GSAP (js/tienda/inmersivo-gsap.js)
+   Solo con html.inm-gsap; sin GSAP o con "reducir movimiento" no se aplica.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Cortina larga: barra de avance y lema que se descifra */
+.inm-cortina.gs .inm-cortina-letra,
+.inm-cortina.gs .inm-cortina-caja { transition: none; }
+.inm-cortina.gs .inm-cortina-letra { transform: none; }   /* la mueve GSAP */
+.inm-cortina-caja img { transition: opacity .3s ease; }
+.inm-cortina-barra {
+  position: absolute;
+  left: max(var(--lp-margen, 48px), 16px);
+  right: max(var(--lp-margen, 48px), 16px);
+  bottom: 64px;
+  height: 1px;
+  background: var(--i-line, rgba(243, 239, 231, .12));
+}
+.inm-cortina-barra i {
+  position: absolute;
+  inset: 0;
+  background: var(--i-cream, #f3efe7);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.inm-cortina:not(.gs) .inm-cortina-barra { display: none; }
+.inm-cortina-lema { min-width: 24ch; }
+
+/* Letras partidas por SplitText: cada palabra es una máscara */
+html.inm .inm-gw-mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding: .08em .03em .12em;
+  margin: -.08em -.03em -.12em;
+}
+html.inm em .inm-gw-mask { padding-right: .16em; margin-right: -.16em; }
+html.inm .inm-gc { display: inline-block; will-change: transform; }
+html.inm .inm-pie-marca .inm-gw-mask { padding: 0; margin: 0; }
+
+/* Paralaje de fotos: la sección lleva --inm-py y las fotos se mueven dentro de su marco */
+html.inm-gsap :is(.h-cats .h-cat, .h-rail:not(#railNuevas) .h-card-img) img {
+  scale: 1.16;
+  translate: 0 var(--inm-py, 0%);
+}
+
+/* Número enorme en contorno detrás de cada título de sección */
+html.inm .h-section-head[data-n]::after {
+  content: attr(data-n);
+  position: absolute;
+  top: 22px;
+  right: 0;
+  z-index: -1;
+  font: 400 clamp(6rem, 3rem + 7vw, 12rem)/.78 var(--i-disp);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--i-line-2);
+  pointer-events: none;
+  user-select: none;
+}
+html.inm .h-section-head { isolation: isolate; }
+@media (max-width: 900px) { html.inm .h-section-head[data-n]::after { display: none; } }
+
+/* El hero se funde con la siguiente sección */
+html.inm .inm-hero-fondo::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 28%;
+  background: linear-gradient(to bottom, transparent, var(--i-ink));
+}
+
+/* Cursor que sigue al mouse: punto que dice "Ver", "Explorar" o "Arrastra" */
+.inm-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9500;
+  display: grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--i-cream, #f3efe7);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  opacity: 0;
+  transition: width .45s var(--i-ease), height .45s var(--i-ease), margin .45s var(--i-ease), background-color .3s, opacity .3s;
+}
+.inm-cursor.vivo { opacity: 1; }
+.inm-cursor span {
+  font: 500 10.5px/1 var(--i-mono, monospace);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .25s;
+}
+.inm-cursor.grande {
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  background: var(--i-blue, #2d6be4);
+  mix-blend-mode: normal;
+}
+.inm-cursor.grande span { opacity: 1; }
+.inm-cursor.arrastrando { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+html.inm-cursor-on .h-card-img::after { display: none; }
+@media (hover: none), (pointer: coarse) { .inm-cursor { display: none; } }

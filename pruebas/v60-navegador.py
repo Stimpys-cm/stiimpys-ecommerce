@@ -27,12 +27,13 @@ with sync_playwright() as p:
     pg.on('console', lambda m: errores.append(f'consola: {m.text[:140]}') if m.type == 'error' else None)
     pg.goto(BASE + 'inicio.html', wait_until='domcontentloaded'); pg.wait_for_timeout(700)
     ok(pg.locator('.inm-cortina').count() == 1, 'primera visita: sale la cortina "STII · MPYS"')
-    pg.wait_for_timeout(3600)
-    ok(pg.locator('.inm-cortina').count() == 0, 'la cortina se quita sola en menos de 4.5 s')
+    pg.wait_for_timeout(6200)   # v63: la cortina dura ~5.8 s
+    ok(pg.locator('.inm-cortina').count() == 0, 'la cortina se quita sola en menos de 7 s')
     h = pg.evaluate("document.documentElement.className")
     ok('inm-listo' in h and 'inm-cargando' not in h and 'lenis' in h, f'hero destapado y scroll suave prendido ({h})')
     ok(min(pg.evaluate(VISIBLE)) == 1, 'todo el hero se ve')
-    pal = pg.evaluate("[...document.querySelectorAll('#heroTitulo .inm-w')].map(w => w.textContent).join(' ')")
+    # v63: con GSAP el título va por letras (palabras .inm-gw); sin GSAP, por palabras (.inm-w)
+    pal = pg.evaluate("[...document.querySelectorAll('#heroTitulo .inm-gw, #heroTitulo .inm-w')].map(w => w.textContent).join(' ')")
     ok(pal.startswith('Stiimpys.') and 'Streetwear y vintage.' in pal, f'el título sube palabra por palabra ({pal})')
     col = pg.evaluate("[...document.querySelectorAll('#inmCollage .inm-pieza')].map(a => [a.getAttribute('href'), !!a.querySelector('img')])")
     ok(len(col) == 4 and all(h.startswith('prenda.html?id=') and i for h, i in col), f'collage con 4 prendas reales y su enlace {col[:2]}')
@@ -96,7 +97,7 @@ with sync_playwright() as p:
         movil = w < 600
         ctx = b.new_context(viewport={'width': w, 'height': hgt}, is_mobile=movil, has_touch=movil)
         pg = ctx.new_page(); pg.on('pageerror', lambda e, w=w: errores.append(f'{w}px: {str(e)[:140]}'))
-        pg.goto(BASE + 'inicio.html', wait_until='load'); pg.wait_for_timeout(4800)   # cortina (2.1 s) + entrada del hero
+        pg.goto(BASE + 'inicio.html', wait_until='load'); pg.wait_for_timeout(7600)   # cortina (~5.8 s, v63) + entrada del hero
         h = pg.evaluate("document.documentElement.className")
         ok(pg.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0, f'[{w}px] sin scroll de lado')
         if w < 1025:
@@ -128,7 +129,7 @@ with sync_playwright() as p:
     pg.route(re.compile(r'.*/js/dist/inicio\.js.*'), lambda r: r.abort())
     pg.goto(BASE + 'inicio.html', wait_until='domcontentloaded'); pg.wait_for_timeout(1000)
     antes = pg.evaluate("document.documentElement.classList.contains('inm-cargando')")
-    pg.wait_for_timeout(6800)   # 5 s del respaldo + lo que tarda en aparecer
+    pg.wait_for_timeout(9600)   # 8 s del respaldo (v63) + lo que tarda en aparecer
     h = pg.evaluate("document.documentElement.className")
     ok(antes and 'inm-listo' in h and 'inm-cargando' not in h, f'sin el código: la cortina de respaldo se quita sola ({h})')
     ok(min(pg.evaluate(VISIBLE)) == 1, 'sin el código: el hero se ve completo')
