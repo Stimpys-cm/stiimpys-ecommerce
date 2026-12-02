@@ -401,7 +401,17 @@ html.inm-cargando, html.inm-cargando body,
 html.inm-cortina-on, html.inm-cortina-on body { overflow: hidden !important; overscroll-behavior: none; touch-action: none; }
 /* Sin GSAP, el logo de la caja gira con CSS */
 .inm-cortina:not(.gs) .inm-cortina-caja img.logo { animation: inm-gira 1.8s cubic-bezier(.65, 0, .35, 1) infinite; }
-@keyframes inm-gira { to { transform: rotate(360deg); } }
+@keyframes inm-gira { to { transform: perspective(700px) rotateY(360deg); } }   /* v67: como hebilla */
+/* v67 · "Pop" de la estrella: destello, anillo y chispas (los mueve inmersivo-gsap.js) */
+.inm-splash { position: fixed; width: 0; height: 0; z-index: 3; pointer-events: none; }
+.inm-splash > i { position: absolute; left: 0; top: 0; display: block; }
+.inm-splash-flash { border-radius: 50%; background: radial-gradient(circle, rgba(243, 239, 231, .9), rgba(143, 178, 255, .35) 45%, transparent 70%); }
+.inm-splash-anillo { border-radius: 50%; border: 3px solid var(--i-cream, #f3efe7); box-shadow: 0 0 30px rgba(143, 178, 255, .7), inset 0 0 20px rgba(143, 178, 255, .5); }
+.inm-splash-p {
+  background: var(--i-cream, #f3efe7);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);   /* estrellita de 4 puntas */
+}
+.inm-splash-p.azul { background: var(--i-blue-t, #8fb2ff); }
 html.inm-cargando::before {
   content: '';
   position: fixed;
@@ -1033,7 +1043,7 @@ html.inm body:has(.an-modal-overlay.open, .an-modal-overlay.abierto, .an-modal-o
 
 /* Cortina larga: barra de avance y lema que se descifra */
 .inm-cortina.gs .inm-cortina-letra,
-.inm-cortina.gs .inm-cortina-caja { transition: none; }
+.inm-cortina.gs .inm-cortina-caja, .inm-cortina.gs .inm-cortina-caja img { transition: none; }
 .inm-cortina.gs .inm-cortina-letra { transform: none; }   /* la mueve GSAP */
 .inm-cortina-caja img { transition: opacity .3s ease; }
 .inm-cortina-barra {

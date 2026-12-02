@@ -524,7 +524,7 @@
     document.querySelectorAll('.card[data-product]').forEach(c => {
       if (c.querySelector('.tp-tu-talla')) return;
       let p; try { p = JSON.parse(c.dataset.product); } catch { return; }
-      if (tallaBase(p.talla) === m.base) c.querySelector('.card-img')?.insertAdjacentHTML('beforeend', '<span class="tp-tu-talla">Tu talla</span>');
+      if (tallaBase(p.talla) === m.base) (c.querySelector('.card-badges') || c.querySelector('.card-img'))?.insertAdjacentHTML('afterbegin', '<span class="tp-tu-talla">Tu talla</span>');   // v67: va con las demás etiquetas, sin encimarse
     });
   }
 

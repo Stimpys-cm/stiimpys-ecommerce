@@ -381,7 +381,6 @@ function renderGrid(query) {
               sizes="(max-width: 700px) 45vw, 280px"
               alt="${esc(p.nombre)}" loading="lazy" decoding="async">`
       : `<div class="no-photo">Sin foto</div>`;
-    const marcaTag  = p.marca ? `<div class="brand-tag">${esc(p.marca)}</div>` : '';
     const waMsg     = encodeURIComponent(`Hola! Me interesa: ${p.nombre} · Talla ${p.talla} · $${p.precio_venta} MXN`);
     const favActive = isWishlisted(p._id || p.id) ? 'active' : '';
     const favId     = p._id || p.id;
@@ -415,48 +414,62 @@ function renderGrid(query) {
              onclick="event.stopPropagation()">@${esc(bz.slug)}</a>`
       : '';
 
-    return `<div class="card" data-product='${productData}' style="cursor:pointer">
-      <div class="card-img">
-        ${imgHtml}${marcaTag}${subCinta}${p.apartada ? (p.pagandoHasta && window.Contador ? `<span class="apartada-corner en-pago" title="Alguien la está pagando. Si no termina, se libera al llegar a cero.">Apartada · ${Contador.html(p.pagandoHasta, { fin: 'liberando…' })}</span>` : '<span class="apartada-corner">Apartada</span>') : ''}${(!sub && hayOferta(p)) ? `<span class="of-corner">-${Math.round((1 - Number(p.precio_venta) / Number(p.precioAnterior)) * 100)}%</span>` : ''}${(!sub && !hayOferta(p) && esNuevo(p)) ? `<span class="nuevo-corner">Nuevo</span>` : ''}
-        ${(p.vendido || p.apartada || sub) ? '' : `<button class="card-fav-btn ${favActive}" data-wl-id="${favId}" data-product='${productData}'
-          aria-label="${favActive ? 'En tu carrito (quitar)' : 'Agregar al carrito'}" title="${favActive ? 'En tu carrito' : 'Agregar al carrito'}">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    // v67 · Tarjeta nueva: foto 4:5 con etiquetas arriba a la izquierda, y abajo
+    // marca → nombre (2 renglones) → talla → precio → botones. El botón de
+    // WhatsApp ya no tapa la foto.
+    const etiquetas = [
+      subCinta,
+      p.apartada ? (p.pagandoHasta && window.Contador ? `<span class="apartada-corner en-pago" title="Alguien la está pagando. Si no termina, se libera al llegar a cero.">Apartada · ${Contador.html(p.pagandoHasta, { fin: 'liberando…' })}</span>` : '<span class="apartada-corner">Apartada</span>') : '',
+      (!sub && hayOferta(p)) ? `<span class="of-corner">-${Math.round((1 - Number(p.precio_venta) / Number(p.precioAnterior)) * 100)}%</span>` : '',
+      (!sub && !hayOferta(p) && esNuevo(p)) ? `<span class="nuevo-corner">Nuevo</span>` : '',
+    ].filter(Boolean).join('');
+    const icoCarrito = `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 4h2.4l2.2 10.3a1.7 1.7 0 0 0 1.7 1.3h8.1a1.7 1.7 0 0 0 1.6-1.2L21 8H6.2"/><circle cx="9.6" cy="19.6" r="1.3"/><circle cx="17.2" cy="19.6" r="1.3"/><path class="ic-mas" d="M13.4 9.3v3.6M11.6 11.1h3.6"/><path class="ic-ok" d="m11.4 11.2 1.6 1.6 2.9-3"/>
-          </svg>
+          </svg>`;
+    const icoWa = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>`;
+    const acciones = sub
+      ? (subViva
+          ? `<button type="button" class="card-quick card-quick-sb" data-ofertar="${p.id}"
+                     onclick="event.stopPropagation(); abrirSubasta(${p.id})">
+               Ofertar desde $${Number(sub.totalOfertas ? sub.ofertaActual + 50 : sub.precioInicial).toLocaleString('es-MX')}
+             </button>`
+          : `<button type="button" class="card-quick card-quick-sb cerrada"
+                     onclick="event.stopPropagation(); abrirSubasta(${p.id})">
+               Ver cómo quedó
+             </button>`)
+      : `${(p.vendido || p.apartada) ? '' : `<button type="button" class="card-fav-btn card-add ${favActive}" data-wl-id="${favId}" data-product='${productData}'
+          aria-label="${favActive ? 'En tu carrito (quitar)' : 'Agregar al carrito'}" title="${favActive ? 'En tu carrito' : 'Agregar al carrito'}">
+          ${icoCarrito}<span class="card-add-txt">Agregar</span><span class="card-add-ok">En tu carrito</span>
         </button>`}
-        ${sub
-          ? (subViva
-              ? `<button type="button" class="card-quick card-quick-sb" data-ofertar="${p.id}"
-                         onclick="event.stopPropagation(); abrirSubasta(${p.id})">
-                   Ofertar desde $${Number(sub.totalOfertas ? sub.ofertaActual + 50 : sub.precioInicial).toLocaleString('es-MX')}
-                 </button>`
-              : `<button type="button" class="card-quick card-quick-sb cerrada"
-                         onclick="event.stopPropagation(); abrirSubasta(${p.id})">
-                   Ver cómo quedó
-                 </button>`)
-          : `<a href="https://wa.me/${whatsappDe(p)}?text=${waMsg}" target="_blank" class="card-quick" onclick="event.stopPropagation()">
-          Contactar por WhatsApp
-        </a>`}
+        <a href="https://wa.me/${whatsappDe(p)}?text=${waMsg}" target="_blank" rel="noopener" class="card-quick card-wa${(p.vendido || p.apartada) ? ' card-wa-ancho' : ''}"
+           onclick="event.stopPropagation()" aria-label="Contactar por WhatsApp" title="Contactar por WhatsApp">
+          ${icoWa}<span class="card-wa-txt">Contactar por WhatsApp</span>
+        </a>`;
+    const img2 = imgs[1]
+      ? `<img class="card-img-2" src="${imgOptimizada(imgs[1], 500)}" alt="" loading="lazy" decoding="async" aria-hidden="true">`
+      : '';
+
+    return `<div class="card${img2 ? ' con-2' : ''}" data-product='${productData}' style="cursor:pointer">
+      <div class="card-img">
+        ${imgHtml}${img2}
+        <div class="card-badges">${etiquetas}</div>
       </div>
       <div class="card-body" data-marca="${esc(p.marca||'')}">
-        <div class="card-row">
-          <div class="card-titles">
-            <div class="card-brand${p.marca ? '' : ' sin-marca'}">${esc(p.marca || SIN_MARCA)}</div>
-            <div class="card-name">${esc(p.nombre)}</div>
-          </div>
-          <div class="card-price${sub ? ' es-subasta' : (hayOferta(p) ? ' tiene-oferta' : '')}">
-            ${sub ? `<span class="card-price-tag">${sub.totalOfertas ? 'Van' : 'Desde'}</span>` : ''}
-            ${sub ? moneyHTML(sub.totalOfertas ? sub.ofertaActual : sub.precioInicial) : ventaHTML(p)}
-          </div>
-        </div>
+        <div class="card-brand${p.marca ? '' : ' sin-marca'}">${esc(p.marca || SIN_MARCA)}</div>
+        <div class="card-name">${esc(p.nombre)}</div>
         <div class="card-sub" title="${esc(p.talla || '')}">
           <span class="size-tag">Talla ${esc(etiquetaTalla(p.talla) || '–')}</span>${
-            [...detallesTalla(p.talla), p.estado].filter(Boolean).map(x => ' · ' + esc(x)).join('')}
+            [...detallesTalla(p.talla), p.estado].filter(Boolean).map(x => `<span class="card-chip">${esc(x)}</span>`).join('')}
+        </div>
+        <div class="card-price${sub ? ' es-subasta' : (hayOferta(p) ? ' tiene-oferta' : '')}">
+          ${sub ? `<span class="card-price-tag">${sub.totalOfertas ? 'Van' : 'Desde'}</span>` : ''}
+          ${sub ? moneyHTML(sub.totalOfertas ? sub.ofertaActual : sub.precioInicial) : ventaHTML(p)}
         </div>
         ${bzTag ? `<div class="card-bazar-row">${bzTag}</div>` : ''}
+        <div class="card-actions">${acciones}</div>
         <div class="card-foot">
           <span class="card-loc">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             Reynosa, Tamps.
           </span>
           ${tiempo ? `<span class="card-time">${tiempo}</span>` : ''}
@@ -580,9 +593,10 @@ function buildShopFilters() {
       <div class="freveal"><div>${gruposOrdenados.map(g => `
         <div class="ftalla-grupo">
           <span class="ftalla-grupo-lbl">${esc(g)}</span>
-          <div class="fpills">${porGrupo[g].map(t=>`
-            <button type="button" class="fpill ${shopFilters.tallas.has(t)?'active':''}"
-              data-key="tallas" data-val="${esc(t)}" title="${esc(t)}">${esc(etiquetaTalla(t))}</button>`).join('')}</div>
+          <div class="fpills">${unirPorEtiqueta(porGrupo[g]).map(([etq, vals])=>`
+            <button type="button" class="fpill ${vals.some(v=>shopFilters.tallas.has(v))?'active':''}"
+              data-key="tallas" data-val="${esc(vals[0])}" data-vals="${esc(vals.join(SEP_TALLAS))}"
+              title="${esc(vals.join(' / '))}">${esc(etq)}</button>`).join('')}</div>
         </div>`).join('')}</div></div>
     </div>`;
 
@@ -620,6 +634,18 @@ function buildShopFilters() {
   });
 }
 
+// v67 · "M Hombre", "M Hombre · Oversize" y "M" del mismo grupo salían como
+// tres botones "M". Ahora es uno solo que filtra por todas esas tallas.
+const SEP_TALLAS = '\u001f';
+function unirPorEtiqueta(tallas) {
+  const m = new Map();
+  tallas.forEach(t => {
+    const etq = etiquetaTalla(t) || t;
+    m.set(etq, [...(m.get(etq) || []), t]);
+  });
+  return [...m.entries()];
+}
+const valsDePastilla = pl => (pl.dataset.vals || pl.dataset.val).split(SEP_TALLAS);
 function wireShopFilters(scope) {
   scope.querySelectorAll('.ftoggle').forEach(btn=>{
     btn.onclick = ()=>{
@@ -633,7 +659,12 @@ function wireShopFilters(scope) {
     chk.onchange = ()=>{ toggleShopSet(chk.dataset.key, chk.dataset.val); syncShopFilters(); renderGrid(); };
   });
   scope.querySelectorAll('.fpill').forEach(pl=>{
-    pl.onclick = ()=>{ toggleShopSet(pl.dataset.key, pl.dataset.val); syncShopFilters(); renderGrid(); };
+    pl.onclick = ()=>{
+      const vals = valsDePastilla(pl);
+      const puesto = vals.some(v => shopFilters[pl.dataset.key].has(v));
+      vals.forEach(v => puesto ? shopFilters[pl.dataset.key].delete(v) : shopFilters[pl.dataset.key].add(v));
+      syncShopFilters(); renderGrid();
+    };
   });
   const range = scope.querySelector('.fprice-range');
   if (range) {
@@ -652,7 +683,7 @@ function updateRangeFill(range){
 function toggleShopSet(key,val){ shopFilters[key].has(val) ? shopFilters[key].delete(val) : shopFilters[key].add(val); }
 function syncShopFilters(){
   document.querySelectorAll('.fchk').forEach(c=> c.checked = shopFilters[c.dataset.key].has(c.dataset.val));
-  document.querySelectorAll('.fpill').forEach(p=> p.classList.toggle('active', shopFilters[p.dataset.key].has(p.dataset.val)));
+  document.querySelectorAll('.fpill').forEach(p=> p.classList.toggle('active', valsDePastilla(p).some(v => shopFilters[p.dataset.key].has(v))));
   document.querySelectorAll('.fprice-range').forEach(r=> { r.value = shopFilters.maxPrecio; updateRangeFill(r); });
   document.querySelectorAll('.fprice-val').forEach(v=> v.innerHTML = moneyHTML(shopFilters.maxPrecio));
 }

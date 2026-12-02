@@ -12,7 +12,8 @@
 //
 //  Piezas:
 //   cortina(el)      Cortina de entrada larga (~5 s): letras que suben, caja
-//                    que se abre con el logo girando, contador, barra y salida.
+//                    que se abre con la estrella girando como hebilla (v67),
+//                    "pop" con chispas, contador, barra y salida.
 //   titulo(h1)       Título del hero letra por letra.
 //   titulos(lista)   Títulos de sección letra por letra al entrar en pantalla.
 //   etiquetas(lista) Etiquetas en mono que se "descifran" (ScrambleText).
@@ -65,20 +66,27 @@
         tl.to(lema, { duration: 1.6, scrambleText: { text: lema.dataset.texto, chars: LETRAS, speed: 0.5 } }, 0.3);
       }
 
-      // v65 · En la caja va el logo de Stiimpys, que entra girando y sigue girando
+      // v67 · La estrella gira como hebilla sobre su eje (en 3D, de lado a
+      // lado), se frena, da una vuelta más con destello y al final hace
+      // "pop" y salpica chispas antes de que se vaya la cortina.
       const logo = caja.querySelector('.logo');
       if (logo) {
-        tl.fromTo(logo, { rotate: -220, scale: 0.3 }, { rotate: 0, scale: 1, duration: 1.4, ease: SALE }, 1.0)
-          .to(logo, { rotate: 360, duration: 2.0, ease: 'power2.inOut' }, 2.2)
-          .to(logo, { rotate: 720, scale: 0.4, duration: 0.8, ease: 'expo.in' }, 3.9);
+        g.set(logo, { transformPerspective: 700, transformOrigin: '50% 50%' });
+        tl.fromTo(logo, { rotationY: -900, scale: 0.35, opacity: 0 },
+                        { rotationY: 0, scale: 1, opacity: 1, duration: 1.9, ease: 'power4.out' }, 0.95)
+          .to(logo, { rotationY: 360, duration: 1.05, ease: 'power3.inOut' }, 2.75)
+          .to(logo, { keyframes: [{ filter: 'brightness(1)' }, { filter: 'brightness(2.2)' }, { filter: 'brightness(1)' }], duration: 1.05, ease: 'none' }, 2.75)
+          .to(logo, { scale: 1.32, duration: 0.2, ease: 'power2.out' }, 3.8)
+          .add(() => salpicar(el, logo), 3.98)
+          .to(logo, { scale: 0, opacity: 0, duration: 0.26, ease: 'back.in(2.2)' }, 4.0);
       }
 
       // Salida: las letras se van hacia arriba y la cortina se recoge
-      tl.to(letras, { yPercent: -115, rotate: -4, duration: 0.85, stagger: 0.04, ease: 'expo.in' }, 3.9)
-        .to(caja, { width: 0, duration: 0.8, ease: 'expo.in' }, 3.95)
-        .to(el.querySelectorAll('.inm-cortina-pie, .inm-cortina-barra'), { opacity: 0, duration: 0.4 }, 4.0)
-        .add(() => { terminado = true; listo(); }, 4.55)
-        .to(el, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.25, ease: CORTINA }, 4.55)
+      tl.to(letras, { yPercent: -115, rotate: -4, duration: 0.85, stagger: 0.04, ease: 'expo.in' }, 4.05)
+        .to(caja, { width: 0, duration: 0.7, ease: 'expo.in' }, 4.2)
+        .to(el.querySelectorAll('.inm-cortina-pie, .inm-cortina-barra'), { opacity: 0, duration: 0.4 }, 4.1)
+        .add(() => { terminado = true; listo(); }, 4.7)
+        .to(el, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.2, ease: CORTINA }, 4.7)
         .add(() => el.remove());
 
       const saltar = () => {
@@ -91,6 +99,39 @@
       el.addEventListener('click', saltar);
       addEventListener('keydown', saltar, { once: true });
     });
+  }
+
+  // ── "Pop" de la estrella: anillo, destello y chispas ────────
+  // Van en una capa aparte dentro de la cortina (la caja recorta lo que
+  // sale de ella) y se borran solas.
+  function salpicar(cortinaEl, logo) {
+    const r = logo.getBoundingClientRect();
+    if (!r.width) return;
+    const capa = document.createElement('div');
+    capa.className = 'inm-splash';
+    capa.setAttribute('aria-hidden', 'true');
+    capa.style.left = (r.left + r.width / 2) + 'px';
+    capa.style.top = (r.top + r.height / 2) + 'px';
+    const tam = Math.max(r.width, r.height);
+    capa.innerHTML = '<i class="inm-splash-flash"></i><i class="inm-splash-anillo"></i>' +
+      Array.from({ length: 18 }, (_, i) => `<i class="inm-splash-p${i % 3 === 0 ? ' azul' : ''}"></i>`).join('');
+    cortinaEl.appendChild(capa);
+    const flash = capa.querySelector('.inm-splash-flash');
+    const anillo = capa.querySelector('.inm-splash-anillo');
+    g.set([flash, anillo], { width: tam, height: tam, xPercent: -50, yPercent: -50 });
+    g.fromTo(flash, { scale: 0.3, opacity: 0.9 }, { scale: 2.4, opacity: 0, duration: 0.55, ease: 'expo.out' });
+    g.fromTo(anillo, { scale: 0.4, opacity: 1 }, { scale: 3.2, opacity: 0, duration: 0.85, ease: 'expo.out' });
+    capa.querySelectorAll('.inm-splash-p').forEach((p, i) => {
+      const ang = (i / 18) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+      const dist = tam * (1.1 + Math.random() * 1.1);
+      const lado = Math.max(9, tam * (0.1 + Math.random() * 0.1));
+      g.set(p, { width: lado, height: lado, xPercent: -50, yPercent: -50 });
+      g.fromTo(p, { x: 0, y: 0, scale: 0.4, rotate: 0, opacity: 1 },
+        { x: Math.cos(ang) * dist, y: Math.sin(ang) * dist, scale: 1, rotate: 180 + Math.random() * 180,
+          duration: 0.9 + Math.random() * 0.3, ease: 'expo.out' });
+      g.to(p, { opacity: 0, scale: 0, duration: 0.45, delay: 0.5 + Math.random() * 0.25, ease: 'power2.in' });
+    });
+    setTimeout(() => capa.remove(), 1600);
   }
 
   // ── Títulos letra por letra ────────────────────────────────

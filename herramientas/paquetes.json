@@ -69,7 +69,8 @@
     "css/tienda/limpio.css",
     "css/tienda/extras.css",
     "css/tienda/tinta-auto.css",
-    "css/tienda/tinta.css"
+    "css/tienda/tinta.css",
+    "css/tienda/acabados.css"
   ],
   "js/dist/carrito.js": [
     "js/comun/db.js",
@@ -80,7 +81,8 @@
     "js/tienda/cuenta.js",
     "js/comun/legal.js",
     "js/tienda/carrito-pagina.js",
-    "js/tienda/extras.js"
+    "js/tienda/extras.js",
+    "js/comun/toque.js"
   ],
   "css/dist/cuenta.css": [
     "css/comun/fuentes.css",
@@ -97,7 +99,8 @@
     "css/tienda/limpio.css",
     "css/tienda/extras.css",
     "css/tienda/tinta-auto.css",
-    "css/tienda/tinta.css"
+    "css/tienda/tinta.css",
+    "css/tienda/acabados.css"
   ],
   "js/dist/cuenta.js": [
     "js/comun/db.js",
@@ -111,7 +114,8 @@
     "js/comun/mantenimiento.js",
     "js/comun/movimiento.js",
     "js/comun/motion-pro.js",
-    "js/tienda/extras.js"
+    "js/tienda/extras.js",
+    "js/comun/toque.js"
   ],
   "css/dist/estudio.css": [
     "css/comun/fuentes.css",
@@ -142,6 +146,7 @@
     "css/tienda/extras.css",
     "css/tienda/tinta-auto.css",
     "css/tienda/tinta.css",
+    "css/tienda/acabados.css",
     "css/tienda/inmersivo.css"
   ],
   "js/dist/inicio.js": [
@@ -171,7 +176,8 @@
     "js/vendor/gsap-ScrambleTextPlugin.js",
     "js/vendor/gsap-CustomEase.js",
     "js/tienda/inmersivo-gsap.js",
-    "js/tienda/inmersivo.js"
+    "js/tienda/inmersivo.js",
+    "js/comun/toque.js"
   ],
   "css/dist/login.css": [
     "css/comun/fuentes.css",
@@ -204,7 +210,8 @@
     "css/tienda/limpio.css",
     "css/tienda/extras.css",
     "css/tienda/tinta-auto.css",
-    "css/tienda/tinta.css"
+    "css/tienda/tinta.css",
+    "css/tienda/acabados.css"
   ],
   "js/dist/pagar.js": [
     "js/comun/db.js",
@@ -214,7 +221,8 @@
     "js/tienda/cuenta.js",
     "js/comun/legal.js",
     "js/tienda/checkout.js",
-    "js/tienda/extras.js"
+    "js/tienda/extras.js",
+    "js/comun/toque.js"
   ],
   "css/dist/prenda.css": [
     "css/comun/fuentes.css",
@@ -234,7 +242,8 @@
     "css/tienda/resenas.css",
     "css/tienda/extras.css",
     "css/tienda/tinta-auto.css",
-    "css/tienda/tinta.css"
+    "css/tienda/tinta.css",
+    "css/tienda/acabados.css"
   ],
   "js/dist/prenda.js": [
     "js/comun/db.js",
@@ -253,7 +262,8 @@
     "js/comun/iconos.js",
     "js/tienda/tienda-plus.js",
     "js/tienda/resenas.js",
-    "js/tienda/extras.js"
+    "js/tienda/extras.js",
+    "js/comun/toque.js"
   ],
   "css/dist/sencilla.css": [
     "css/comun/fuentes.css",
@@ -270,7 +280,8 @@
     "css/tienda/limpio.css",
     "css/tienda/extras.css",
     "css/tienda/tinta-auto.css",
-    "css/tienda/tinta.css"
+    "css/tienda/tinta.css",
+    "css/tienda/acabados.css"
   ],
   "js/dist/sencilla.js": [
     "js/comun/db.js",
@@ -283,7 +294,8 @@
     "js/comun/mantenimiento.js",
     "js/comun/movimiento.js",
     "js/comun/motion-pro.js",
-    "js/tienda/extras.js"
+    "js/tienda/extras.js",
+    "js/comun/toque.js"
   ],
   "css/dist/tienda.css": [
     "css/comun/fuentes.css",
@@ -302,7 +314,8 @@
     "css/tienda/resenas.css",
     "css/tienda/extras.css",
     "css/tienda/tinta-auto.css",
-    "css/tienda/tinta.css"
+    "css/tienda/tinta.css",
+    "css/tienda/acabados.css"
   ],
   "js/dist/tienda.js": [
     "js/comun/db.js",
@@ -320,7 +333,8 @@
     "js/comun/motion-pro.js",
     "js/comun/iconos.js",
     "js/tienda/tienda-plus.js",
-    "js/tienda/extras.js"
+    "js/tienda/extras.js",
+    "js/comun/toque.js"
   ],
   "css/dist/caja.css": [
     "css/comun/fuentes.css",

@@ -1,3 +1,40 @@
+STIIMPYS v66 — TÍTULOS EN ANTON, LOGO SIN FONDO Y CONTRASTE REVISADO
+====================================================================
+Incluye todo lo de la v65 y anteriores (notas en docs/HISTORIAL-VERSIONES.txt).
+No hay variables nuevas.
+
+1 · TÍTULOS EN ANTON
+--------------------
+Los títulos de toda la tienda (inicio, catálogo, ficha, carrito, pago,
+cuenta, términos, páginas de marca/categoría y 404) van en Anton, en
+mayúsculas; la segunda parte del título va en contorno ("RECIÉN [LLEGADAS]").
+En celular la segunda parte va en azul claro (se lee mejor en pantalla chica).
+El texto normal sigue en Geist y las etiquetas en Geist Mono. Anton es libre
+(OFL), va en css/fuentes/anton-*.woff2.
+
+2 · CORTINA
+-----------
+El logo de Stiimpys ya no lleva fondo azul y mide lo mismo que las letras
+de STII·MPYS. Sigue entrando, girando y saliendo con giro.
+
+3 · CONTRASTE
+-------------
+Se revisó todo el texto visible de las 7 páginas (compu y celular) contra su
+fondo. Se arreglaron: el botón "Ver todas las prendas" del llamado final
+(casi invisible), "Página oficial" de la tarjeta, etiquetas y textos tenues
+(más claros), enlaces y precios en azul (azul claro), verdes de "gratis" y
+descuentos, contadores del carrito, estrellas vacías, botón Pagar (naranja
+más oscuro para que el texto blanco se lea) y el pie.
+pruebas/v66-contraste.py lo revisa solo: falla si algún texto queda por
+debajo de 4:1 (3:1 en títulos grandes).
+
+PRUEBAS
+-------
+v66-contraste (14), v65 (40), v63 (19), v60 (43), v39 (78), v38 (93), v35
+(48), v42, v55, v57 sin fallas; servidor sin fallas salvo la revisión de
+paquetes por los archivos de Reels/Estudio de main (ya fallaba).
+
+
 STIIMPYS v65 — LA MISMA ESTÉTICA EN TODA LA TIENDA, LETRAS NUEVAS
 ==================================================================
 Incluye todo lo de la v64 y anteriores. Las notas de antes están en
