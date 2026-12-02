@@ -65,5 +65,5 @@ cortina y reducir movimiento: 35 de 35. Las demás pruebas de la tienda
 pasan (v37, v42 y v43 ajustadas porque desde la v66 los títulos van en
 mayúsculas). Fallan, igual que antes de esta versión, la revisión de
 paquetes y las del Creative Studio del panel (v61, v62) por los archivos de
-Reels/Estudio de main, y dos de v42/v43 que ya fallaban en la v66.
+Reels/Estudio de main.
 Detalle en pruebas/RESULTADOS-v67.md.
