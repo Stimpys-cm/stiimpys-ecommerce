@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "description": "§aBotanic Survival §7· mundo vivo, sin shaders",
+    "pack_format": 34,
+    "supported_formats": {
+      "min_inclusive": 1,
+      "max_inclusive": 9999
+    }
+  }
+}
